@@ -56,7 +56,7 @@ internal static class Helpers
 			containingTypes.ToEquatableArray(),
 			duplicateTypes.ToEquatableArray(),
 			new EquatableLocation(typeSymbol.DeclaringSyntaxReferences.First().GetSyntax().GetLocation()),
-			types.Select(t => new Parameter(t.Item1.ToDisplayString(Format), GetFieldType(t.Item1, disableStructPacking))).ToEquatableArray(),
+			types.Select(t => new Parameter(t.Item1.ToDisplayString(Format), GetFieldType(t.Item1, disableStructPacking, typeSymbol.IsRefLikeType))).ToEquatableArray(),
 			IsSymbolPartial(typeSymbol));
 	}
 
@@ -80,7 +80,7 @@ internal static class Helpers
 			.OfType<BaseTypeDeclarationSyntax>()
 			.Any(s => s.Modifiers.Any(SyntaxKind.PartialKeyword));
 
-	private static FieldType GetFieldType(ITypeSymbol symbol, bool disableStructPacking)
+	private static FieldType GetFieldType(ITypeSymbol symbol, bool disableStructPacking, bool isUnionRefStruct)
 	{
 		if (symbol is ITypeParameterSymbol genericType)
 		{
@@ -95,6 +95,52 @@ internal static class Helpers
 			return FieldType.ReferenceType;
 		if (disableStructPacking)
 			return FieldType.NonPackedStruct;
-		return symbol.IsUnmanagedType ? FieldType.PackedStruct : FieldType.NonPackedStruct;
+		return IsTypeSafeToPack(symbol, isUnionRefStruct) ? FieldType.PackedStruct : FieldType.NonPackedStruct;
+	}
+
+	private static bool IsTypeSafeToPack(ITypeSymbol symbol, bool isUnionRefStruct)
+	{
+		if (!symbol.IsUnmanagedType)
+			return false;
+
+		if (symbol.IsRefLikeType && !isUnionRefStruct)
+			return false;
+
+		if (symbol.TypeKind == TypeKind.TypeParameter)
+			return false;
+
+		if (ContainsOpenTypeParameter(symbol))
+			return false;
+
+		if (IsPartial(symbol))
+			return false;
+
+		return true;
+	}
+
+	private static bool IsPartial(ITypeSymbol symbol) =>
+		symbol.DeclaringSyntaxReferences.Any(r => r.GetSyntax() is TypeDeclarationSyntax t && t.Modifiers.Any(SyntaxKind.PartialKeyword));
+
+	private static bool ContainsOpenTypeParameter(ITypeSymbol type)
+	{
+		if (type.TypeKind == TypeKind.TypeParameter)
+			return true;
+
+		if (type is IPointerTypeSymbol pointerType)
+			return ContainsOpenTypeParameter(pointerType.PointedAtType);
+
+		if (type is INamedTypeSymbol namedType)
+		{
+			for (INamedTypeSymbol? current = namedType; current is not null; current = current.ContainingType)
+			{
+				foreach (var typeArg in current.TypeArguments)
+				{
+					if (ContainsOpenTypeParameter(typeArg))
+						return true;
+				}
+			}
+		}
+
+		return false;
 	}
 }
