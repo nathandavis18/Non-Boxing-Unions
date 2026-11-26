@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 namespace NonBoxingUnions.CodeFixProviders;
 
 [ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(MissingPartialKeywordProvider))]
-public sealed class MissingPartialKeywordProvider : CodeFixProvider
+internal sealed class MissingPartialKeywordProvider : CodeFixProvider
 {
 	public override ImmutableArray<string> FixableDiagnosticIds => [NonBoxingUnionDiagnostics.UnionMustBePartialRule.Id];
 
@@ -42,7 +42,7 @@ public sealed class MissingPartialKeywordProvider : CodeFixProvider
 		Document document,
 		SyntaxNode root,
 		StructDeclarationSyntax structDeclaration,
-		CancellationToken cancellationToken)
+		CancellationToken _)
 	{
 		if (structDeclaration.Modifiers.Any(SyntaxKind.PartialKeyword))
 			return Task.FromResult(document);

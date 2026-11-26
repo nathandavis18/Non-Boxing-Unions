@@ -7,8 +7,10 @@ using System.Collections.Immutable;
 using System.Threading;
 using System.Threading.Tasks;
 
+namespace NonBoxingUnions.CodeFixProviders;
+
 [ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(DuplicateUnionTypeProvider))]
-public sealed class DuplicateUnionTypeProvider : CodeFixProvider
+internal sealed class DuplicateUnionTypeProvider : CodeFixProvider
 {
 	public override ImmutableArray<string> FixableDiagnosticIds => [NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id];
 
@@ -40,10 +42,9 @@ public sealed class DuplicateUnionTypeProvider : CodeFixProvider
 		Document document,
 		SyntaxNode root,
 		IReadOnlyList<SyntaxNode> targetNodes,
-		CancellationToken cancellationToken)
+		CancellationToken _)
 	{
 		root = root.RemoveNodes(targetNodes, SyntaxRemoveOptions.KeepNoTrivia)!;
-
 		return Task.FromResult(document.WithSyntaxRoot(root));
 	}
 }
