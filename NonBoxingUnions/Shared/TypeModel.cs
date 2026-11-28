@@ -5,7 +5,7 @@ namespace NonBoxingUnions.Shared;
 
 internal readonly record struct ContainingType(string Name, string FullName, bool IsValueType, bool IsRecord, int Arity, bool IsPartial, EquatableLocation Location);
 
-internal readonly record struct Parameter(string FullyQualifiedName, FieldType Type);
+internal readonly record struct Parameter(string FullyQualifiedName, FieldType Type, bool IsNullable);
 
 internal readonly record struct EquatableLocation(string FilePath, TextSpan Source, LinePositionSpan Position)
 {

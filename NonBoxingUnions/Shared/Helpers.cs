@@ -55,9 +55,11 @@ internal static class Helpers
 			typeSymbol.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
 			containingTypes.ToEquatableArray(),
 			duplicateTypes.ToEquatableArray(),
-			types.Select(t => new Parameter(t.Item1.ToDisplayString(Format), GetFieldType(t.Item1, disableStructPacking, typeSymbol.IsRefLikeType))).ToEquatableArray(),
+			types.Select(t => new Parameter(t.Item1.ToDisplayString(Format), GetFieldType(t.Item1, disableStructPacking, typeSymbol.IsRefLikeType), CanTypeBeNull(t.Item1))).ToEquatableArray(),
 			IsSymbolPartial(typeSymbol));
 	}
+
+	private static bool CanTypeBeNull(ITypeSymbol symbol) => !symbol.IsValueType || symbol.OriginalDefinition.SpecialType is SpecialType.System_Nullable_T;
 
 	private static IEnumerable<(ITypeSymbol, Location)> GetTypesFromAttributeData(AttributeData attributeData)
 	{

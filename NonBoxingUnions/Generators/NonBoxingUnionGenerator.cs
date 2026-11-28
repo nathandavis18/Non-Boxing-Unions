@@ -69,11 +69,13 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				cb.AppendLine();
 				UnionMemberHelpers.AppendConstructors(cb, source);
 				cb.AppendLine();
-				UnionMemberHelpers.AppendHasValue(cb);
+				UnionMemberHelpers.AppendHasValue(cb, source.Parameters.AsImmutableArray());
 				cb.AppendLine();
 				UnionMemberHelpers.AppendValueProperty(cb, source);
 				cb.AppendLine();
 				UnionMemberHelpers.AppendTryGetValues(cb, source.Parameters.AsImmutableArray());
+				cb.AppendLine();
+				UnionMemberHelpers.AppendConvertHelperMethods(cb, source);
 				cb.AppendLine();
 				UnionMemberHelpers.AppendEnumDeclaration(cb, source.Parameters.AsImmutableArray());
 			}

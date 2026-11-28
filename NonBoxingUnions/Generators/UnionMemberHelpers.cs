@@ -8,6 +8,7 @@ namespace NonBoxingUnions.Generators;
 
 internal static class UnionMemberHelpers
 {
+	private const string NotNullAttribute = "[global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] ";
 	private const string PackableFieldIdentifier = "_packedField";
 	private const string RefTypeEnumIdentifier = "__RefType__";
 	private const string RefTypeFieldIdentifier = "_refTypeField";
@@ -63,40 +64,64 @@ internal static class UnionMemberHelpers
 		cb.AppendLine(";");
 	}
 
-	internal static void AppendHasValue(CodeBuilder cb) =>
-		cb.AppendLine($"public bool HasValue => _tag is not {TagEnumIdentifier}.{UninitializedTagIdentifier};");
+	internal static void AppendHasValue(CodeBuilder cb, ImmutableArray<Parameter> types)
+	{
+		using (cb.WriteBlock("public bool HasValue => _tag switch", false))
+		{
+			foreach (Parameter type in types)
+			{
+				if (type.Type is FieldType.ReferenceType)
+					continue;
+
+				string returnStatement = type.IsNullable ? $"{GetFieldName(type)} is not null" : "true";
+				cb.AppendLine($"{TagEnumIdentifier}.{GetIdentifierName(type.FullyQualifiedName)} => {returnStatement},");
+			}
+
+			if (types.Any(t => t.Type is FieldType.ReferenceType))
+				cb.AppendLine($"{TagEnumIdentifier}.{RefTypeEnumIdentifier} => {RefTypeFieldIdentifier} is not null,");
+
+			cb.AppendLine("_ => false");
+		}
+		cb.AppendLine(";");
+	}
+		
 
 	internal static void AppendTryGetValues(CodeBuilder cb, ImmutableArray<Parameter> types)
 	{
 		foreach (Parameter type in types)
 		{
-			string? notNullAttribute = type.Type is FieldType.ReferenceType or FieldType.GenericType ? "[global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] " : null;
+			string? notNullAttribute = type.Type is FieldType.ReferenceType or FieldType.GenericType ? NotNullAttribute : null;
 			string? nullabilityMarker = type.Type is FieldType.ReferenceType or FieldType.GenericType ? "?" : null;
 			using (cb.WriteBlock($"public bool TryGetValue({notNullAttribute}out {type.FullyQualifiedName}{nullabilityMarker} value)"))
 			{
 				using (cb.WriteBlock($"if ({TagFieldIdentifier} is {TagEnumIdentifier}.{GetEnumIdentifier(type)})"))
 				{
-					if (type.Type is FieldType.ReferenceType or FieldType.GenericType)
-					{
-						string field = type.Type is FieldType.GenericType ? GetFieldName(type) : $"{RefTypeFieldIdentifier} as {type.FullyQualifiedName}";
-						cb.AppendLine($"value = {field};");
-						cb.AppendLine($"return value is not null;");
-					}
-					else
-					{
-						cb.AppendLine($"value = {GetFieldName(type)};");
-						cb.AppendLine("return true;");
-					}					
+					string field = type.Type is FieldType.ReferenceType ? $"{RefTypeFieldIdentifier} as {type.FullyQualifiedName}" : GetFieldName(type);
+					cb.AppendLine($"value = {field};");
+					string returnStatement = type.IsNullable ? "value is not null" : "true";
+					cb.AppendLine($"return {returnStatement};");				
 				}
 
 				cb.AppendLine();
-				cb.AppendLine(
-					"""
-					value = default;
-					return false;
-					""");
+				cb.AppendLine("return TryConvertValue(out value);");
 			}
 		}
+	}
+
+	internal static void AppendConvertHelperMethods(CodeBuilder cb, TypeModel model)
+	{
+		WriteTryConvertValueMethod(cb, model.Parameters.AsImmutableArray());
+
+		if (model.Parameters.Any(p => p.Type is FieldType.PackedStruct or FieldType.NonPackedStruct or FieldType.GenericType))
+			WriteConvertHelperMethod(cb, $"private static bool TryConvertFromValueType<TIn, TOut>(TIn? value, {NotNullAttribute}out TOut? output)");
+		if (model.Parameters.Any(p => p.Type is FieldType.ReferenceType or FieldType.GenericType))
+			WriteConvertHelperMethod(cb, $"private static bool TryConvertFromReferenceType<TOut>(object? value, {NotNullAttribute}out TOut? output)");
+		if (model.Parameters.Any(p => p.Type is FieldType.GenericType))
+			cb.AppendLine(
+				$"""
+				private static bool TryConvertFromGenericType<TIn, TOut>(TIn? value, {NotNullAttribute}out TOut? output) =>
+				    typeof(TIn).IsValueType ? TryConvertFromValueType(value, out output) : TryConvertFromReferenceType(value, out output);
+				""");
 	}
 
 	internal static void AppendEnumDeclaration(CodeBuilder cb, ImmutableArray<Parameter> types)
@@ -109,12 +134,12 @@ internal static class UnionMemberHelpers
 		{
 			cb.AppendLine($"{UninitializedTagIdentifier} = 0,");
 
-			for (int i = 0; i < types.Length; ++i)
+			foreach (Parameter type in types)
 			{
-				if (types[i].Type is FieldType.ReferenceType)
+				if (type.Type is FieldType.ReferenceType)
 					continue;
 
-				cb.AppendLine($"{GetIdentifierName(types[i].FullyQualifiedName)},");
+				cb.AppendLine($"{GetIdentifierName(type.FullyQualifiedName)},");
 			}
 
 			if (types.Any(t => t.Type is FieldType.ReferenceType))
@@ -138,6 +163,49 @@ internal static class UnionMemberHelpers
 
 			foreach (Parameter type in model.Parameters.Where(t => t.Type is FieldType.PackedStruct))
 				cb.AppendLine($"public {GetPackedStructIdentifier(model)}({type.FullyQualifiedName} value) => {GetIdentifierName(type.FullyQualifiedName)} = value;");
+		}
+	}
+
+	private static void WriteTryConvertValueMethod(CodeBuilder cb, ImmutableArray<Parameter> types)
+	{
+		using (cb.WriteBlock($"private bool TryConvertValue<TOut>({NotNullAttribute}out TOut? output)"))
+		{
+			cb.AppendLine("output = default;");
+			using (cb.WriteBlock($"bool result = {TagFieldIdentifier} switch", false))
+			{
+				foreach (Parameter type in types)
+				{
+					if (type.Type is FieldType.ReferenceType)
+						continue;
+
+					string methodToCall = type.Type is FieldType.GenericType ? "TryConvertFromGenericType" : "TryConvertFromValueType";
+					cb.AppendLine($"{TagEnumIdentifier}.{GetIdentifierName(type.FullyQualifiedName)} => {methodToCall}({GetFieldName(type)}, out output),");
+				}
+
+				if (types.Any(t => t.Type is FieldType.ReferenceType))
+					cb.AppendLine($"{TagEnumIdentifier}.{RefTypeEnumIdentifier} => TryConvertFromReferenceType({RefTypeFieldIdentifier}, out output),");
+
+				cb.AppendLine("_ => false");
+			}
+			cb.AppendLine(";");
+
+			cb.AppendLine();
+			cb.AppendLine("return result;");
+		}
+	}
+
+	private static void WriteConvertHelperMethod(CodeBuilder cb, string header)
+	{
+		using (cb.WriteBlock(header))
+		{
+			using (cb.WriteBlock("if (value is TOut t)"))
+			{
+				cb.AppendLine("output = t;");
+				cb.AppendLine("return output is not null;");
+			}
+			cb.AppendLine();
+			cb.AppendLine("output = default;");
+			cb.AppendLine("return false;");
 		}
 	}
 
