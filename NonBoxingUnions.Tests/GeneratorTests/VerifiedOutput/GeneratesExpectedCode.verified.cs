@@ -3,113 +3,202 @@
 
 namespace NonBoxingUnions.Tests.GeneratorTests;
 
-#pragma warning disable CS0618
 [global::System.Runtime.CompilerServices.Union]
 [global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "3.0.0")]
 readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 {
-    private readonly object? _refTypeField;
-    private readonly __NonBoxingUnion_Generated_NonBoxingUnions_Tests_GeneratorTests_MyUnion_PackedStruct _packedField;
-    private readonly NonBoxingUnions.Tests.GeneratorTests.Dummy _nonBoxingUnions_Tests_GeneratorTests_Dummy;
-    private readonly Tag _tag;
+    private readonly object? __nbu__refTypeField;
+    private readonly __Nbu__PackedStruct __nbu__packedField;
+    private readonly NonBoxingUnions.Tests.GeneratorTests.Dummy __nbu__field1;
+    private readonly __Nbu__Tag __nbu__tag;
 
-    public MyUnion(int value)
+    public MyUnion(int? value)
     {
-        _tag = Tag.@int;
-        _packedField = new __NonBoxingUnion_Generated_NonBoxingUnions_Tests_GeneratorTests_MyUnion_PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__nbu__packedField1;
+        __nbu__packedField = new __Nbu__PackedStruct(value);
     }
     public MyUnion(string value)
     {
-        _tag = Tag.__RefType__;
-        _refTypeField = value;
+        __nbu__tag = __Nbu__Tag.__RefType__;
+        __nbu__refTypeField = value;
     }
     public MyUnion(double value)
     {
-        _tag = Tag.@double;
-        _packedField = new __NonBoxingUnion_Generated_NonBoxingUnions_Tests_GeneratorTests_MyUnion_PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__nbu__packedField2;
+        __nbu__packedField = new __Nbu__PackedStruct(value);
     }
     public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy value)
     {
-        _tag = Tag.NonBoxingUnions_Tests_GeneratorTests_Dummy;
-        _nonBoxingUnions_Tests_GeneratorTests_Dummy = value;
+        __nbu__tag = __Nbu__Tag.__nbu__field1;
+        __nbu__field1 = value;
     }
 
-    public bool HasValue => _tag is not Tag.__Uninitialized__;
-
-    public object? Value => _tag switch
+    public bool HasValue => __nbu__tag switch
     {
-        Tag.@int => _packedField.@int,
-        Tag.@double => _packedField.@double,
-        Tag.NonBoxingUnions_Tests_GeneratorTests_Dummy => _nonBoxingUnions_Tests_GeneratorTests_Dummy,
-        Tag.__RefType__ => _refTypeField,
+        __Nbu__Tag.__nbu__packedField1 => __nbu__packedField.__nbu__packedField1 is not null,
+        __Nbu__Tag.__nbu__packedField2 => true,
+        __Nbu__Tag.__nbu__field1 => true,
+        __Nbu__Tag.__RefType__ => __nbu__refTypeField is not null,
+        _ => false
+    };
+
+    public object? Value => __nbu__tag switch
+    {
+        __Nbu__Tag.__nbu__packedField1 => __nbu__packedField.__nbu__packedField1,
+        __Nbu__Tag.__nbu__packedField2 => __nbu__packedField.__nbu__packedField2,
+        __Nbu__Tag.__nbu__field1 => __nbu__field1,
+        __Nbu__Tag.__RefType__ => __nbu__refTypeField,
         _ => null
     };
 
-    public bool TryGetValue(out int value)
+    public bool TryGetValue(out int? value)
     {
-        if (_tag is Tag.@int)
+        if (__nbu__tag is __Nbu__Tag.__nbu__packedField1)
         {
-            value = _packedField.@int;
-            return true;
-        }
-
-        value = default;
-        return false;
-    }
-    public bool TryGetValue([global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out string? value)
-    {
-        if (_tag is Tag.__RefType__)
-        {
-            value = _refTypeField as string;
+            value = __nbu__packedField.__nbu__packedField1;
             return value is not null;
         }
 
-        value = default;
-        return false;
+        return TryConvertValue(out value);
+    }
+    public bool TryGetValue([global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out string? value)
+    {
+        if (__nbu__tag is __Nbu__Tag.__RefType__)
+        {
+            value = __nbu__refTypeField as string;
+            return value is not null;
+        }
+
+        return TryConvertValue(out value);
     }
     public bool TryGetValue(out double value)
     {
-        if (_tag is Tag.@double)
+        if (__nbu__tag is __Nbu__Tag.__nbu__packedField2)
         {
-            value = _packedField.@double;
+            value = __nbu__packedField.__nbu__packedField2;
             return true;
         }
 
-        value = default;
-        return false;
+        return TryConvertValue(out value);
     }
     public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy value)
     {
-        if (_tag is Tag.NonBoxingUnions_Tests_GeneratorTests_Dummy)
+        if (__nbu__tag is __Nbu__Tag.__nbu__field1)
         {
-            value = _nonBoxingUnions_Tests_GeneratorTests_Dummy;
+            value = __nbu__field1;
             return true;
         }
 
-        value = default;
+        return TryConvertValue(out value);
+    }
+
+    private bool TryConvertValue<TOut>([global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output)
+    {
+        output = default;
+        bool result = __nbu__tag switch
+        {
+            __Nbu__Tag.__nbu__packedField1 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField1, out output),
+            __Nbu__Tag.__nbu__packedField2 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField2, out output),
+            __Nbu__Tag.__nbu__field1 => __Nbu__Converter.TryConvertValueType(__nbu__field1, out output),
+            __Nbu__Tag.__RefType__ => TryConvertFromReferenceType(__nbu__refTypeField, out output),
+            _ => false
+        };
+
+        return result;
+    }
+    private static bool TryConvertFromReferenceType<TOut>(object? value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output)
+    {
+        if (value is TOut t)
+        {
+            output = t;
+            return true;
+        }
+
+        output = default;
         return false;
     }
 
-    private enum Tag : byte
+    private enum __Nbu__Tag : byte
     {
         __Uninitialized__ = 0,
-        @int,
-        @double,
-        NonBoxingUnions_Tests_GeneratorTests_Dummy,
+        __nbu__packedField1,
+        __nbu__packedField2,
+        __nbu__field1,
         __RefType__
     }
+
+    [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
+    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit)]
+    private readonly struct __Nbu__PackedStruct
+    {
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly int? __nbu__packedField1;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly double __nbu__packedField2;
+
+        public __Nbu__PackedStruct(int? value) => __nbu__packedField1 = value;
+        public __Nbu__PackedStruct(double value) => __nbu__packedField2 = value;
+    }
 }
-#pragma warning restore CS0618
 
-[global::System.Obsolete("Internal generated type. Do not use directly.")]
 [global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "3.0.0")]
-[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-[global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit)]
-internal readonly struct __NonBoxingUnion_Generated_NonBoxingUnions_Tests_GeneratorTests_MyUnion_PackedStruct
+file static class __Nbu__Converter
 {
-    [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly int @int;
-    [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly double @double;
+    public static bool TryConvertValueType<TIn, TOut>(TIn value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output) =>
+        GenericConverter<TIn, TOut>.Convert(value, out output);
+    private static class GenericConverter<TIn, TOut>
+    {
+        private delegate bool ConvertHandler(TIn value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output);
+        private static readonly ConvertHandler Reader = CreateReader();
+        public static bool Convert(TIn value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output) =>
+            Reader(value, out output);
+        private static ConvertHandler CreateReader()
+        {
+            if (!typeof(TOut).IsValueType)
+                return BoxedConversion;
 
-    public __NonBoxingUnion_Generated_NonBoxingUnions_Tests_GeneratorTests_MyUnion_PackedStruct(int value) => @int = value;
-    public __NonBoxingUnion_Generated_NonBoxingUnions_Tests_GeneratorTests_MyUnion_PackedStruct(double value) => @double = value;
+            if (global::System.Nullable.GetUnderlyingType(typeof(TIn)) == typeof(TOut))
+                return typeof(GenericConverter<TIn, TOut>)
+                    .GetMethod(nameof(UnwrapNullable), global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Static)!
+                    .MakeGenericMethod(typeof(TOut))
+                    .CreateDelegate<ConvertHandler>();
+
+            if (global::System.Nullable.GetUnderlyingType(typeof(TOut)) == typeof(TIn))
+                return typeof(GenericConverter<TIn, TOut>)
+                    .GetMethod(nameof(WrapNullable), global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Static)!
+                    .MakeGenericMethod(typeof(TIn))
+                    .CreateDelegate<ConvertHandler>();
+
+            return NoConversion;
+        }
+        private static bool UnwrapNullable<T>(T? value, out T output) where T : struct
+        {
+            if (value.HasValue)
+            {
+                output = value.Value;
+                return true;
+            }
+            output = default;
+            return false;
+        }
+        private static bool WrapNullable<T>(T value, out T? output) where T : struct
+        {
+            output = value;
+            return true;
+        }
+        private static bool BoxedConversion<T1, T2>(T1 value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T2? output)
+        {
+            if (value is T2 t)
+            {
+                output = t;
+                return true;
+            }
+
+            output = default;
+            return false;
+        }
+        private static bool NoConversion<T1, T2>(T1 _, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T2? output)
+        {
+            output = default;
+            return false;
+        }
+    }
 }

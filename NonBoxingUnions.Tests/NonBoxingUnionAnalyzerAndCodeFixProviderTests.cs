@@ -148,6 +148,98 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 		await VerifyCodeFixProvider<RemoveRedundantAttributeArgumentProvider>(testCode, fixedCode);
 	}
 
+	[Test]
+	public async Task AnalyzerMarksUnionConstructorWithNonGenericType()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			[NonBoxingUnion<int, char>]
+			public partial struct MyUnion
+			{
+			    public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorShouldOnlyContainGenericType.Id}}:MyUnion|}(double value);
+			}
+			""";
+
+		await VerifyAnalyzer(testCode);
+	}
+
+	[Test]
+	public async Task AnalyzerMarksUnionConstructorWithMultipleTypes()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			[NonBoxingUnion<int, char>]
+			public partial struct MyUnion<T> where T : struct
+			{
+			    public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustOnlyAcceptSingleArgument.Id}}:MyUnion|}(T value, T? otherValue);
+			}
+			""";
+
+		await VerifyAnalyzer(testCode);
+	}
+
+	[Test]
+	public async Task AnalyzerMarksUnionConstructorWithIncorrectAccessibilityModifier()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			[NonBoxingUnion<int, char>]
+			public partial struct MyUnion<T> where T : struct
+			{
+			    private partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic.Id}}:MyUnion|}(T value);
+			    partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic.Id}}:MyUnion|}(T? value);
+			}
+			""";
+
+		const string fixedCode =
+			"""
+			namespace NonBoxingUnions.Tests;
+
+			[NonBoxingUnion<int, char>]
+			public partial struct MyUnion<T> where T : struct
+			{
+			    public partial MyUnion(T value);
+			    public partial MyUnion(T? value);
+			}
+			""";
+
+		await VerifyCodeFixProvider<UserDefinedCtorMustBePublicProvider>(testCode, fixedCode);
+	}
+
+	[Test]
+	public async Task AnalyzerMarksUnionConstructorMissingPartialModifier()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			[NonBoxingUnion<int, char>]
+			public partial struct MyUnion<T> where T : struct
+			{
+			    public {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePartial.Id}}:MyUnion|}(T value);
+			}
+			""";
+
+		const string fixedCode =
+			"""
+			namespace NonBoxingUnions.Tests;
+
+			[NonBoxingUnion<int, char>]
+			public partial struct MyUnion<T> where T : struct
+			{
+			    public partial MyUnion(T value);
+			}
+			""";
+
+		await VerifyCodeFixProvider<UserDefinedCtorMustBePartialProvider>(testCode, fixedCode);
+	}
+
 	private static async Task VerifyCodeFixProvider<TProvider>(string testCode, string fixedCode) where TProvider : CodeFixProvider, new()
 	{
 		NonBoxingUnionCodeFixProviderTest<TProvider> test = new()
@@ -155,7 +247,8 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 			TestCode = testCode,
 			FixedCode = fixedCode,
 			ReferenceAssemblies = Net110,
-			MarkupOptions = MarkupOptions.UseFirstDescriptor
+			MarkupOptions = MarkupOptions.UseFirstDescriptor,
+			CompilerDiagnostics = CompilerDiagnostics.None
 		};
 		test.TestBehaviors |= TestBehaviors.SkipGeneratedSourcesCheck;
 
@@ -168,7 +261,8 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 		{
 			TestCode = testCode,
 			ReferenceAssemblies = Net110,
-			MarkupOptions = MarkupOptions.UseFirstDescriptor
+			MarkupOptions = MarkupOptions.UseFirstDescriptor,
+			CompilerDiagnostics = CompilerDiagnostics.None
 		};
 		test.TestBehaviors |= TestBehaviors.SkipGeneratedSourcesCheck;
 

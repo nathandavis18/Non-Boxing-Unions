@@ -26,11 +26,11 @@ internal class NonBoxingUnionGeneratorTests
 			{
 			    public string Field1 = "";
 
-				public Dummy() {}
+			    public Dummy() {}
 			}
 			#pragma warning restore CS0649
 
-			[NonBoxingUnion<int, string, double, Dummy>]
+			[NonBoxingUnion<int?, string, double, Dummy>]
 			partial struct MyUnion;
 			""";
 
@@ -43,13 +43,22 @@ internal class NonBoxingUnionGeneratorTests
 	{
 		const string source =
 			"""
+			using System.Collections.Generic;
+
 			namespace NonBoxingUnions.Tests.GeneratorTests;
 
 			[NonBoxingUnion<int, string, double>]
 			partial struct MyUnion<T1, T2, T3, T4>
 				where T1 : struct
 				where T2 : class
-				where T3 : unmanaged;
+				where T3 : unmanaged
+			{
+			    public partial MyUnion(T1 value);
+			    public partial MyUnion(List<T2> value);
+			    public partial MyUnion(T3 value);
+			    public partial MyUnion(T4  value);
+			    public partial MyUnion(T2 value);
+			}
 			""";
 
 		await VerifyGenerator(source, "MyUnion{T1, T2, T3, T4}");

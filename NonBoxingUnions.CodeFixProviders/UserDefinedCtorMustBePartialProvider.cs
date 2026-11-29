@@ -45,8 +45,6 @@ internal sealed class UserDefinedCtorMustBePartialProvider : CodeFixProvider
 		ConstructorDeclarationSyntax constructor,
 		CancellationToken _)
 	{
-		SyntaxToken publicToken = SyntaxFactory.Token(SyntaxKind.PublicKeyword);
-
 		if (constructor.Modifiers.Any(SyntaxKind.PartialKeyword))
 			return Task.FromResult(document);
 

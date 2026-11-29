@@ -164,7 +164,7 @@ public partial class NonBoxingUnionTests
 		long bytesBefore = GC.GetAllocatedBytesForCurrentThread();
 
 		// Assign to double since all 3 types can be implicitly cast to double at compile time
-		double y = x switch
+		double _ = x switch
 		{
 			int i => i,
 			double d => d,
@@ -212,8 +212,8 @@ public partial class NonBoxingUnionTests
 		long bytesBefore = GC.GetAllocatedBytesForCurrentThread();
 
 		// Run both checks to confirm no boxing happens in either direction
-		bool result = u5.TryGetValue(out double? nullableIntValue);
-		result |= u5.TryGetValue(out double intValue);
+		bool result = u5.TryGetValue(out double? _);
+		result |= u5.TryGetValue(out double _);
 
 		long bytesAfter = GC.GetAllocatedBytesForCurrentThread();
 

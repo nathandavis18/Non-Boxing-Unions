@@ -238,7 +238,7 @@ internal static class UnionMemberHelpers
 
 				WriteConvertHelperMethod(cb, $"private static bool {boxed}<T1, T2>(T1 value, {NotNullAttribute}out T2? output)", "T2");
 
-				using (cb.WriteBlock($"private static bool {noConversion}<T1, T2>(T1 _, out T2? output)"))
+				using (cb.WriteBlock($"private static bool {noConversion}<T1, T2>(T1 _, {NotNullAttribute}out T2? output)"))
 				{
 					cb.AppendLine("output = default;");
 					cb.AppendLine("return false;");
@@ -282,7 +282,7 @@ internal static class UnionMemberHelpers
 			using (cb.WriteBlock($"if (value is {tOut} t)"))
 			{
 				cb.AppendLine("output = t;");
-				cb.AppendLine("return output is not null;");
+				cb.AppendLine("return true;");
 			}
 			cb.AppendLine();
 			cb.AppendLine("output = default;");
