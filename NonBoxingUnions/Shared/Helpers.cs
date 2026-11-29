@@ -51,14 +51,48 @@ internal static class Helpers
 
 		disableStructPacking |= ContainsOpenTypeParameter(typeSymbol);
 
+		HashSet<string> existingNames = [.. typeSymbol.GetMembers().Select(m => m.Name)];
+		int fieldCount = 1;
+
 		return new TypeModel(
 			typeSymbol.Name,
 			typeNamespace,
 			typeSymbol.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
 			containingTypes.ToEquatableArray(),
 			duplicateTypes.ToEquatableArray(),
-			types.Select(t => new Parameter(t.Item1.ToDisplayString(Format), GetFieldType(t.Item1, disableStructPacking, typeSymbol.IsRefLikeType), CanTypeBeNull(t.Item1))).ToEquatableArray(),
-			IsSymbolPartial(typeSymbol));
+			types.Select(t => new FieldInfo(
+				t.Item1.ToDisplayString(Format),
+				GenerateFieldName(existingNames, GetFieldType(t.Item1, disableStructPacking, typeSymbol.IsRefLikeType), ref fieldCount),
+				GetFieldType(t.Item1, disableStructPacking, typeSymbol.IsRefLikeType),
+				CanTypeBeNull(t.Item1))).ToEquatableArray(),
+				IsSymbolPartial(typeSymbol));
+	}
+
+	private static string GenerateFieldName(HashSet<string> existingNames, FieldType fieldType, ref int fieldCount)
+	{
+		const string packedFieldIdentifier = "packedField";
+		const string otherFieldIdentifier = "field";
+		if (fieldType is FieldType.ReferenceType)
+		{
+			existingNames.Add(Constants.RefTypeFieldIdentifier);
+			return Constants.RefTypeFieldIdentifier;
+		}
+
+		if (fieldType is FieldType.PackedStruct)
+		{
+			int packedStructCounter = 1;
+			string nameToUse = $"{Constants.FieldPrefix}{packedFieldIdentifier}{packedStructCounter++}";
+			while (!existingNames.Add(nameToUse))
+				nameToUse = $"{Constants.FieldPrefix}{packedFieldIdentifier}{packedStructCounter++}";
+
+			return nameToUse;
+		}
+
+		string name = $"{Constants.FieldPrefix}{otherFieldIdentifier}{fieldCount++}";
+		while (!existingNames.Add(name))
+			name = $"{Constants.FieldPrefix}{otherFieldIdentifier}{fieldCount++}";
+
+		return name;
 	}
 
 	private static bool CanTypeBeNull(ITypeSymbol symbol) => !symbol.IsValueType || symbol.OriginalDefinition.SpecialType is SpecialType.System_Nullable_T;
