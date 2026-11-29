@@ -11,6 +11,7 @@ internal static class GeneratorHelpers
 	internal static void RegisterPostInitializationOutput(IncrementalGeneratorPostInitializationContext ctx)
 	{
 		ctx.AddEmbeddedAttributeDefinition();
+		CreateFieldAttribute(ctx);
 
 		CodeBuilder cb = new(Constants.AttributeNamespace);
 
@@ -92,5 +93,29 @@ internal static class GeneratorHelpers
 		sb.Append(source.FullName.Replace('<', '{').Replace('>', '}'));
 
 		return sb.ToString();
+	}
+
+	private static void CreateFieldAttribute(IncrementalGeneratorPostInitializationContext ctx)
+	{
+		CodeBuilder cb = new(Constants.AttributeNamespace);
+		cb.AppendLine(
+			$"""
+			/// <summary>
+			/// Designates a field as a member of a union. The designated field must be marked as <see langword="readonly"/>. <br />
+			/// Must be used inside a <see langword="struct"/> marked with a <see cref="global::{Constants.AttributeNamespace}.{Constants.AttributeName}"/> attribute.
+			/// Provides no functionality otherwise.
+			/// </summary>
+			/// <remarks>
+			/// While this attribute supports fields of any type, it is only intended to be used to mark fields using a generic type.
+			/// If the requested type is not a generic type, prefer specifying the type on the <see cref="global::{Constants.AttributeNamespace}.{Constants.AttributeName}"/> attribute instead.
+			/// </remarks>
+			""");
+
+		cb.AppendEmbeddedAttribute();
+		cb.AppendGeneratedCodeAttribute();
+		cb.AppendLine("[global::System.AttributeUsage(global::System.AttributeTargets.Field, AllowMultiple = false)]");
+		cb.AppendLine($"internal sealed class {Constants.FieldAttributeName} : global::System.Attribute;");
+
+		ctx.AddSource($"{Constants.FieldAttributeName}.g.cs", SourceText.From(cb.ToString(), Encoding.UTF8));
 	}
 }
