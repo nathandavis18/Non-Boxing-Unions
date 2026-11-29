@@ -7,8 +7,6 @@ internal readonly record struct ContainingType(string Name, string FullName, boo
 
 internal readonly record struct FieldInfo(string FullyQualifiedName, string FieldName, FieldType Type, bool IsNullable, bool IsUserDefined);
 
-internal readonly record struct UserDefinedCtor(bool IsPublic, bool ContainsGenericType, bool ContainsExactlyOneType, bool IsPartial, EquatableLocation Location);
-
 internal readonly record struct EquatableLocation(string FilePath, TextSpan Source, LinePositionSpan Position)
 {
 	public EquatableLocation(Location location)
@@ -27,7 +25,6 @@ internal readonly record struct TypeModel(
 	EquatableArray<ContainingType> ContainingTypes,
 	EquatableArray<DuplicateType> DuplicateTypes,
 	EquatableArray<FieldInfo> Parameters,
-	EquatableArray<UserDefinedCtor> UserCtors,
 	bool IsPartial);
 
 internal enum FieldType

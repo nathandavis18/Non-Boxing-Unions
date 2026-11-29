@@ -4,12 +4,13 @@ using Microsoft.CodeAnalysis.CodeFixes;
 using NonBoxingUnions.Shared;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Composition;
 using System.Threading;
 using System.Threading.Tasks;
 
 namespace NonBoxingUnions.CodeFixProviders;
 
-[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(DuplicateUnionTypeProvider))]
+[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(DuplicateUnionTypeProvider)), Shared]
 internal sealed class DuplicateUnionTypeProvider : CodeFixProvider
 {
 	public override ImmutableArray<string> FixableDiagnosticIds => [NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id];

@@ -5,12 +5,13 @@ using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using NonBoxingUnions.Shared;
 using System.Collections.Immutable;
+using System.Composition;
 using System.Threading;
 using System.Threading.Tasks;
 
 namespace NonBoxingUnions.CodeFixProviders;
 
-[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(MissingPartialKeywordProvider))]
+[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(MissingPartialKeywordProvider)), Shared]
 internal sealed class MissingPartialKeywordProvider : CodeFixProvider
 {
 	public override ImmutableArray<string> FixableDiagnosticIds => [NonBoxingUnionDiagnostics.UnionMustBePartialRule.Id];

@@ -91,15 +91,30 @@ internal static class Helpers
 			containingTypes.ToEquatableArray(),
 			duplicateTypes.ToEquatableArray(),
 			combinedFields.ToEquatableArray(),
-			typeSymbol.InstanceConstructors
-				.Where(c => !c.IsImplicitlyDeclared && !c.DeclaringSyntaxReferences.Any(r => r.SyntaxTree.FilePath.EndsWith(".g.cs")))
-				.Select(c => new UserDefinedCtor(
-					c.DeclaredAccessibility is Accessibility.Public,
-					c.Parameters.Length == 1 && ContainsOpenTypeParameter(c.Parameters[0].Type), 
-					c.Parameters.Length == 1,
-					c.IsPartialDefinition,
-					new EquatableLocation(c.Locations.FirstOrDefault(l => l.IsInSource) ?? Location.None))).ToEquatableArray(),
 			IsSymbolPartial(typeSymbol));
+	}
+
+	internal static bool ContainsOpenTypeParameter(ITypeSymbol type)
+	{
+		if (type.TypeKind == TypeKind.TypeParameter)
+			return true;
+
+		if (type is IPointerTypeSymbol pointerType)
+			return ContainsOpenTypeParameter(pointerType.PointedAtType);
+
+		if (type is INamedTypeSymbol namedType)
+		{
+			for (INamedTypeSymbol? current = namedType; current is not null; current = current.ContainingType)
+			{
+				foreach (var typeArg in current.TypeArguments)
+				{
+					if (ContainsOpenTypeParameter(typeArg))
+						return true;
+				}
+			}
+		}
+
+		return false;
 	}
 
 	private static string GenerateFieldName(HashSet<string> existingNames, FieldType fieldType, ref int fieldCount)
@@ -206,27 +221,4 @@ internal static class Helpers
 
 	private static bool IsPartial(ITypeSymbol symbol) =>
 		symbol.DeclaringSyntaxReferences.Any(r => r.GetSyntax() is TypeDeclarationSyntax t && t.Modifiers.Any(SyntaxKind.PartialKeyword));
-
-	private static bool ContainsOpenTypeParameter(ITypeSymbol type)
-	{
-		if (type.TypeKind == TypeKind.TypeParameter)
-			return true;
-
-		if (type is IPointerTypeSymbol pointerType)
-			return ContainsOpenTypeParameter(pointerType.PointedAtType);
-
-		if (type is INamedTypeSymbol namedType)
-		{
-			for (INamedTypeSymbol? current = namedType; current is not null; current = current.ContainingType)
-			{
-				foreach (var typeArg in current.TypeArguments)
-				{
-					if (ContainsOpenTypeParameter(typeArg))
-						return true;
-				}
-			}
-		}
-
-		return false;
-	}
 }

@@ -47,41 +47,38 @@ internal static class ModelVerification
 				string.Join(",", source.ContainingTypes.Where(t => !t.IsPartial).Select(t => t.Name))));
 		}
 
-		foreach (UserDefinedCtor ctor in source.UserCtors)
-		{
-			if (!ctor.IsPublic)
-				tmpDiagnostics.Add(new DiagnosticData(
-					NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic,
-					ctor.Location.ToLocation(),
-					MessageFormatArguments: source.Name));
-
-			if (!ctor.ContainsExactlyOneType)
-				tmpDiagnostics.Add(new DiagnosticData(
-					NonBoxingUnionDiagnostics.UserDefinedCtorMustOnlyAcceptSingleArgument,
-					ctor.Location.ToLocation(),
-					MessageFormatArguments: source.Name));
-
-			if (!ctor.IsPartial)
-				tmpDiagnostics.Add(new DiagnosticData(
-					NonBoxingUnionDiagnostics.UserDefinedCtorMustBePartial,
-					ctor.Location.ToLocation(),
-					MessageFormatArguments: source.Name));
-		}
-
 		diagnostics = tmpDiagnostics;
 		return diagnostics.Count == 0;
 	}
 
-	internal static bool HasAdditionalDiagnositcData(TypeModel source, ref IReadOnlyList<DiagnosticData> diagnostics)
+	internal static bool HasConstructorDiagnositcData(TypeModel source, IEnumerable<IMethodSymbol> ctors, ref IReadOnlyList<DiagnosticData> diagnostics)
 	{
 		List<DiagnosticData> tmpDiagnostics = [.. diagnostics];
 
-		foreach (UserDefinedCtor ctor in source.UserCtors)
+		foreach (IMethodSymbol ctor in ctors)
 		{
-			if (!ctor.ContainsGenericType)
+			if (ctor.DeclaredAccessibility is not Accessibility.Public)
+				tmpDiagnostics.Add(new DiagnosticData(
+					NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic,
+					ctor.Locations.FirstOrDefault() ?? Location.None,
+					MessageFormatArguments: source.Name));
+
+			if (ctor.Parameters.Length != 1)
+				tmpDiagnostics.Add(new DiagnosticData(
+					NonBoxingUnionDiagnostics.UserDefinedCtorMustOnlyAcceptSingleArgument,
+					ctor.Locations.FirstOrDefault() ?? Location.None,
+					MessageFormatArguments: source.Name));
+
+			if (!ctor.IsPartialDefinition)
+				tmpDiagnostics.Add(new DiagnosticData(
+					NonBoxingUnionDiagnostics.UserDefinedCtorMustBePartial,
+					ctor.Locations.FirstOrDefault() ?? Location.None,
+					MessageFormatArguments: source.Name));
+
+			if (ctor.Parameters.Length == 1 && !Helpers.ContainsOpenTypeParameter(ctor.Parameters[0].Type))
 				tmpDiagnostics.Add(new DiagnosticData(
 					NonBoxingUnionDiagnostics.UserDefinedCtorShouldOnlyContainGenericType,
-					ctor.Location.ToLocation()));
+					ctor.Locations.FirstOrDefault() ?? Location.None));
 		}
 
 		diagnostics = tmpDiagnostics;

@@ -6,14 +6,15 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 using NonBoxingUnions.Shared;
 using System.Collections.Generic;
 using System.Collections.Immutable;
+using System.Composition;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 
 namespace NonBoxingUnions.CodeFixProviders;
 
-[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(AllEnclosingTypesMustBePartialProvider))]
-internal class AllEnclosingTypesMustBePartialProvider : CodeFixProvider
+[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(AllEnclosingTypesMustBePartialProvider)), Shared]
+internal sealed class AllEnclosingTypesMustBePartialProvider : CodeFixProvider
 {
 	public override ImmutableArray<string> FixableDiagnosticIds => [NonBoxingUnionDiagnostics.AllEnclosingTypesMustBePartialRule.Id];
 

@@ -4,12 +4,13 @@ using Microsoft.CodeAnalysis.CodeFixes;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using NonBoxingUnions.Shared;
 using System.Collections.Immutable;
+using System.Composition;
 using System.Threading;
 using System.Threading.Tasks;
 
 namespace NonBoxingUnions.CodeFixProviders;
 
-[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(RemoveRedundantAttributeArgumentProvider))]
+[ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(RemoveRedundantAttributeArgumentProvider)), Shared]
 internal sealed class RemoveRedundantAttributeArgumentProvider : CodeFixProvider
 {
 	public override ImmutableArray<string> FixableDiagnosticIds => [NonBoxingUnionDiagnostics.RedundantDefaultRule.Id];
