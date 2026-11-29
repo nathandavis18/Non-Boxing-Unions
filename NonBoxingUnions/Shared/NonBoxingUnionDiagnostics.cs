@@ -47,7 +47,7 @@ internal static class NonBoxingUnionDiagnostics
 	internal static readonly DiagnosticDescriptor UserDefinedCtorMustOnlyAcceptSingleArgument = new(
 		id: "NBU006",
 		title: "Union Constructor Must Only Accept A Single Argument",
-		messageFormat: "Constructor of NonBoxingUnion '{0}' must accept a single argument",
+		messageFormat: "Constructor of NonBoxingUnion '{0}' must accept exactly 1 argument",
 		category: "NonBoxingUnion",
 		defaultSeverity: DiagnosticSeverity.Error,
 		isEnabledByDefault: true);

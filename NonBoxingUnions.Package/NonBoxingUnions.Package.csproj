@@ -13,7 +13,7 @@
 
   <PropertyGroup>
     <PackageId>NonBoxingUnions.Generator</PackageId>
-    <Version>2.0.0</Version>
+    <Version>3.0.0</Version>
     <Authors>Nathan Davis</Authors>
     <Description>A source generator for creating non-boxing unions</Description>
     <Copyright>Copyright © 2026 Nathan Davis</Copyright>
@@ -23,9 +23,11 @@
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/nathandavis18/Non-Boxing-Unions</PackageProjectUrl>
     <PackageReleaseNotes>
-      - Added new Error Codes when the NonBoxingUnion's struct or its enclosing types are not declared as partial.
-      - Performs struct packing, bringing the union's size down drastically for unions that declare lots of value types.
-      - Increased type limit to support up to 2,147,483,647 (`int.MaxValue`)
+      - Enabled support for generic types via a user defined partial constructor.
+      - Fixed an issue where non-disjoint types did not resolve correctly.
+      - Added analyzer warnings/errors for the new constructor definitions.
+      - Added code fix providers for the new analyzer errors.
+      - Added better handling to try and ensure no naming conflicts happen with user defined variables.
     </PackageReleaseNotes>
 
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
