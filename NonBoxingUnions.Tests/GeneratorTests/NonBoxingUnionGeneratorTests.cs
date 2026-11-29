@@ -121,7 +121,7 @@ internal class NonBoxingUnionGeneratorTests
 		GeneratorDriverRunResult results2 = driver.GetRunResult();
 
 		GeneratorRunResult result = results2.Results.Single();
-		IncrementalStepRunReason[] outputSteps = result.TrackedOutputSteps.SelectMany(kvp => kvp.Value).SelectMany(step => step.Outputs.Select(o => o.Reason)).ToArray();
+		IncrementalStepRunReason[] outputSteps = [.. result.TrackedOutputSteps.SelectMany(kvp => kvp.Value).SelectMany(step => step.Outputs.Select(o => o.Reason))];
 
 		Assert.That(outputSteps, Is.Not.Empty);
 		foreach (IncrementalStepRunReason step in outputSteps)

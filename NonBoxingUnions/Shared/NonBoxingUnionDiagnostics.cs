@@ -36,8 +36,40 @@ internal static class NonBoxingUnionDiagnostics
 		defaultSeverity: DiagnosticSeverity.Error,
 		isEnabledByDefault: true);
 
-	internal static readonly DiagnosticDescriptor RedundantDefaultRule = new(
+	internal static readonly DiagnosticDescriptor UserDefinedCtorMustBePublic = new(
 		id: "NBU005",
+		title: "Union Constructor Must Be Public",
+		messageFormat: "Constructor of NonBoxingUnion '{0}' must be declared as public",
+		category: "NonBoxingUnion",
+		defaultSeverity: DiagnosticSeverity.Error,
+		isEnabledByDefault: true);
+
+	internal static readonly DiagnosticDescriptor UserDefinedCtorMustOnlyAcceptSingleArgument = new(
+		id: "NBU006",
+		title: "Union Constructor Must Only Accept A Single Argument",
+		messageFormat: "Constructor of NonBoxingUnion '{0}' must accept a single argument",
+		category: "NonBoxingUnion",
+		defaultSeverity: DiagnosticSeverity.Error,
+		isEnabledByDefault: true);
+
+	internal static readonly DiagnosticDescriptor UserDefinedCtorMustBePartial = new(
+		id: "NBU007",
+		title: "Union Constructor Must Be Declared As Partial",
+		messageFormat: "Constructor of NonBoxingUnion '{0}' must be partial",
+		category: "NonBoxingUnion",
+		defaultSeverity: DiagnosticSeverity.Error,
+		isEnabledByDefault: true);
+
+	internal static readonly DiagnosticDescriptor UserDefinedCtorShouldOnlyContainGenericType = new(
+		id: "NBU050",
+		title: "Non Generic Type in User Defined Constructor",
+		messageFormat: "Prefer declaring non-generic types in the attribute",
+		category: "NonBoxingUnion",
+		defaultSeverity: DiagnosticSeverity.Warning,
+		isEnabledByDefault: true);
+
+	internal static readonly DiagnosticDescriptor RedundantDefaultRule = new(
+		id: "NBU100",
 		title: "Redundant Attribute Parameter Value",
 		messageFormat: "Setting '{0}' to its default value '{1}' is redundant",
 		category: "NonBoxingUnion",

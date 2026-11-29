@@ -5,7 +5,9 @@ namespace NonBoxingUnions.Shared;
 
 internal readonly record struct ContainingType(string Name, string FullName, bool IsValueType, bool IsRecord, int Arity, bool IsPartial, EquatableLocation Location);
 
-internal readonly record struct FieldInfo(string FullyQualifiedName, string FieldName, FieldType Type, bool IsNullable);
+internal readonly record struct FieldInfo(string FullyQualifiedName, string FieldName, FieldType Type, bool IsNullable, bool IsUserDefined);
+
+internal readonly record struct UserDefinedCtor(bool IsPublic, bool ContainsGenericType, bool ContainsExactlyOneType, bool IsPartial, EquatableLocation Location);
 
 internal readonly record struct EquatableLocation(string FilePath, TextSpan Source, LinePositionSpan Position)
 {
@@ -25,6 +27,7 @@ internal readonly record struct TypeModel(
 	EquatableArray<ContainingType> ContainingTypes,
 	EquatableArray<DuplicateType> DuplicateTypes,
 	EquatableArray<FieldInfo> Parameters,
+	EquatableArray<UserDefinedCtor> UserCtors,
 	bool IsPartial);
 
 internal enum FieldType

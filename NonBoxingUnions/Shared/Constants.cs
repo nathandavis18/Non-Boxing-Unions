@@ -4,7 +4,6 @@ internal static class Constants
 {
 	internal const string AttributeNamespace = "NonBoxingUnions";
 	internal const string AttributeName = "NonBoxingUnionAttribute";
-	internal const string FieldAttributeName = "UnionField";
 	internal const string DisableStructPacking = "DisableStructPacking";
 	internal const string TypePrefix = "__Nbu__";
 	internal const string FieldPrefix = "__nbu__";

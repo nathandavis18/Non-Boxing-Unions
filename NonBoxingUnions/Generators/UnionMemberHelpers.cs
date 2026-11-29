@@ -36,7 +36,8 @@ internal static class UnionMemberHelpers
 	{
 		foreach (FieldInfo type in model.Parameters)
 		{
-			using (cb.WriteBlock($"public {model.Name}({type.FullyQualifiedName} value)"))
+			string? partialModifier = type.IsUserDefined ? "partial " : null;
+			using (cb.WriteBlock($"public {partialModifier}{model.Name}({type.FullyQualifiedName} value)"))
 			{
 				cb.AppendLine($"{TagFieldIdentifier} = {TagEnumIdentifier}.{GetEnumIdentifier(type)};");
 				if (type.Type is FieldType.PackedStruct)

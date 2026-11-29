@@ -291,7 +291,14 @@ public partial class NonBoxingUnionTests
 	private partial struct GenericUnion<T1, T2, T3, T4>
 		where T1 : unmanaged
 		where T2 : struct
-		where T3 : class;
+		where T3 : class
+	{
+		public partial GenericUnion(T1 value);
+		public partial GenericUnion(T2 value);
+		public partial GenericUnion(T3 value);
+		public partial GenericUnion(T4 value);
+		public partial GenericUnion(List<int> value);
+	}
 
 	private interface ITest1;
 	private interface ITest2;

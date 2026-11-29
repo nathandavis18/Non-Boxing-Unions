@@ -13,11 +13,8 @@ internal static class Helpers
 
 	internal static TypeModel GetTypeModelForUnion(AttributeData attribute, INamedTypeSymbol typeSymbol, bool disableStructPacking)
 	{
-		(ITypeSymbol, Location)[] types =
-		[
-			.. GetTypesFromAttributeData(attribute),
-			.. typeSymbol.TypeArguments.Select(t => (t, t.Locations.FirstOrDefault() ?? Location.None))
-		];
+		(ITypeSymbol, Location)[] types = [.. GetTypesFromAttributeData(attribute)];
+
 		HashSet<ITypeSymbol> seen = new(SymbolEqualityComparer.Default);
 		List<DuplicateType> duplicateTypes = [];
 
@@ -50,9 +47,42 @@ internal static class Helpers
 		}
 
 		disableStructPacking |= ContainsOpenTypeParameter(typeSymbol);
-
 		HashSet<string> existingNames = [.. typeSymbol.GetMembers().Select(m => m.Name)];
 		int fieldCount = 1;
+
+		List<(ITypeSymbol symbol, FieldType type)> userFieldsInfo = [];
+		foreach (IMethodSymbol constructor in typeSymbol.InstanceConstructors)
+		{
+			if (constructor.DeclaringSyntaxReferences.Any(r => r.SyntaxTree.FilePath.EndsWith(".g.cs")) || constructor.Parameters.Length != 1)
+				continue;
+
+			ITypeSymbol type = constructor.Parameters[0].Type;
+			if (!seen.Add(type))
+				duplicateTypes.Add(new DuplicateType(
+					type.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
+					new EquatableLocation(constructor.Locations.FirstOrDefault(l => l.IsInSource) ?? Location.None)));
+
+			userFieldsInfo.Add((type, GetFieldType(type, disableStructPacking, typeSymbol.IsRefLikeType)));
+		}
+
+		IEnumerable<FieldInfo> userFields = userFieldsInfo.Select(f => new FieldInfo(
+			f.symbol.ToDisplayString(Format),
+			f.type is FieldType.ReferenceType ? Constants.RefTypeFieldIdentifier : GenerateFieldName(existingNames, f.type, ref fieldCount),
+			f.type,
+			CanTypeBeNull(f.symbol),
+			true
+			));
+
+		IEnumerable<(ITypeSymbol symbol, FieldType type)> otherFieldsInfo = types.Select(t => (t.Item1, GetFieldType(t.Item1, disableStructPacking, typeSymbol.IsRefLikeType)));
+
+		IEnumerable<FieldInfo> otherFields = otherFieldsInfo.Select(f => new FieldInfo(
+			f.symbol.ToDisplayString(Format),
+			f.type is FieldType.ReferenceType ? Constants.RefTypeFieldIdentifier : GenerateFieldName(existingNames, f.type, ref fieldCount),
+			f.type,
+			CanTypeBeNull(f.symbol),
+			false));
+
+		IEnumerable<FieldInfo> combinedFields = [.. userFields, .. otherFields];
 
 		return new TypeModel(
 			typeSymbol.Name,
@@ -60,23 +90,22 @@ internal static class Helpers
 			typeSymbol.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
 			containingTypes.ToEquatableArray(),
 			duplicateTypes.ToEquatableArray(),
-			types.Select(t => new FieldInfo(
-				t.Item1.ToDisplayString(Format),
-				GenerateFieldName(existingNames, GetFieldType(t.Item1, disableStructPacking, typeSymbol.IsRefLikeType), ref fieldCount),
-				GetFieldType(t.Item1, disableStructPacking, typeSymbol.IsRefLikeType),
-				CanTypeBeNull(t.Item1))).ToEquatableArray(),
-				IsSymbolPartial(typeSymbol));
+			combinedFields.ToEquatableArray(),
+			typeSymbol.InstanceConstructors
+				.Where(c => !c.IsImplicitlyDeclared && !c.DeclaringSyntaxReferences.Any(r => r.SyntaxTree.FilePath.EndsWith(".g.cs")))
+				.Select(c => new UserDefinedCtor(
+					c.DeclaredAccessibility is Accessibility.Public,
+					c.Parameters.Length == 1 && ContainsOpenTypeParameter(c.Parameters[0].Type), 
+					c.Parameters.Length == 1,
+					c.IsPartialDefinition,
+					new EquatableLocation(c.Locations.FirstOrDefault(l => l.IsInSource) ?? Location.None))).ToEquatableArray(),
+			IsSymbolPartial(typeSymbol));
 	}
 
 	private static string GenerateFieldName(HashSet<string> existingNames, FieldType fieldType, ref int fieldCount)
 	{
 		const string packedFieldIdentifier = "packedField";
 		const string otherFieldIdentifier = "field";
-		if (fieldType is FieldType.ReferenceType)
-		{
-			existingNames.Add(Constants.RefTypeFieldIdentifier);
-			return Constants.RefTypeFieldIdentifier;
-		}
 
 		if (fieldType is FieldType.PackedStruct)
 		{
@@ -102,11 +131,28 @@ internal static class Helpers
 		AttributeSyntax attributeSyntax = (AttributeSyntax)attributeData.ApplicationSyntaxReference!.GetSyntax();
 		if (attributeData.ConstructorArguments.Length > 0)
 		{
-			if (attributeSyntax.ArgumentList?.Arguments.Count is not > 0)
+			if (attributeSyntax.ArgumentList?.Arguments.FirstOrDefault() is not { } argument)
 				return [];
 
-			return attributeData.ConstructorArguments[0].Values.Where(kvp => kvp.Value is ITypeSymbol)
-				.Zip(attributeSyntax.ArgumentList.Arguments.Where(a => a.Expression is TypeOfExpressionSyntax), (ctor, @typeof) => ((ITypeSymbol)ctor.Value!, @typeof.GetLocation()));
+			TypeOfExpressionSyntax[] typeOfExpressions =
+				argument.Expression switch
+				{
+					ArrayCreationExpressionSyntax array =>
+						[.. array.Initializer?.Expressions.OfType<TypeOfExpressionSyntax>() ?? []],
+
+					ImplicitArrayCreationExpressionSyntax array =>
+						[.. array.Initializer.Expressions.OfType<TypeOfExpressionSyntax>()],
+
+					_ => [.. attributeSyntax.ArgumentList!.Arguments
+								.SelectMany(a => a.DescendantNodesAndSelf())
+								.OfType<TypeOfExpressionSyntax>()]
+				};
+
+			if (attributeData.ConstructorArguments[0].Values.Length == typeOfExpressions.Length)
+				return attributeData.ConstructorArguments[0].Values.Where(kvp => kvp.Value is ITypeSymbol)
+					.Zip(typeOfExpressions, (ctor, @typeof) => ((ITypeSymbol)ctor.Value!, @typeof.GetLocation()));
+
+			return attributeData.ConstructorArguments[0].Values.Select(t => ((ITypeSymbol)t.Value!, argument.GetLocation()));
 		}
 
 		GenericNameSyntax genericName = attributeSyntax.Name.DescendantNodesAndSelf().OfType<GenericNameSyntax>().First();

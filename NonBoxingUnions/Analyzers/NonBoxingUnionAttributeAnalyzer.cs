@@ -22,6 +22,10 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 		NonBoxingUnionDiagnostics.UnionMustDeclareTypeRule,
 		NonBoxingUnionDiagnostics.UnionMustBePartialRule,
 		NonBoxingUnionDiagnostics.AllEnclosingTypesMustBePartialRule,
+		NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic,
+		NonBoxingUnionDiagnostics.UserDefinedCtorMustOnlyAcceptSingleArgument,
+		NonBoxingUnionDiagnostics.UserDefinedCtorMustBePartial,
+		NonBoxingUnionDiagnostics.UserDefinedCtorShouldOnlyContainGenericType,
 		NonBoxingUnionDiagnostics.RedundantDefaultRule,
 	];
 
@@ -79,14 +83,17 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 			return;
 
 		TypeModel model = Helpers.GetTypeModelForUnion(attribute, type, false);
-		if (ModelVerification.IsModelValid(model, out IReadOnlyList<DiagnosticData> diagnostics))
+
+		bool hasDiagnostics = !ModelVerification.IsModelValid(model, out IReadOnlyList<DiagnosticData> diagnostics);
+		hasDiagnostics |= ModelVerification.HasAdditionalDiagnositcData(model, ref diagnostics);
+		if (!hasDiagnostics)
 			return;
 
 		foreach (DiagnosticData diagnostic in diagnostics)
 		{
 			context.ReportDiagnostic(Diagnostic.Create(
 				diagnostic.Descriptor,
-				type.DeclaringSyntaxReferences.First().GetSyntax().GetLocation(),
+				diagnostic.Location == Location.None ? type.DeclaringSyntaxReferences.First().GetSyntax().GetLocation() : diagnostic.Location,
 				diagnostic.AdditionalLocations,
 				diagnostic.MessageFormatArguments));
 		}
