@@ -91,6 +91,9 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				cb.AppendLine("}");
 			}
 
+			if (source.Parameters.Any(p => p.Type is FieldType.PackedStruct or FieldType.NonPackedStruct or FieldType.GenericType))
+				UnionMemberHelpers.WriteValueConverter(cb);
+
 			spc.AddSource($"{GetFileHintName(source)}", SourceText.From(cb.ToString(), Encoding.UTF8));
 		});
 	}

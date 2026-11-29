@@ -8,6 +8,8 @@ namespace NonBoxingUnions.Generators;
 internal static class UnionMemberHelpers
 {
 	private const string NotNullAttribute = "[global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] ";
+	private const string ConverterHelper = $"{Constants.TypePrefix}Converter";
+	private const string ConverterHelperMethod = "TryConvertValueType";
 	private const string PackedStructIdentifier = $"{Constants.TypePrefix}PackedStruct";
 	private const string PackableFieldIdentifier = $"{Constants.FieldPrefix}packedField";
 	private const string RefTypeEnumIdentifier = "__RefType__";
@@ -111,16 +113,13 @@ internal static class UnionMemberHelpers
 	internal static void AppendConvertHelperMethods(CodeBuilder cb, TypeModel model)
 	{
 		WriteTryConvertValueMethod(cb, model.Parameters.AsImmutableArray());
-
-		if (model.Parameters.Any(p => p.Type is FieldType.PackedStruct or FieldType.NonPackedStruct or FieldType.GenericType))
-			WriteConvertHelperMethod(cb, $"private static bool TryConvertFromValueType<TIn, TOut>(TIn? value, {NotNullAttribute}out TOut? output)");
 		if (model.Parameters.Any(p => p.Type is FieldType.ReferenceType or FieldType.GenericType))
-			WriteConvertHelperMethod(cb, $"private static bool TryConvertFromReferenceType<TOut>(object? value, {NotNullAttribute}out TOut? output)");
+			WriteConvertHelperMethod(cb, $"private static bool TryConvertFromReferenceType<TOut>(object? value, {NotNullAttribute}out TOut? output)", "TOut");
 		if (model.Parameters.Any(p => p.Type is FieldType.GenericType))
 			cb.AppendLine(
 				$"""
 				private static bool TryConvertFromGenericType<TIn, TOut>(TIn? value, {NotNullAttribute}out TOut? output) =>
-				    typeof(TIn).IsValueType ? TryConvertFromValueType(value, out output) : TryConvertFromReferenceType(value, out output);
+				    typeof(TIn).IsValueType ? {ConverterHelper}.{ConverterHelperMethod}(value, out output) : TryConvertFromReferenceType(value, out output);
 				""");
 	}
 
@@ -164,6 +163,90 @@ internal static class UnionMemberHelpers
 		}
 	}
 
+	internal static void WriteValueConverter(CodeBuilder cb)
+	{
+		const string subType = "GenericConverter";
+		const string convertMethod = "Convert";
+		const string convertHandler = "ConvertHandler";
+		const string reader = "Reader";
+		const string createReader = "CreateReader";
+		const string unwrap = "UnwrapNullable";
+		const string wrap = "WrapNullable";
+		const string boxed = "BoxedConversion";
+		const string noConversion = "NoConversion";
+
+		const string flags = "global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Static";
+
+		using (cb.WriteBlock($"file static class {ConverterHelper}"))
+		{
+			cb.AppendLine(
+				$"""
+				public static bool {ConverterHelperMethod}<TIn, TOut>(TIn value, {NotNullAttribute}out TOut? output) =>
+				    {subType}<TIn, TOut>.{convertMethod}(value, out output);
+				""");
+
+			using (cb.WriteBlock($"private static class {subType}<TIn, TOut>"))
+			{
+				cb.AppendLine($"private delegate bool {convertHandler}(TIn value, {NotNullAttribute}out TOut? output);");
+				cb.AppendLine($"private static readonly {convertHandler} {reader} = {createReader}();");
+				cb.AppendLine(
+					$"""
+					public static bool {convertMethod}(TIn value, {NotNullAttribute}out TOut? output) =>
+					    {reader}(value, out output);
+					""");
+
+				using (cb.WriteBlock($"private static {convertHandler} {createReader}()"))
+				{
+					cb.AppendLine(
+						$"""
+						if (!typeof(TOut).IsValueType)
+						    return {boxed};
+
+						if (global::System.Nullable.GetUnderlyingType(typeof(TIn)) == typeof(TOut))
+						    return typeof({subType}<TIn, TOut>)
+						        .GetMethod(nameof({unwrap}), {flags})!
+						        .MakeGenericMethod(typeof(TOut))
+						        .CreateDelegate<{convertHandler}>();
+
+						if (global::System.Nullable.GetUnderlyingType(typeof(TOut)) == typeof(TIn))
+						    return typeof({subType}<TIn, TOut>)
+						        .GetMethod(nameof({wrap}), {flags})!
+						        .MakeGenericMethod(typeof(TIn))
+						        .CreateDelegate<{convertHandler}>();
+
+						return {noConversion};
+						""");
+				}
+
+				using (cb.WriteBlock($"private static bool {unwrap}<T>(T? value, out T output) where T : struct"))
+				{
+					using (cb.WriteBlock("if (value.HasValue)"))
+					{
+						cb.AppendLine("output = value.Value;");
+						cb.AppendLine("return true;");
+					}
+
+					cb.AppendLine("output = default;");
+					cb.AppendLine("return false;");
+				}
+
+				using (cb.WriteBlock($"private static bool {wrap}<T>(T value, out T? output) where T : struct"))
+				{
+					cb.AppendLine("output = value;");
+					cb.AppendLine("return true;");
+				}
+
+				WriteConvertHelperMethod(cb, $"private static bool {boxed}<T1, T2>(T1 value, {NotNullAttribute}out T2? output)", "T2");
+
+				using (cb.WriteBlock($"private static bool {noConversion}<T1, T2>(T1 _, out T2? output)"))
+				{
+					cb.AppendLine("output = default;");
+					cb.AppendLine("return false;");
+				}
+			}
+		}
+	}
+
 	private static void WriteTryConvertValueMethod(CodeBuilder cb, ImmutableArray<FieldInfo> types)
 	{
 		using (cb.WriteBlock($"private bool TryConvertValue<TOut>({NotNullAttribute}out TOut? output)"))
@@ -176,7 +259,7 @@ internal static class UnionMemberHelpers
 					if (type.Type is FieldType.ReferenceType)
 						continue;
 
-					string methodToCall = type.Type is FieldType.GenericType ? "TryConvertFromGenericType" : "TryConvertFromValueType";
+					string methodToCall = type.Type is FieldType.GenericType ? "TryConvertFromGenericType" : $"{ConverterHelper}.{ConverterHelperMethod}";
 					cb.AppendLine($"{TagEnumIdentifier}.{type.FieldName} => {methodToCall}({GetFieldName(type)}, out output),");
 				}
 
@@ -192,11 +275,11 @@ internal static class UnionMemberHelpers
 		}
 	}
 
-	private static void WriteConvertHelperMethod(CodeBuilder cb, string header)
+	private static void WriteConvertHelperMethod(CodeBuilder cb, string header, string tOut)
 	{
 		using (cb.WriteBlock(header))
 		{
-			using (cb.WriteBlock("if (value is TOut t)"))
+			using (cb.WriteBlock($"if (value is {tOut} t)"))
 			{
 				cb.AppendLine("output = t;");
 				cb.AppendLine("return output is not null;");

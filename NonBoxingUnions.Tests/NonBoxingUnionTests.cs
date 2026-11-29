@@ -177,6 +177,51 @@ public partial class NonBoxingUnionTests
 	}
 
 	[Test]
+	public void DoesNotBoxWhenConvertingBetweenNullableAndNonNullableStruct()
+	{
+		GenericUnion<float, char, IComparable<int>, int?> u5 = (int?)10;
+
+		// Warm up the JIT
+		_ = u5.TryGetValue(out int _);
+
+		// Calculate GC allocations made
+		long bytesBefore = GC.GetAllocatedBytesForCurrentThread();
+
+		// Run both checks to confirm no boxing happens in either direction
+		bool result = u5.TryGetValue(out int? nullableIntValue);
+		result &= u5.TryGetValue(out int intValue);
+
+		long bytesAfter = GC.GetAllocatedBytesForCurrentThread();
+
+		Assert.That(result, Is.True);
+		Assert.That(intValue, Is.EqualTo(10));
+		Assert.That(nullableIntValue, Is.EqualTo(10));
+		Assert.That(bytesAfter - bytesBefore, Is.EqualTo(0));
+	}
+
+	[Test]
+	public void DoesNotBoxWhenNoConversionExistsBetweenValueTypes()
+	{
+		GenericUnion<float, char, IComparable<int>, double?> u5 = 10;
+
+		// Warm up the JIT
+		_ = u5.TryGetValue(out double _);
+		_ = u5.TryGetValue(out double? _);
+
+		// Calculate GC allocations made
+		long bytesBefore = GC.GetAllocatedBytesForCurrentThread();
+
+		// Run both checks to confirm no boxing happens in either direction
+		bool result = u5.TryGetValue(out double? nullableIntValue);
+		result |= u5.TryGetValue(out double intValue);
+
+		long bytesAfter = GC.GetAllocatedBytesForCurrentThread();
+
+		Assert.That(result, Is.False);
+		Assert.That(bytesAfter - bytesBefore, Is.EqualTo(0));
+	}
+
+	[Test]
 	public void NonDisjointTypesInUnionAreResolvedCorrectly()
 	{
 		NonDisjointTypesUnion x = new Test();
@@ -207,17 +252,17 @@ public partial class NonBoxingUnionTests
 	[Test]
 	public void UnionsOnGenericTypesWorkAsExpected()
 	{
-		GenericUnion<int, TestDummy, ITest2, Test> u1 = new Test(); // Only matches the generic type, since it is the unconstrained generic type so it has its own tag identifier.
+		GenericUnion<int, TestDummy, ITest2, Test> u1 = new Test();
 
-		Assert.That(u1.TryGetValue(out ITest1? _), Is.False);
-		Assert.That(u1.TryGetValue(out ITest2? _), Is.False);
+		Assert.That(u1.TryGetValue(out ITest1? _), Is.True);
+		Assert.That(u1.TryGetValue(out ITest2? _), Is.True);
 		Assert.That(u1.TryGetValue(out int _), Is.False);
 		Assert.That(u1.TryGetValue(out double _), Is.False);
 		Assert.That(u1.TryGetValue(out short _), Is.False);
 		Assert.That(u1.TryGetValue(out TestDummy _), Is.False);
 		Assert.That(u1.TryGetValue(out Test? _), Is.True);
 
-		GenericUnion<int, TestDummy, ITest2, char> u2 = (ITest2)new Test(); // Matches ITest1 and ITest2, since T3 (ITest2) is constrained to reference types.
+		GenericUnion<int, TestDummy, ITest2, char> u2 = (ITest2)new Test();
 
 		Assert.That(u2.TryGetValue(out ITest1? _), Is.True);
 		Assert.That(u2.TryGetValue(out ITest2? _), Is.True);
@@ -227,10 +272,10 @@ public partial class NonBoxingUnionTests
 		Assert.That(u2.TryGetValue(out TestDummy _), Is.False);
 		Assert.That(u2.TryGetValue(out char _), Is.False);
 
-		GenericUnion<int, TestDummy, Test, ITest2> u3 = new Test(); // Matches Test and ITest1. ITest2 is the unconstrained generic type, so it has its own tag identifier.
+		GenericUnion<int, TestDummy, Test, ITest2> u3 = new Test();
 
 		Assert.That(u3.TryGetValue(out ITest1? _), Is.True);
-		Assert.That(u3.TryGetValue(out ITest2? _), Is.False);
+		Assert.That(u3.TryGetValue(out ITest2? _), Is.True);
 		Assert.That(u3.TryGetValue(out int _), Is.False);
 		Assert.That(u3.TryGetValue(out double _), Is.False);
 		Assert.That(u3.TryGetValue(out short _), Is.False);
@@ -246,6 +291,17 @@ public partial class NonBoxingUnionTests
 		Assert.That(u4.TryGetValue(out short _), Is.False);
 		Assert.That(u4.TryGetValue(out TestDummy _), Is.True);
 		Assert.That(u4.TryGetValue(out Test? _), Is.False);
+
+		GenericUnion<float, char, IComparable<int>, int?> u5 = (int?)10;
+
+		Assert.That(u5.TryGetValue(out int _), Is.True);
+		Assert.That(u5.TryGetValue(out int? _), Is.True);
+		Assert.That(u5.TryGetValue(out IComparable<int>? _), Is.True);
+		Assert.That(u5.TryGetValue(out float _), Is.False);
+		Assert.That(u5.TryGetValue(out char _), Is.False);
+		Assert.That(u5.TryGetValue(out double _), Is.False);
+		Assert.That(u5.TryGetValue(out short _), Is.False);
+		Assert.That(u5.TryGetValue(out ITest1? _), Is.False);
 	}
 
 	// Packs the int/byte/char/short/sbyte/ushort into a struct where all the fields live at the same memory
@@ -297,7 +353,6 @@ public partial class NonBoxingUnionTests
 		public partial GenericUnion(T2 value);
 		public partial GenericUnion(T3 value);
 		public partial GenericUnion(T4 value);
-		public partial GenericUnion(List<int> value);
 	}
 
 	private interface ITest1;
