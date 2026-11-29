@@ -60,7 +60,6 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				cb.Indent();
 			}
 
-			cb.AppendLine("#pragma warning disable CS0618");
 			cb.AppendUnionAttribute();
 			cb.AppendGeneratedCodeAttribute();
 			using (cb.WriteBlock($"readonly partial struct {source.FullName} : global::System.Runtime.CompilerServices.IUnion"))
@@ -78,19 +77,18 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				UnionMemberHelpers.AppendConvertHelperMethods(cb, source);
 				cb.AppendLine();
 				UnionMemberHelpers.AppendEnumDeclaration(cb, source.Parameters.AsImmutableArray());
+
+				if (source.Parameters.Any(t => t.Type is FieldType.PackedStruct))
+				{
+					cb.AppendLine();
+					UnionMemberHelpers.AppendEnclosedStruct(cb, source);
+				}
 			}
-			cb.AppendLine("#pragma warning restore CS0618");
 
 			foreach (ContainingType _ in source.ContainingTypes)
 			{
 				cb.UnIndent();
 				cb.AppendLine("}");
-			}
-
-			if (source.Parameters.Any(t => t.Type is FieldType.PackedStruct))
-			{
-				cb.AppendLine();
-				UnionMemberHelpers.AppendEnclosedStruct(cb, source);
 			}
 
 			spc.AddSource($"{GetFileHintName(source)}", SourceText.From(cb.ToString(), Encoding.UTF8));

@@ -49,6 +49,8 @@ internal static class Helpers
 			current = current.ContainingType;
 		}
 
+		disableStructPacking |= ContainsOpenTypeParameter(typeSymbol);
+
 		return new TypeModel(
 			typeSymbol.Name,
 			typeNamespace,

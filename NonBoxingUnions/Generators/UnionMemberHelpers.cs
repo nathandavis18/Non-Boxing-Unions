@@ -9,6 +9,7 @@ namespace NonBoxingUnions.Generators;
 internal static class UnionMemberHelpers
 {
 	private const string NotNullAttribute = "[global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] ";
+	private const string PackedStructIdentifier = "PackedStruct";
 	private const string PackableFieldIdentifier = "_packedField";
 	private const string RefTypeEnumIdentifier = "__RefType__";
 	private const string RefTypeFieldIdentifier = "_refTypeField";
@@ -22,7 +23,7 @@ internal static class UnionMemberHelpers
 			cb.AppendLine($"private readonly object? {RefTypeFieldIdentifier};");
 
 		if (model.Parameters.Any(t => t.Type is FieldType.PackedStruct))
-			cb.AppendLine($"private readonly {GetPackedStructIdentifier(model)} {PackableFieldIdentifier};");
+			cb.AppendLine($"private readonly {PackedStructIdentifier} {PackableFieldIdentifier};");
 		
 		foreach (Parameter type in model.Parameters.Where(t => t.Type is FieldType.NonPackedStruct or FieldType.GenericType))
 		{
@@ -41,7 +42,7 @@ internal static class UnionMemberHelpers
 			{
 				cb.AppendLine($"{TagFieldIdentifier} = {TagEnumIdentifier}.{GetEnumIdentifier(type)};");
 				if (type.Type is FieldType.PackedStruct)
-					cb.AppendLine($"{PackableFieldIdentifier} = new {GetPackedStructIdentifier(model)}(value);");
+					cb.AppendLine($"{PackableFieldIdentifier} = new {PackedStructIdentifier}(value);");
 				else
 					cb.AppendLine($"{GetFieldName(type)} = value;");
 			}
@@ -149,11 +150,9 @@ internal static class UnionMemberHelpers
 
 	internal static void AppendEnclosedStruct(CodeBuilder cb, TypeModel model)
 	{
-		cb.AppendLine("[global::System.Obsolete(\"Internal generated type. Do not use directly.\")]");
-		cb.AppendGeneratedCodeAttribute();
 		cb.AppendLine("[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]");
 		cb.AppendLine("[global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit)]");
-		using (cb.WriteBlock($"internal readonly struct {GetPackedStructIdentifier(model)}"))
+		using (cb.WriteBlock($"private readonly struct {PackedStructIdentifier}"))
 		{
 			const string fieldOffset = "[global::System.Runtime.InteropServices.FieldOffset(0)]";
 			foreach (Parameter type in model.Parameters.Where(t => t.Type is FieldType.PackedStruct))
@@ -162,7 +161,7 @@ internal static class UnionMemberHelpers
 			cb.AppendLine();
 
 			foreach (Parameter type in model.Parameters.Where(t => t.Type is FieldType.PackedStruct))
-				cb.AppendLine($"public {GetPackedStructIdentifier(model)}({type.FullyQualifiedName} value) => {GetIdentifierName(type.FullyQualifiedName)} = value;");
+				cb.AppendLine($"public {PackedStructIdentifier}({type.FullyQualifiedName} value) => {GetIdentifierName(type.FullyQualifiedName)} = value;");
 		}
 	}
 
@@ -208,9 +207,6 @@ internal static class UnionMemberHelpers
 			cb.AppendLine("return false;");
 		}
 	}
-
-	private static string GetPackedStructIdentifier(TypeModel model) =>
-		$"__NonBoxingUnion_Generated_{GetIdentifierName(GeneratorHelpers.GetModelFullyQualifiedName(model), prefix: null)}_PackedStruct";
 
 	private static string GetFieldName(Parameter field)
 	{
