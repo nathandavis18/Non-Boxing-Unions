@@ -240,6 +240,28 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 		await VerifyCodeFixProvider<UserDefinedCtorMustBePartialProvider>(testCode, fixedCode);
 	}
 
+	[Test]
+	public async Task AnalyzerMarksUnionsDeclaredAsRecords()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			{|{{NonBoxingUnionDiagnostics.UnionMustNotBeRecordType.Id}}:[NonBoxingUnion<int, char>]
+			public partial record struct MyUnion;|}
+			""";
+
+		const string fixedCode =
+			"""
+			namespace NonBoxingUnions.Tests;
+
+			[NonBoxingUnion<int, char>]
+			public partial struct MyUnion;
+			""";
+
+		await VerifyCodeFixProvider<UnionMustNotBeRecordProvider>(testCode, fixedCode);
+	}
+
 	private static async Task VerifyCodeFixProvider<TProvider>(string testCode, string fixedCode) where TProvider : CodeFixProvider, new()
 	{
 		NonBoxingUnionCodeFixProviderTest<TProvider> test = new()

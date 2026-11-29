@@ -60,6 +60,14 @@ internal static class NonBoxingUnionDiagnostics
 		defaultSeverity: DiagnosticSeverity.Error,
 		isEnabledByDefault: true);
 
+	internal static readonly DiagnosticDescriptor UnionMustNotBeRecordType = new(
+		id: "NBU008",
+		title: "Union Must Not Be A Record",
+		messageFormat: "NonBoxingUnion '{0}' must not be declared as a record",
+		category: "NonBoxingUnion",
+		defaultSeverity: DiagnosticSeverity.Error,
+		isEnabledByDefault: true);
+
 	internal static readonly DiagnosticDescriptor UserDefinedCtorShouldOnlyContainGenericType = new(
 		id: "NBU050",
 		title: "Non Generic Type in User Defined Constructor",

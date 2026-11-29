@@ -91,7 +91,8 @@ internal static class Helpers
 			containingTypes.ToEquatableArray(),
 			duplicateTypes.ToEquatableArray(),
 			combinedFields.ToEquatableArray(),
-			IsSymbolPartial(typeSymbol));
+			IsSymbolPartial(typeSymbol),
+			typeSymbol.IsRecord);
 	}
 
 	internal static bool ContainsOpenTypeParameter(ITypeSymbol type)

@@ -25,7 +25,8 @@ internal readonly record struct TypeModel(
 	EquatableArray<ContainingType> ContainingTypes,
 	EquatableArray<DuplicateType> DuplicateTypes,
 	EquatableArray<FieldInfo> Parameters,
-	bool IsPartial);
+	bool IsPartial,
+	bool IsRecord);
 
 internal enum FieldType
 {

@@ -47,6 +47,14 @@ internal static class ModelVerification
 				string.Join(",", source.ContainingTypes.Where(t => !t.IsPartial).Select(t => t.Name))));
 		}
 
+		if (source.IsRecord)
+		{
+			tmpDiagnostics.Add(new DiagnosticData(
+				NonBoxingUnionDiagnostics.UnionMustNotBeRecordType,
+				Location.None,
+				MessageFormatArguments: source.Name));
+		}
+
 		diagnostics = tmpDiagnostics;
 		return diagnostics.Count == 0;
 	}
