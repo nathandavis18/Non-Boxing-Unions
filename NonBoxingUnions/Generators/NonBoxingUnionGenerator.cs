@@ -55,8 +55,8 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				string parentKind = (type.Type, type.IsRecord) switch
 				{
 					(FieldType.Interface, _) => "interface",
-					(FieldType.Reference, true) => "record",
-					(FieldType.Reference, false) => "class",
+					(FieldType.Class, true) => "record",
+					(FieldType.Class, false) => "class",
 					(FieldType.Struct, false) => "struct",
 					(FieldType.Struct, true) => "record struct",
 					_ => ""
@@ -87,7 +87,7 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				cb.AppendLine();
 				UnionMemberHelpers.AppendEnumDeclaration(cb, source.Parameters.AsImmutableArray());
 
-				if (source.Parameters.Any(t => t.Type is FieldType.Unmanaged))
+				if (source.Parameters.Any(t => t.TypeInfo.Type is FieldType.Unmanaged))
 				{
 					cb.AppendLine();
 					UnionMemberHelpers.AppendEnclosedStruct(cb, source);
@@ -100,7 +100,7 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				cb.AppendLine("}");
 			}
 
-			if (source.Parameters.Any(p => p.Type.RequiresDiscriminatedField))
+			if (source.Parameters.Any(p => p.TypeInfo.Type.RequiresDiscriminatedField))
 			{
 				cb.AppendLine();
 				cb.AppendGeneratedCodeAttribute();

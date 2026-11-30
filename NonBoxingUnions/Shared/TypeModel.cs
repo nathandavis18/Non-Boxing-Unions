@@ -5,7 +5,11 @@ namespace NonBoxingUnions.Shared;
 
 internal readonly record struct ContainingType(string Name, string FullName, FieldType Type, bool IsRecord, bool IsPartial, EquatableLocation Location);
 
-internal readonly record struct FieldInfo(string FullyQualifiedName, string FullNameWithoutNullability, string FieldName, FieldType Type, FieldNullabilityInfo NullabilityInfo, bool IsUserDefined);
+internal readonly record struct TypeInfo(string FullyQualifiedName, string RawFullyQualifiedName, FieldType Type, bool IsUserDefined);
+
+internal readonly record struct TypeNullabilityInfo(bool IsNullable, TypeInfo? UnderlyingType);
+
+internal readonly record struct FieldInfo(string FieldName, TypeInfo TypeInfo, TypeNullabilityInfo NullabilityInfo);
 
 internal readonly record struct ConstructorParameter(string Name, string FullyQualifiedName, RefKind RefKind, bool IsParams);
 
@@ -38,16 +42,18 @@ internal enum FieldType
 	Struct,
 	Generic,
 	GenericStruct,
-	Reference,
+	GenericReference,
+	Class,
 	Interface
 }
-
-internal readonly record struct FieldNullabilityInfo(bool IsNullable, string? UnderlyingType);
 
 internal static class TypeExtensions
 {
 	extension (FieldType type)
 	{
 		public bool RequiresDiscriminatedField => type is FieldType.Generic or FieldType.GenericStruct or FieldType.Struct or FieldType.Unmanaged;
+		public bool IsReference => type is FieldType.Class or FieldType.Interface or FieldType.GenericReference;
+		public bool UsesNullReference => type.IsReference || type is FieldType.Generic;
+		public bool IsTypeKnown => type is FieldType.Unmanaged or FieldType.Struct or FieldType.Class or FieldType.Interface;
 	}
 }

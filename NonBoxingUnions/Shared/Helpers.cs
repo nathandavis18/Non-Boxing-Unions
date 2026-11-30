@@ -41,7 +41,7 @@ internal static class Helpers
 			containingTypes.Push(new ContainingType(
 				current.Name,
 				current.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
-				current.IsValueType ? FieldType.Struct : current.TypeKind == TypeKind.Interface ? FieldType.Interface : FieldType.Reference,
+				current.IsValueType ? FieldType.Struct : current.TypeKind is TypeKind.Interface ? FieldType.Interface : FieldType.Class,
 				current.IsRecord,
 				IsSymbolPartial(current),
 				new EquatableLocation(current.Locations.FirstOrDefault() ?? Location.None)));
@@ -53,7 +53,7 @@ internal static class Helpers
 		HashSet<string> existingNames = [.. typeSymbol.GetMembers().Select(m => m.Name)];
 		int fieldCount = 1;
 
-		List<(ITypeSymbol symbol, FieldType type)> userFieldsInfo = [];
+		List<ITypeSymbol> userFieldsInfo = [];
 		List<ConstructorParameter> userCtors = [];
 		foreach (IMethodSymbol constructor in typeSymbol.InstanceConstructors)
 		{
@@ -66,7 +66,7 @@ internal static class Helpers
 					parameter.Type.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
 					new EquatableLocation(constructor.Locations.FirstOrDefault(l => l.IsInSource) ?? Location.None)));
 
-			userFieldsInfo.Add((parameter.Type, GetFieldType(parameter.Type, disableStructPacking, typeSymbol.IsRefLikeType)));
+			userFieldsInfo.Add(parameter.Type);
 
 			userCtors.Add(new ConstructorParameter(
 				parameter.Name,
@@ -75,24 +75,11 @@ internal static class Helpers
 				parameter.IsParams));
 		}
 
-		IEnumerable<FieldInfo> userFields = userFieldsInfo.Select(f => new FieldInfo(
-			f.symbol.ToDisplayString(Format),
-			f.symbol.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(Format),
-			f.type is FieldType.Reference ? Constants.RefTypeFieldIdentifier : GenerateFieldName(existingNames, f.type, ref fieldCount),
-			f.type,
-			new FieldNullabilityInfo(CanTypeBeNull(f.symbol), null),
-			true
-			));
+		IEnumerable<FieldInfo> userFields = userFieldsInfo.Select(f => 
+			GetFieldInfo(f, true, disableStructPacking, typeSymbol.IsRefLikeType, existingNames, ref fieldCount));
 
-		IEnumerable<(ITypeSymbol symbol, FieldType type)> otherFieldsInfo = types.Select(t => (t.Item1, GetFieldType(t.Item1, disableStructPacking, typeSymbol.IsRefLikeType)));
-
-		IEnumerable<FieldInfo> otherFields = otherFieldsInfo.Select(f => new FieldInfo(
-			f.symbol.ToDisplayString(Format),
-			f.symbol.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(Format),
-			f.type is FieldType.Reference ? Constants.RefTypeFieldIdentifier : GenerateFieldName(existingNames, f.type, ref fieldCount),
-			f.type,
-			new FieldNullabilityInfo(CanTypeBeNull(f.symbol), null),
-			false));
+		IEnumerable<FieldInfo> otherFields = types.Select(f =>
+			GetFieldInfo(f.Item1, false, disableStructPacking, typeSymbol.IsRefLikeType, existingNames, ref fieldCount));
 
 		IEnumerable<FieldInfo> combinedFields = [.. userFields, .. otherFields];
 
@@ -133,6 +120,37 @@ internal static class Helpers
 		}
 
 		return false;
+	}
+
+	private static TypeInfo GetTypeInfo(ITypeSymbol typeSymbol, bool isUserDefined, bool disableStructPacking, bool isUnionRefStruct)
+	{
+		FieldType type = GetFieldType(typeSymbol, disableStructPacking, isUnionRefStruct);
+		bool canTypeBeNull = CanTypeBeNull(typeSymbol);
+		TypeNullabilityInfo nullabilityInfo = new TypeNullabilityInfo(canTypeBeNull,
+			canTypeBeNull && typeSymbol.IsValueType ?
+			GetTypeInfo(((INamedTypeSymbol)typeSymbol).TypeArguments[0], isUserDefined, disableStructPacking, isUnionRefStruct)
+			: null);
+
+		return new TypeInfo(
+			typeSymbol.ToDisplayString(Format),
+			typeSymbol.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(Format),
+			type,
+			isUserDefined);
+	}
+
+	private static FieldInfo GetFieldInfo(ITypeSymbol typeSymbol, bool isUserDefined, bool disableStructPacking, bool isUnionRefStruct, HashSet<string> existingNames, ref int fieldCount)
+	{
+		TypeInfo typeInfo = GetTypeInfo(typeSymbol, isUserDefined, disableStructPacking, isUnionRefStruct);
+		bool canTypeBeNull = CanTypeBeNull(typeSymbol);
+		TypeNullabilityInfo nullabilityInfo = new TypeNullabilityInfo(canTypeBeNull,
+			canTypeBeNull && typeSymbol.IsValueType ?
+			GetTypeInfo(((INamedTypeSymbol)typeSymbol).TypeArguments[0], isUserDefined, disableStructPacking, isUnionRefStruct)
+			: null);
+
+		return new FieldInfo(
+			typeInfo.Type.IsReference ? Constants.RefTypeFieldIdentifier : GenerateFieldName(existingNames, typeInfo.Type, ref fieldCount),
+			typeInfo,
+			nullabilityInfo);
 	}
 
 	private static string GenerateFieldName(HashSet<string> existingNames, FieldType fieldType, ref int fieldCount)
@@ -204,14 +222,14 @@ internal static class Helpers
 		if (symbol is ITypeParameterSymbol genericType)
 		{
 			if (genericType.HasReferenceTypeConstraint)
-				return FieldType.Reference;
+				return FieldType.GenericReference;
 			if (genericType.HasValueTypeConstraint)
 				return FieldType.GenericStruct;
 			return FieldType.Generic;
 		}
 
 		if (!symbol.IsValueType)
-			return FieldType.Reference;
+			return symbol.TypeKind is TypeKind.Interface ? FieldType.Interface : FieldType.Class;
 		if (disableStructPacking)
 			return FieldType.Struct;
 		return IsTypeSafeToPack(symbol, isUnionRefStruct, []) ? FieldType.Unmanaged : FieldType.Struct;
