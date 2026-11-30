@@ -11,6 +11,10 @@ internal static class Helpers
 	private static readonly SymbolDisplayFormat Format =
 		SymbolDisplayFormat.FullyQualifiedFormat.AddMiscellaneousOptions(SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
 
+	private static readonly SymbolDisplayFormat AttributeNameFormat = new(
+		typeQualificationStyle: SymbolDisplayTypeQualificationStyle.NameAndContainingTypesAndNamespaces,
+		genericsOptions: SymbolDisplayGenericsOptions.None);
+
 	internal static TypeModel GetTypeModelForUnion(AttributeData attribute, INamedTypeSymbol typeSymbol, bool disableStructPacking)
 	{
 		(ITypeSymbol, Location)[] types = [.. GetTypesFromAttributeData(attribute)];
@@ -102,7 +106,8 @@ internal static class Helpers
 			combinedFields.ToEquatableArray(),
 			userCtors.ToEquatableArray(),
 			IsSymbolPartial(typeSymbol),
-			typeSymbol.IsRecord);
+			typeSymbol.IsRecord,
+			typeSymbol.GetAttributes().Count(a => a.AttributeClass?.ToDisplayString(AttributeNameFormat) == $"{Constants.AttributeNamespace}.{Constants.AttributeName}") > 1);
 	}
 
 	internal static bool ContainsOpenTypeParameter(ITypeSymbol type)

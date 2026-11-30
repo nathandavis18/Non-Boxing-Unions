@@ -308,14 +308,7 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 			public partial struct MyUnion;|}
 			""";
 
-		string additionalSources =
-			$"""
-			namespace {Constants.AttributeNamespace};
-
-			internal sealed class {Constants.AttributeName}<T1> : Attribute;
-			internal sealed class {Constants.AttributeName}<T1, T2> : Attribute;
-			""";
-		await VerifyAnalyzer(testCode, false, additionalSources);
+		await VerifyAnalyzer(testCode);
 	}
 
 	private static async Task VerifyCodeFixProvider<TProvider>(string testCode, string fixedCode) where TProvider : CodeFixProvider, new()
@@ -333,18 +326,11 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 		await test.RunAsync();
 	}
 
-	private static async Task VerifyAnalyzer(string testCode, bool enableGenerator = true, string? additionalSources = null)
+	private static async Task VerifyAnalyzer(string testCode)
 	{
-		NonBoxingUnionAnalyzerTest test = new(enableGenerator)
+		NonBoxingUnionAnalyzerTest test = new()
 		{
 			TestCode = testCode,
-			TestState =
-			{
-				Sources =
-				{
-					additionalSources ?? ""
-				}
-			},
 			ReferenceAssemblies = Net110,
 			MarkupOptions = MarkupOptions.UseFirstDescriptor,
 			CompilerDiagnostics = CompilerDiagnostics.None
@@ -362,8 +348,8 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 		protected override IEnumerable<Type> GetSourceGenerators() => [typeof(NonBoxingUnionGenerator)];
 	}
 
-	private sealed class NonBoxingUnionAnalyzerTest(bool enableGenerator) : CSharpAnalyzerTest<NonBoxingUnionAttributeAnalyzer, DefaultVerifier>
+	private sealed class NonBoxingUnionAnalyzerTest() : CSharpAnalyzerTest<NonBoxingUnionAttributeAnalyzer, DefaultVerifier>
 	{
-		protected override IEnumerable<Type> GetSourceGenerators() => enableGenerator ? [typeof(NonBoxingUnionGenerator)] : [];
+		protected override IEnumerable<Type> GetSourceGenerators() => [typeof(NonBoxingUnionGenerator)];
 	}
 }

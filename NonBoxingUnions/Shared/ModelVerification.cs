@@ -8,15 +8,23 @@ internal readonly record struct DiagnosticData(DiagnosticDescriptor Descriptor, 
 
 internal static class ModelVerification
 {
-	internal static bool IsModelValid(TypeModel source, out IReadOnlyList<DiagnosticData> diagnostics)
+	internal static bool IsModelValid(TypeModel source, out IReadOnlyList<DiagnosticData> diagnostics, Location reportLocation)
 	{
 		List<DiagnosticData> tmpDiagnostics = [];
+
+		if (source.HasMultipleAttributes)
+		{
+			tmpDiagnostics.Add(new DiagnosticData(
+				NonBoxingUnionDiagnostics.MultipleAttributesNotAllowed,
+				reportLocation,
+				MessageFormatArguments: [source.Name]));
+		}
 
 		if (source.Parameters.IsDefaultOrEmpty)
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.UnionMustDeclareTypeRule,
-				Location.None,
+				reportLocation,
 				MessageFormatArguments: [source.Name]));
 		}
 
@@ -24,7 +32,7 @@ internal static class ModelVerification
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.DuplicateUnionTypeRule,
-				Location.None,
+				reportLocation,
 				source.DuplicateTypes.Select(t => t.Location.ToLocation()),
 				source.Name));
 		}
@@ -33,7 +41,7 @@ internal static class ModelVerification
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.UnionMustBePartialRule,
-				Location.None,
+				reportLocation,
 				MessageFormatArguments: [source.Name]));
 		}
 
@@ -41,7 +49,7 @@ internal static class ModelVerification
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.AllEnclosingTypesMustBePartialRule,
-				Location.None,
+				reportLocation,
 				source.ContainingTypes.Where(t => !t.IsPartial).Select(t => t.Location.ToLocation()),
 				source.Name,
 				string.Join(",", source.ContainingTypes.Where(t => !t.IsPartial).Select(t => t.Name))));
@@ -51,7 +59,7 @@ internal static class ModelVerification
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.UnionMustNotBeRecordType,
-				Location.None,
+				reportLocation,
 				MessageFormatArguments: source.Name));
 		}
 

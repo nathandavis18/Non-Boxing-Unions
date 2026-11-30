@@ -73,15 +73,6 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 			return;
 
 		AttributeData? attribute = null;
-		if (type.GetAttributes().Count(a => a.AttributeClass?.ToDisplayString(Format) == $"{Constants.AttributeNamespace}.{Constants.AttributeName}") > 1)
-		{
-			context.ReportDiagnostic(Diagnostic.Create(
-				NonBoxingUnionDiagnostics.MultipleAttributesNotAllowed,
-				type.DeclaringSyntaxReferences.First().GetSyntax().GetLocation(),
-				messageArgs: type.Name));
-
-			return;
-		}
 		foreach (AttributeData tmp in type.GetAttributes())
 		{
 			if (tmp.AttributeClass?.ToDisplayString(Format) == $"{Constants.AttributeNamespace}.{Constants.AttributeName}")
@@ -96,7 +87,7 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 
 		TypeModel model = Helpers.GetTypeModelForUnion(attribute, type, false);
 		IEnumerable<IMethodSymbol> ctors = type.InstanceConstructors.Where(c => !c.IsImplicitlyDeclared && !c.DeclaringSyntaxReferences.Any(r => r.SyntaxTree.FilePath.EndsWith(".g.cs")));
-		bool hasDiagnostics = !ModelVerification.IsModelValid(model, out IReadOnlyList<DiagnosticData> diagnostics);
+		bool hasDiagnostics = !ModelVerification.IsModelValid(model, out IReadOnlyList<DiagnosticData> diagnostics, type.DeclaringSyntaxReferences.First().GetSyntax().GetLocation());
 		hasDiagnostics |= ModelVerification.HasConstructorDiagnositcData(model, ctors, ref diagnostics);
 		if (!hasDiagnostics)
 			return;
@@ -105,7 +96,7 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 		{
 			context.ReportDiagnostic(Diagnostic.Create(
 				diagnostic.Descriptor,
-				diagnostic.Location != Location.None ? diagnostic.Location : type.DeclaringSyntaxReferences.First().GetSyntax().GetLocation(),
+				diagnostic.Location,
 				diagnostic.AdditionalLocations,
 				diagnostic.MessageFormatArguments));
 		}

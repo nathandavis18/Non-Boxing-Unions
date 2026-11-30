@@ -29,7 +29,8 @@ internal readonly record struct TypeModel(
 	EquatableArray<FieldInfo> Parameters,
 	EquatableArray<ConstructorParameter> Constructors,
 	bool IsPartial,
-	bool IsRecord);
+	bool IsRecord,
+	bool HasMultipleAttributes);
 
 internal enum FieldType
 {
