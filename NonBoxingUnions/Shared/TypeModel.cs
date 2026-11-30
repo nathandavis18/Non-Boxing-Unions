@@ -5,7 +5,7 @@ namespace NonBoxingUnions.Shared;
 
 internal readonly record struct ContainingType(string Name, string FullName, bool IsValueType, bool IsRecord, int Arity, bool IsPartial, EquatableLocation Location);
 
-internal readonly record struct FieldInfo(string FullyQualifiedName, string FieldName, FieldType Type, bool IsNullable, bool IsUserDefined);
+internal readonly record struct FieldInfo(string FullyQualifiedName, string FullNameWithoutNullability, string FieldName, FieldType Type, bool IsNullable, bool IsUserDefined);
 
 internal readonly record struct ConstructorParameter(string Name, string FullyQualifiedName, RefKind RefKind, bool IsParams);
 

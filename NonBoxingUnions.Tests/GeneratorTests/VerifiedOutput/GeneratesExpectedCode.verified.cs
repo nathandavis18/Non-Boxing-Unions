@@ -11,7 +11,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 {
     private readonly object? __nbu__refTypeField;
     private readonly __Nbu__PackedStruct __nbu__packedField;
-    private readonly NonBoxingUnions.Tests.GeneratorTests.Dummy __nbu__field1;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy __nbu__field1;
     private readonly __Nbu__Tag __nbu__tag;
 
     public MyUnion(int? value)
@@ -29,7 +29,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
         __nbu__tag = __Nbu__Tag.__nbu__packedField2;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__field1;
         __nbu__field1 = value;
@@ -83,7 +83,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__field1)
         {

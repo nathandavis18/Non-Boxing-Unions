@@ -27,10 +27,7 @@ internal static class UnionMemberHelpers
 			cb.AppendLine($"private readonly {PackedStructIdentifier} {PackableFieldIdentifier};");
 		
 		foreach (FieldInfo type in model.Parameters.Where(t => t.Type is FieldType.NonPackedStruct or FieldType.GenericType))
-		{
-			string? nullabilityMarker = type.Type is FieldType.GenericType ? "?" : null;
-			cb.AppendLine($"private readonly {type.FullyQualifiedName}{nullabilityMarker} {type.FieldName};");
-		}
+			cb.AppendLine($"private readonly {type.FullyQualifiedName} {type.FieldName};");
 
 		cb.AppendLine($"private readonly {TagEnumIdentifier} {TagFieldIdentifier};");
 	}
@@ -113,11 +110,11 @@ internal static class UnionMemberHelpers
 		{
 			string? notNullAttribute = type.Type is FieldType.ReferenceType or FieldType.GenericType ? NotNullAttribute : null;
 			string? nullabilityMarker = type.Type is FieldType.ReferenceType or FieldType.GenericType ? "?" : null;
-			using (cb.WriteBlock($"public bool TryGetValue({notNullAttribute}out {type.FullyQualifiedName}{nullabilityMarker} value)"))
+			using (cb.WriteBlock($"public bool TryGetValue({notNullAttribute}out {type.FullNameWithoutNullability}{nullabilityMarker} value)"))
 			{
 				using (cb.WriteBlock($"if ({TagFieldIdentifier} is {TagEnumIdentifier}.{GetEnumIdentifier(type)})"))
 				{
-					string field = type.Type is FieldType.ReferenceType ? $"{type.FieldName} as {type.FullyQualifiedName}" : GetFieldName(type);
+					string field = type.Type is FieldType.ReferenceType ? $"{type.FieldName} as {type.FullNameWithoutNullability}" : GetFieldName(type);
 					cb.AppendLine($"value = {field};");
 					string returnStatement = type.IsNullable ? "value is not null" : "true";
 					cb.AppendLine($"return {returnStatement};");				

@@ -9,7 +9,7 @@ namespace NonBoxingUnions.Shared;
 internal static class Helpers
 {
 	private static readonly SymbolDisplayFormat Format =
-		SymbolDisplayFormat.FullyQualifiedFormat.WithGlobalNamespaceStyle(SymbolDisplayGlobalNamespaceStyle.Omitted);
+		SymbolDisplayFormat.FullyQualifiedFormat.AddMiscellaneousOptions(SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
 
 	internal static TypeModel GetTypeModelForUnion(AttributeData attribute, INamedTypeSymbol typeSymbol, bool disableStructPacking)
 	{
@@ -67,13 +67,14 @@ internal static class Helpers
 
 			userCtors.Add(new ConstructorParameter(
 				parameter.Name,
-				parameter.Type.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
+				parameter.Type.ToDisplayString(Format),
 				parameter.RefKind,
 				parameter.IsParams));
 		}
 
 		IEnumerable<FieldInfo> userFields = userFieldsInfo.Select(f => new FieldInfo(
 			f.symbol.ToDisplayString(Format),
+			f.symbol.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(Format),
 			f.type is FieldType.ReferenceType ? Constants.RefTypeFieldIdentifier : GenerateFieldName(existingNames, f.type, ref fieldCount),
 			f.type,
 			CanTypeBeNull(f.symbol),
@@ -84,6 +85,7 @@ internal static class Helpers
 
 		IEnumerable<FieldInfo> otherFields = otherFieldsInfo.Select(f => new FieldInfo(
 			f.symbol.ToDisplayString(Format),
+			f.symbol.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(Format),
 			f.type is FieldType.ReferenceType ? Constants.RefTypeFieldIdentifier : GenerateFieldName(existingNames, f.type, ref fieldCount),
 			f.type,
 			CanTypeBeNull(f.symbol),

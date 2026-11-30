@@ -43,6 +43,11 @@ readonly partial struct MyUnion<T1, T2, T3, T4> : global::System.Runtime.Compile
         __nbu__tag = __Nbu__Tag.__RefType__;
         __nbu__refTypeField = other;
     }
+    public partial MyUnion(in global::System.Collections.Generic.List<T4>? listVal)
+    {
+        __nbu__tag = __Nbu__Tag.__RefType__;
+        __nbu__refTypeField = listVal;
+    }
     public MyUnion(int value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__field5;
@@ -128,6 +133,16 @@ readonly partial struct MyUnion<T1, T2, T3, T4> : global::System.Runtime.Compile
         if (__nbu__tag is __Nbu__Tag.__RefType__)
         {
             value = __nbu__refTypeField as T2;
+            return value is not null;
+        }
+
+        return TryConvertValue(out value);
+    }
+    public bool TryGetValue([global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out global::System.Collections.Generic.List<T4>? value)
+    {
+        if (__nbu__tag is __Nbu__Tag.__RefType__)
+        {
+            value = __nbu__refTypeField as global::System.Collections.Generic.List<T4>;
             return value is not null;
         }
 

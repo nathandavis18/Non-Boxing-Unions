@@ -272,7 +272,7 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int, char>]
-			public partial struct MyUnion<T1, T2, T3> where T : struct
+			public partial struct MyUnion<T1, T2, T3>
 			{
 			    public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn.Id}}:MyUnion|}(ref T1 value);
 			    public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn.Id}}:MyUnion|}(ref readonly T2 value);
@@ -285,7 +285,7 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int, char>]
-			public partial struct MyUnion<T1, T2, T3> where T : struct
+			public partial struct MyUnion<T1, T2, T3>
 			{
 			    public partial MyUnion(in T1 value);
 			    public partial MyUnion(in T2 value);

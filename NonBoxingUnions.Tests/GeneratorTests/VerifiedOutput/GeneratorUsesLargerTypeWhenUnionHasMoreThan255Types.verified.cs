@@ -12,1282 +12,1282 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
     private readonly __Nbu__PackedStruct __nbu__packedField;
     private readonly __Nbu__Tag __nbu__tag;
 
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy1 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy1 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField1;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy2 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy2 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField2;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy3 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy3 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField3;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy4 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy4 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField4;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy5 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy5 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField5;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy6 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy6 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField6;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy7 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy7 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField7;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy8 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy8 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField8;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy9 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy9 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField9;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy10 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy10 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField10;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy11 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy11 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField11;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy12 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy12 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField12;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy13 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy13 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField13;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy14 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy14 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField14;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy15 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy15 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField15;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy16 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy16 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField16;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy17 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy17 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField17;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy18 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy18 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField18;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy19 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy19 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField19;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy20 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy20 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField20;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy21 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy21 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField21;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy22 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy22 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField22;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy23 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy23 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField23;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy24 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy24 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField24;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy25 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy25 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField25;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy26 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy26 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField26;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy27 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy27 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField27;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy28 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy28 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField28;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy29 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy29 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField29;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy30 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy30 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField30;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy31 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy31 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField31;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy32 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy32 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField32;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy33 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy33 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField33;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy34 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy34 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField34;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy35 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy35 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField35;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy36 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy36 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField36;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy37 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy37 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField37;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy38 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy38 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField38;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy39 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy39 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField39;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy40 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy40 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField40;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy41 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy41 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField41;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy42 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy42 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField42;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy43 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy43 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField43;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy44 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy44 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField44;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy45 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy45 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField45;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy46 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy46 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField46;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy47 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy47 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField47;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy48 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy48 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField48;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy49 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy49 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField49;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy50 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy50 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField50;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy51 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy51 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField51;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy52 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy52 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField52;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy53 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy53 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField53;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy54 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy54 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField54;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy55 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy55 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField55;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy56 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy56 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField56;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy57 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy57 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField57;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy58 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy58 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField58;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy59 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy59 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField59;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy60 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy60 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField60;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy61 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy61 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField61;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy62 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy62 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField62;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy63 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy63 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField63;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy64 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy64 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField64;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy65 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy65 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField65;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy66 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy66 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField66;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy67 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy67 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField67;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy68 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy68 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField68;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy69 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy69 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField69;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy70 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy70 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField70;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy71 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy71 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField71;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy72 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy72 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField72;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy73 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy73 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField73;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy74 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy74 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField74;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy75 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy75 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField75;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy76 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy76 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField76;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy77 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy77 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField77;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy78 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy78 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField78;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy79 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy79 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField79;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy80 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy80 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField80;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy81 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy81 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField81;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy82 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy82 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField82;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy83 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy83 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField83;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy84 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy84 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField84;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy85 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy85 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField85;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy86 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy86 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField86;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy87 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy87 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField87;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy88 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy88 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField88;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy89 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy89 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField89;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy90 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy90 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField90;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy91 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy91 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField91;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy92 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy92 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField92;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy93 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy93 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField93;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy94 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy94 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField94;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy95 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy95 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField95;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy96 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy96 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField96;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy97 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy97 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField97;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy98 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy98 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField98;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy99 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy99 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField99;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy100 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy100 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField100;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy101 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy101 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField101;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy102 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy102 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField102;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy103 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy103 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField103;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy104 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy104 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField104;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy105 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy105 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField105;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy106 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy106 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField106;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy107 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy107 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField107;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy108 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy108 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField108;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy109 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy109 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField109;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy110 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy110 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField110;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy111 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy111 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField111;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy112 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy112 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField112;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy113 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy113 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField113;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy114 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy114 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField114;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy115 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy115 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField115;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy116 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy116 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField116;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy117 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy117 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField117;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy118 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy118 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField118;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy119 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy119 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField119;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy120 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy120 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField120;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy121 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy121 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField121;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy122 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy122 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField122;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy123 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy123 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField123;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy124 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy124 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField124;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy125 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy125 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField125;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy126 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy126 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField126;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy127 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy127 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField127;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy128 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy128 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField128;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy129 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy129 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField129;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy130 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy130 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField130;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy131 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy131 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField131;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy132 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy132 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField132;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy133 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy133 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField133;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy134 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy134 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField134;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy135 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy135 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField135;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy136 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy136 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField136;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy137 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy137 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField137;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy138 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy138 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField138;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy139 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy139 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField139;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy140 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy140 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField140;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy141 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy141 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField141;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy142 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy142 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField142;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy143 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy143 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField143;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy144 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy144 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField144;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy145 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy145 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField145;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy146 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy146 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField146;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy147 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy147 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField147;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy148 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy148 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField148;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy149 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy149 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField149;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy150 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy150 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField150;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy151 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy151 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField151;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy152 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy152 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField152;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy153 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy153 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField153;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy154 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy154 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField154;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy155 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy155 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField155;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy156 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy156 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField156;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy157 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy157 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField157;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy158 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy158 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField158;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy159 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy159 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField159;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy160 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy160 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField160;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy161 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy161 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField161;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy162 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy162 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField162;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy163 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy163 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField163;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy164 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy164 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField164;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy165 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy165 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField165;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy166 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy166 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField166;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy167 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy167 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField167;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy168 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy168 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField168;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy169 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy169 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField169;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy170 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy170 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField170;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy171 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy171 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField171;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy172 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy172 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField172;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy173 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy173 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField173;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy174 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy174 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField174;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy175 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy175 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField175;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy176 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy176 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField176;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy177 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy177 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField177;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy178 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy178 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField178;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy179 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy179 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField179;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy180 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy180 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField180;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy181 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy181 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField181;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy182 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy182 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField182;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy183 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy183 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField183;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy184 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy184 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField184;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy185 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy185 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField185;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy186 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy186 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField186;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy187 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy187 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField187;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy188 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy188 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField188;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy189 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy189 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField189;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy190 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy190 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField190;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy191 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy191 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField191;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy192 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy192 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField192;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy193 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy193 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField193;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy194 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy194 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField194;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy195 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy195 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField195;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy196 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy196 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField196;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy197 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy197 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField197;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy198 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy198 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField198;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy199 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy199 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField199;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy200 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy200 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField200;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy201 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy201 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField201;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy202 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy202 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField202;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy203 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy203 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField203;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy204 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy204 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField204;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy205 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy205 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField205;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy206 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy206 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField206;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy207 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy207 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField207;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy208 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy208 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField208;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy209 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy209 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField209;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy210 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy210 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField210;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy211 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy211 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField211;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy212 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy212 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField212;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy213 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy213 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField213;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy214 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy214 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField214;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy215 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy215 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField215;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy216 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy216 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField216;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy217 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy217 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField217;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy218 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy218 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField218;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy219 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy219 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField219;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy220 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy220 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField220;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy221 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy221 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField221;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy222 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy222 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField222;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy223 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy223 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField223;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy224 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy224 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField224;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy225 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy225 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField225;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy226 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy226 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField226;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy227 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy227 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField227;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy228 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy228 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField228;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy229 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy229 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField229;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy230 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy230 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField230;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy231 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy231 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField231;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy232 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy232 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField232;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy233 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy233 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField233;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy234 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy234 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField234;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy235 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy235 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField235;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy236 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy236 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField236;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy237 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy237 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField237;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy238 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy238 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField238;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy239 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy239 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField239;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy240 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy240 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField240;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy241 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy241 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField241;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy242 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy242 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField242;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy243 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy243 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField243;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy244 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy244 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField244;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy245 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy245 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField245;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy246 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy246 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField246;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy247 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy247 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField247;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy248 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy248 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField248;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy249 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy249 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField249;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy250 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy250 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField250;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy251 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy251 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField251;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy252 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy252 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField252;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy253 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy253 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField253;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy254 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy254 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField254;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy255 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy255 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField255;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
-    public MyUnion(NonBoxingUnions.Tests.GeneratorTests.Dummy256 value)
+    public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy256 value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__packedField256;
         __nbu__packedField = new __Nbu__PackedStruct(value);
@@ -1815,7 +1815,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
         _ => null
     };
 
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy1 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy1 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField1)
         {
@@ -1825,7 +1825,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy2 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy2 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField2)
         {
@@ -1835,7 +1835,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy3 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy3 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField3)
         {
@@ -1845,7 +1845,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy4 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy4 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField4)
         {
@@ -1855,7 +1855,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy5 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy5 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField5)
         {
@@ -1865,7 +1865,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy6 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy6 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField6)
         {
@@ -1875,7 +1875,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy7 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy7 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField7)
         {
@@ -1885,7 +1885,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy8 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy8 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField8)
         {
@@ -1895,7 +1895,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy9 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy9 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField9)
         {
@@ -1905,7 +1905,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy10 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy10 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField10)
         {
@@ -1915,7 +1915,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy11 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy11 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField11)
         {
@@ -1925,7 +1925,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy12 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy12 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField12)
         {
@@ -1935,7 +1935,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy13 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy13 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField13)
         {
@@ -1945,7 +1945,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy14 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy14 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField14)
         {
@@ -1955,7 +1955,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy15 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy15 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField15)
         {
@@ -1965,7 +1965,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy16 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy16 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField16)
         {
@@ -1975,7 +1975,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy17 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy17 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField17)
         {
@@ -1985,7 +1985,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy18 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy18 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField18)
         {
@@ -1995,7 +1995,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy19 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy19 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField19)
         {
@@ -2005,7 +2005,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy20 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy20 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField20)
         {
@@ -2015,7 +2015,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy21 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy21 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField21)
         {
@@ -2025,7 +2025,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy22 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy22 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField22)
         {
@@ -2035,7 +2035,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy23 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy23 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField23)
         {
@@ -2045,7 +2045,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy24 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy24 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField24)
         {
@@ -2055,7 +2055,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy25 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy25 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField25)
         {
@@ -2065,7 +2065,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy26 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy26 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField26)
         {
@@ -2075,7 +2075,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy27 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy27 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField27)
         {
@@ -2085,7 +2085,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy28 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy28 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField28)
         {
@@ -2095,7 +2095,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy29 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy29 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField29)
         {
@@ -2105,7 +2105,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy30 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy30 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField30)
         {
@@ -2115,7 +2115,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy31 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy31 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField31)
         {
@@ -2125,7 +2125,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy32 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy32 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField32)
         {
@@ -2135,7 +2135,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy33 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy33 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField33)
         {
@@ -2145,7 +2145,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy34 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy34 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField34)
         {
@@ -2155,7 +2155,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy35 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy35 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField35)
         {
@@ -2165,7 +2165,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy36 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy36 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField36)
         {
@@ -2175,7 +2175,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy37 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy37 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField37)
         {
@@ -2185,7 +2185,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy38 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy38 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField38)
         {
@@ -2195,7 +2195,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy39 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy39 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField39)
         {
@@ -2205,7 +2205,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy40 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy40 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField40)
         {
@@ -2215,7 +2215,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy41 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy41 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField41)
         {
@@ -2225,7 +2225,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy42 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy42 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField42)
         {
@@ -2235,7 +2235,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy43 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy43 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField43)
         {
@@ -2245,7 +2245,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy44 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy44 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField44)
         {
@@ -2255,7 +2255,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy45 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy45 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField45)
         {
@@ -2265,7 +2265,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy46 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy46 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField46)
         {
@@ -2275,7 +2275,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy47 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy47 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField47)
         {
@@ -2285,7 +2285,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy48 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy48 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField48)
         {
@@ -2295,7 +2295,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy49 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy49 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField49)
         {
@@ -2305,7 +2305,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy50 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy50 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField50)
         {
@@ -2315,7 +2315,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy51 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy51 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField51)
         {
@@ -2325,7 +2325,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy52 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy52 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField52)
         {
@@ -2335,7 +2335,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy53 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy53 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField53)
         {
@@ -2345,7 +2345,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy54 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy54 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField54)
         {
@@ -2355,7 +2355,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy55 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy55 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField55)
         {
@@ -2365,7 +2365,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy56 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy56 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField56)
         {
@@ -2375,7 +2375,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy57 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy57 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField57)
         {
@@ -2385,7 +2385,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy58 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy58 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField58)
         {
@@ -2395,7 +2395,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy59 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy59 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField59)
         {
@@ -2405,7 +2405,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy60 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy60 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField60)
         {
@@ -2415,7 +2415,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy61 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy61 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField61)
         {
@@ -2425,7 +2425,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy62 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy62 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField62)
         {
@@ -2435,7 +2435,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy63 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy63 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField63)
         {
@@ -2445,7 +2445,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy64 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy64 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField64)
         {
@@ -2455,7 +2455,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy65 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy65 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField65)
         {
@@ -2465,7 +2465,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy66 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy66 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField66)
         {
@@ -2475,7 +2475,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy67 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy67 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField67)
         {
@@ -2485,7 +2485,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy68 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy68 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField68)
         {
@@ -2495,7 +2495,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy69 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy69 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField69)
         {
@@ -2505,7 +2505,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy70 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy70 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField70)
         {
@@ -2515,7 +2515,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy71 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy71 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField71)
         {
@@ -2525,7 +2525,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy72 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy72 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField72)
         {
@@ -2535,7 +2535,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy73 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy73 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField73)
         {
@@ -2545,7 +2545,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy74 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy74 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField74)
         {
@@ -2555,7 +2555,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy75 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy75 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField75)
         {
@@ -2565,7 +2565,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy76 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy76 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField76)
         {
@@ -2575,7 +2575,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy77 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy77 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField77)
         {
@@ -2585,7 +2585,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy78 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy78 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField78)
         {
@@ -2595,7 +2595,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy79 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy79 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField79)
         {
@@ -2605,7 +2605,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy80 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy80 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField80)
         {
@@ -2615,7 +2615,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy81 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy81 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField81)
         {
@@ -2625,7 +2625,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy82 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy82 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField82)
         {
@@ -2635,7 +2635,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy83 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy83 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField83)
         {
@@ -2645,7 +2645,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy84 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy84 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField84)
         {
@@ -2655,7 +2655,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy85 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy85 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField85)
         {
@@ -2665,7 +2665,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy86 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy86 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField86)
         {
@@ -2675,7 +2675,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy87 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy87 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField87)
         {
@@ -2685,7 +2685,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy88 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy88 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField88)
         {
@@ -2695,7 +2695,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy89 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy89 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField89)
         {
@@ -2705,7 +2705,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy90 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy90 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField90)
         {
@@ -2715,7 +2715,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy91 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy91 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField91)
         {
@@ -2725,7 +2725,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy92 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy92 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField92)
         {
@@ -2735,7 +2735,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy93 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy93 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField93)
         {
@@ -2745,7 +2745,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy94 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy94 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField94)
         {
@@ -2755,7 +2755,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy95 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy95 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField95)
         {
@@ -2765,7 +2765,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy96 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy96 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField96)
         {
@@ -2775,7 +2775,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy97 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy97 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField97)
         {
@@ -2785,7 +2785,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy98 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy98 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField98)
         {
@@ -2795,7 +2795,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy99 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy99 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField99)
         {
@@ -2805,7 +2805,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy100 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy100 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField100)
         {
@@ -2815,7 +2815,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy101 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy101 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField101)
         {
@@ -2825,7 +2825,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy102 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy102 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField102)
         {
@@ -2835,7 +2835,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy103 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy103 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField103)
         {
@@ -2845,7 +2845,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy104 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy104 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField104)
         {
@@ -2855,7 +2855,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy105 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy105 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField105)
         {
@@ -2865,7 +2865,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy106 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy106 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField106)
         {
@@ -2875,7 +2875,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy107 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy107 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField107)
         {
@@ -2885,7 +2885,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy108 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy108 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField108)
         {
@@ -2895,7 +2895,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy109 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy109 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField109)
         {
@@ -2905,7 +2905,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy110 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy110 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField110)
         {
@@ -2915,7 +2915,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy111 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy111 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField111)
         {
@@ -2925,7 +2925,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy112 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy112 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField112)
         {
@@ -2935,7 +2935,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy113 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy113 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField113)
         {
@@ -2945,7 +2945,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy114 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy114 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField114)
         {
@@ -2955,7 +2955,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy115 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy115 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField115)
         {
@@ -2965,7 +2965,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy116 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy116 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField116)
         {
@@ -2975,7 +2975,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy117 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy117 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField117)
         {
@@ -2985,7 +2985,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy118 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy118 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField118)
         {
@@ -2995,7 +2995,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy119 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy119 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField119)
         {
@@ -3005,7 +3005,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy120 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy120 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField120)
         {
@@ -3015,7 +3015,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy121 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy121 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField121)
         {
@@ -3025,7 +3025,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy122 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy122 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField122)
         {
@@ -3035,7 +3035,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy123 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy123 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField123)
         {
@@ -3045,7 +3045,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy124 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy124 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField124)
         {
@@ -3055,7 +3055,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy125 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy125 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField125)
         {
@@ -3065,7 +3065,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy126 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy126 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField126)
         {
@@ -3075,7 +3075,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy127 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy127 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField127)
         {
@@ -3085,7 +3085,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy128 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy128 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField128)
         {
@@ -3095,7 +3095,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy129 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy129 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField129)
         {
@@ -3105,7 +3105,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy130 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy130 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField130)
         {
@@ -3115,7 +3115,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy131 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy131 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField131)
         {
@@ -3125,7 +3125,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy132 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy132 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField132)
         {
@@ -3135,7 +3135,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy133 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy133 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField133)
         {
@@ -3145,7 +3145,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy134 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy134 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField134)
         {
@@ -3155,7 +3155,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy135 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy135 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField135)
         {
@@ -3165,7 +3165,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy136 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy136 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField136)
         {
@@ -3175,7 +3175,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy137 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy137 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField137)
         {
@@ -3185,7 +3185,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy138 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy138 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField138)
         {
@@ -3195,7 +3195,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy139 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy139 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField139)
         {
@@ -3205,7 +3205,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy140 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy140 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField140)
         {
@@ -3215,7 +3215,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy141 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy141 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField141)
         {
@@ -3225,7 +3225,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy142 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy142 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField142)
         {
@@ -3235,7 +3235,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy143 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy143 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField143)
         {
@@ -3245,7 +3245,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy144 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy144 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField144)
         {
@@ -3255,7 +3255,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy145 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy145 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField145)
         {
@@ -3265,7 +3265,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy146 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy146 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField146)
         {
@@ -3275,7 +3275,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy147 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy147 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField147)
         {
@@ -3285,7 +3285,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy148 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy148 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField148)
         {
@@ -3295,7 +3295,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy149 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy149 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField149)
         {
@@ -3305,7 +3305,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy150 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy150 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField150)
         {
@@ -3315,7 +3315,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy151 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy151 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField151)
         {
@@ -3325,7 +3325,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy152 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy152 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField152)
         {
@@ -3335,7 +3335,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy153 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy153 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField153)
         {
@@ -3345,7 +3345,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy154 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy154 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField154)
         {
@@ -3355,7 +3355,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy155 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy155 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField155)
         {
@@ -3365,7 +3365,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy156 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy156 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField156)
         {
@@ -3375,7 +3375,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy157 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy157 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField157)
         {
@@ -3385,7 +3385,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy158 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy158 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField158)
         {
@@ -3395,7 +3395,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy159 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy159 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField159)
         {
@@ -3405,7 +3405,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy160 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy160 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField160)
         {
@@ -3415,7 +3415,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy161 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy161 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField161)
         {
@@ -3425,7 +3425,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy162 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy162 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField162)
         {
@@ -3435,7 +3435,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy163 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy163 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField163)
         {
@@ -3445,7 +3445,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy164 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy164 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField164)
         {
@@ -3455,7 +3455,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy165 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy165 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField165)
         {
@@ -3465,7 +3465,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy166 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy166 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField166)
         {
@@ -3475,7 +3475,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy167 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy167 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField167)
         {
@@ -3485,7 +3485,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy168 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy168 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField168)
         {
@@ -3495,7 +3495,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy169 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy169 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField169)
         {
@@ -3505,7 +3505,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy170 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy170 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField170)
         {
@@ -3515,7 +3515,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy171 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy171 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField171)
         {
@@ -3525,7 +3525,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy172 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy172 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField172)
         {
@@ -3535,7 +3535,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy173 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy173 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField173)
         {
@@ -3545,7 +3545,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy174 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy174 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField174)
         {
@@ -3555,7 +3555,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy175 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy175 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField175)
         {
@@ -3565,7 +3565,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy176 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy176 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField176)
         {
@@ -3575,7 +3575,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy177 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy177 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField177)
         {
@@ -3585,7 +3585,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy178 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy178 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField178)
         {
@@ -3595,7 +3595,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy179 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy179 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField179)
         {
@@ -3605,7 +3605,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy180 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy180 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField180)
         {
@@ -3615,7 +3615,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy181 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy181 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField181)
         {
@@ -3625,7 +3625,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy182 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy182 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField182)
         {
@@ -3635,7 +3635,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy183 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy183 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField183)
         {
@@ -3645,7 +3645,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy184 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy184 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField184)
         {
@@ -3655,7 +3655,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy185 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy185 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField185)
         {
@@ -3665,7 +3665,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy186 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy186 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField186)
         {
@@ -3675,7 +3675,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy187 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy187 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField187)
         {
@@ -3685,7 +3685,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy188 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy188 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField188)
         {
@@ -3695,7 +3695,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy189 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy189 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField189)
         {
@@ -3705,7 +3705,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy190 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy190 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField190)
         {
@@ -3715,7 +3715,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy191 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy191 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField191)
         {
@@ -3725,7 +3725,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy192 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy192 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField192)
         {
@@ -3735,7 +3735,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy193 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy193 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField193)
         {
@@ -3745,7 +3745,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy194 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy194 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField194)
         {
@@ -3755,7 +3755,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy195 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy195 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField195)
         {
@@ -3765,7 +3765,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy196 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy196 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField196)
         {
@@ -3775,7 +3775,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy197 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy197 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField197)
         {
@@ -3785,7 +3785,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy198 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy198 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField198)
         {
@@ -3795,7 +3795,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy199 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy199 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField199)
         {
@@ -3805,7 +3805,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy200 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy200 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField200)
         {
@@ -3815,7 +3815,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy201 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy201 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField201)
         {
@@ -3825,7 +3825,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy202 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy202 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField202)
         {
@@ -3835,7 +3835,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy203 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy203 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField203)
         {
@@ -3845,7 +3845,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy204 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy204 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField204)
         {
@@ -3855,7 +3855,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy205 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy205 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField205)
         {
@@ -3865,7 +3865,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy206 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy206 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField206)
         {
@@ -3875,7 +3875,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy207 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy207 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField207)
         {
@@ -3885,7 +3885,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy208 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy208 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField208)
         {
@@ -3895,7 +3895,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy209 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy209 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField209)
         {
@@ -3905,7 +3905,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy210 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy210 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField210)
         {
@@ -3915,7 +3915,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy211 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy211 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField211)
         {
@@ -3925,7 +3925,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy212 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy212 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField212)
         {
@@ -3935,7 +3935,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy213 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy213 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField213)
         {
@@ -3945,7 +3945,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy214 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy214 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField214)
         {
@@ -3955,7 +3955,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy215 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy215 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField215)
         {
@@ -3965,7 +3965,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy216 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy216 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField216)
         {
@@ -3975,7 +3975,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy217 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy217 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField217)
         {
@@ -3985,7 +3985,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy218 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy218 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField218)
         {
@@ -3995,7 +3995,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy219 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy219 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField219)
         {
@@ -4005,7 +4005,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy220 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy220 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField220)
         {
@@ -4015,7 +4015,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy221 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy221 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField221)
         {
@@ -4025,7 +4025,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy222 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy222 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField222)
         {
@@ -4035,7 +4035,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy223 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy223 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField223)
         {
@@ -4045,7 +4045,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy224 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy224 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField224)
         {
@@ -4055,7 +4055,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy225 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy225 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField225)
         {
@@ -4065,7 +4065,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy226 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy226 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField226)
         {
@@ -4075,7 +4075,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy227 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy227 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField227)
         {
@@ -4085,7 +4085,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy228 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy228 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField228)
         {
@@ -4095,7 +4095,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy229 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy229 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField229)
         {
@@ -4105,7 +4105,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy230 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy230 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField230)
         {
@@ -4115,7 +4115,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy231 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy231 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField231)
         {
@@ -4125,7 +4125,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy232 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy232 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField232)
         {
@@ -4135,7 +4135,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy233 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy233 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField233)
         {
@@ -4145,7 +4145,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy234 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy234 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField234)
         {
@@ -4155,7 +4155,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy235 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy235 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField235)
         {
@@ -4165,7 +4165,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy236 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy236 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField236)
         {
@@ -4175,7 +4175,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy237 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy237 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField237)
         {
@@ -4185,7 +4185,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy238 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy238 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField238)
         {
@@ -4195,7 +4195,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy239 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy239 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField239)
         {
@@ -4205,7 +4205,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy240 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy240 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField240)
         {
@@ -4215,7 +4215,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy241 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy241 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField241)
         {
@@ -4225,7 +4225,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy242 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy242 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField242)
         {
@@ -4235,7 +4235,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy243 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy243 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField243)
         {
@@ -4245,7 +4245,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy244 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy244 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField244)
         {
@@ -4255,7 +4255,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy245 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy245 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField245)
         {
@@ -4265,7 +4265,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy246 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy246 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField246)
         {
@@ -4275,7 +4275,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy247 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy247 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField247)
         {
@@ -4285,7 +4285,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy248 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy248 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField248)
         {
@@ -4295,7 +4295,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy249 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy249 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField249)
         {
@@ -4305,7 +4305,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy250 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy250 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField250)
         {
@@ -4315,7 +4315,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy251 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy251 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField251)
         {
@@ -4325,7 +4325,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy252 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy252 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField252)
         {
@@ -4335,7 +4335,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy253 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy253 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField253)
         {
@@ -4345,7 +4345,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy254 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy254 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField254)
         {
@@ -4355,7 +4355,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy255 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy255 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField255)
         {
@@ -4365,7 +4365,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue(out NonBoxingUnions.Tests.GeneratorTests.Dummy256 value)
+    public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy256 value)
     {
         if (__nbu__tag is __Nbu__Tag.__nbu__packedField256)
         {
@@ -4908,519 +4908,519 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
     [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit)]
     private readonly struct __Nbu__PackedStruct
     {
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy1 __nbu__packedField1;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy2 __nbu__packedField2;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy3 __nbu__packedField3;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy4 __nbu__packedField4;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy5 __nbu__packedField5;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy6 __nbu__packedField6;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy7 __nbu__packedField7;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy8 __nbu__packedField8;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy9 __nbu__packedField9;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy10 __nbu__packedField10;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy11 __nbu__packedField11;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy12 __nbu__packedField12;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy13 __nbu__packedField13;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy14 __nbu__packedField14;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy15 __nbu__packedField15;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy16 __nbu__packedField16;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy17 __nbu__packedField17;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy18 __nbu__packedField18;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy19 __nbu__packedField19;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy20 __nbu__packedField20;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy21 __nbu__packedField21;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy22 __nbu__packedField22;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy23 __nbu__packedField23;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy24 __nbu__packedField24;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy25 __nbu__packedField25;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy26 __nbu__packedField26;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy27 __nbu__packedField27;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy28 __nbu__packedField28;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy29 __nbu__packedField29;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy30 __nbu__packedField30;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy31 __nbu__packedField31;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy32 __nbu__packedField32;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy33 __nbu__packedField33;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy34 __nbu__packedField34;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy35 __nbu__packedField35;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy36 __nbu__packedField36;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy37 __nbu__packedField37;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy38 __nbu__packedField38;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy39 __nbu__packedField39;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy40 __nbu__packedField40;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy41 __nbu__packedField41;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy42 __nbu__packedField42;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy43 __nbu__packedField43;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy44 __nbu__packedField44;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy45 __nbu__packedField45;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy46 __nbu__packedField46;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy47 __nbu__packedField47;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy48 __nbu__packedField48;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy49 __nbu__packedField49;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy50 __nbu__packedField50;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy51 __nbu__packedField51;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy52 __nbu__packedField52;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy53 __nbu__packedField53;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy54 __nbu__packedField54;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy55 __nbu__packedField55;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy56 __nbu__packedField56;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy57 __nbu__packedField57;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy58 __nbu__packedField58;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy59 __nbu__packedField59;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy60 __nbu__packedField60;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy61 __nbu__packedField61;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy62 __nbu__packedField62;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy63 __nbu__packedField63;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy64 __nbu__packedField64;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy65 __nbu__packedField65;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy66 __nbu__packedField66;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy67 __nbu__packedField67;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy68 __nbu__packedField68;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy69 __nbu__packedField69;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy70 __nbu__packedField70;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy71 __nbu__packedField71;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy72 __nbu__packedField72;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy73 __nbu__packedField73;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy74 __nbu__packedField74;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy75 __nbu__packedField75;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy76 __nbu__packedField76;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy77 __nbu__packedField77;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy78 __nbu__packedField78;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy79 __nbu__packedField79;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy80 __nbu__packedField80;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy81 __nbu__packedField81;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy82 __nbu__packedField82;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy83 __nbu__packedField83;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy84 __nbu__packedField84;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy85 __nbu__packedField85;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy86 __nbu__packedField86;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy87 __nbu__packedField87;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy88 __nbu__packedField88;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy89 __nbu__packedField89;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy90 __nbu__packedField90;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy91 __nbu__packedField91;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy92 __nbu__packedField92;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy93 __nbu__packedField93;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy94 __nbu__packedField94;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy95 __nbu__packedField95;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy96 __nbu__packedField96;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy97 __nbu__packedField97;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy98 __nbu__packedField98;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy99 __nbu__packedField99;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy100 __nbu__packedField100;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy101 __nbu__packedField101;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy102 __nbu__packedField102;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy103 __nbu__packedField103;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy104 __nbu__packedField104;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy105 __nbu__packedField105;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy106 __nbu__packedField106;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy107 __nbu__packedField107;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy108 __nbu__packedField108;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy109 __nbu__packedField109;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy110 __nbu__packedField110;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy111 __nbu__packedField111;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy112 __nbu__packedField112;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy113 __nbu__packedField113;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy114 __nbu__packedField114;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy115 __nbu__packedField115;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy116 __nbu__packedField116;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy117 __nbu__packedField117;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy118 __nbu__packedField118;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy119 __nbu__packedField119;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy120 __nbu__packedField120;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy121 __nbu__packedField121;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy122 __nbu__packedField122;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy123 __nbu__packedField123;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy124 __nbu__packedField124;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy125 __nbu__packedField125;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy126 __nbu__packedField126;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy127 __nbu__packedField127;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy128 __nbu__packedField128;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy129 __nbu__packedField129;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy130 __nbu__packedField130;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy131 __nbu__packedField131;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy132 __nbu__packedField132;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy133 __nbu__packedField133;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy134 __nbu__packedField134;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy135 __nbu__packedField135;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy136 __nbu__packedField136;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy137 __nbu__packedField137;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy138 __nbu__packedField138;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy139 __nbu__packedField139;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy140 __nbu__packedField140;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy141 __nbu__packedField141;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy142 __nbu__packedField142;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy143 __nbu__packedField143;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy144 __nbu__packedField144;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy145 __nbu__packedField145;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy146 __nbu__packedField146;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy147 __nbu__packedField147;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy148 __nbu__packedField148;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy149 __nbu__packedField149;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy150 __nbu__packedField150;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy151 __nbu__packedField151;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy152 __nbu__packedField152;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy153 __nbu__packedField153;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy154 __nbu__packedField154;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy155 __nbu__packedField155;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy156 __nbu__packedField156;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy157 __nbu__packedField157;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy158 __nbu__packedField158;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy159 __nbu__packedField159;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy160 __nbu__packedField160;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy161 __nbu__packedField161;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy162 __nbu__packedField162;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy163 __nbu__packedField163;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy164 __nbu__packedField164;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy165 __nbu__packedField165;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy166 __nbu__packedField166;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy167 __nbu__packedField167;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy168 __nbu__packedField168;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy169 __nbu__packedField169;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy170 __nbu__packedField170;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy171 __nbu__packedField171;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy172 __nbu__packedField172;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy173 __nbu__packedField173;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy174 __nbu__packedField174;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy175 __nbu__packedField175;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy176 __nbu__packedField176;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy177 __nbu__packedField177;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy178 __nbu__packedField178;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy179 __nbu__packedField179;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy180 __nbu__packedField180;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy181 __nbu__packedField181;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy182 __nbu__packedField182;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy183 __nbu__packedField183;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy184 __nbu__packedField184;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy185 __nbu__packedField185;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy186 __nbu__packedField186;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy187 __nbu__packedField187;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy188 __nbu__packedField188;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy189 __nbu__packedField189;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy190 __nbu__packedField190;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy191 __nbu__packedField191;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy192 __nbu__packedField192;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy193 __nbu__packedField193;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy194 __nbu__packedField194;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy195 __nbu__packedField195;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy196 __nbu__packedField196;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy197 __nbu__packedField197;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy198 __nbu__packedField198;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy199 __nbu__packedField199;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy200 __nbu__packedField200;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy201 __nbu__packedField201;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy202 __nbu__packedField202;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy203 __nbu__packedField203;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy204 __nbu__packedField204;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy205 __nbu__packedField205;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy206 __nbu__packedField206;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy207 __nbu__packedField207;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy208 __nbu__packedField208;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy209 __nbu__packedField209;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy210 __nbu__packedField210;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy211 __nbu__packedField211;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy212 __nbu__packedField212;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy213 __nbu__packedField213;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy214 __nbu__packedField214;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy215 __nbu__packedField215;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy216 __nbu__packedField216;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy217 __nbu__packedField217;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy218 __nbu__packedField218;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy219 __nbu__packedField219;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy220 __nbu__packedField220;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy221 __nbu__packedField221;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy222 __nbu__packedField222;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy223 __nbu__packedField223;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy224 __nbu__packedField224;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy225 __nbu__packedField225;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy226 __nbu__packedField226;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy227 __nbu__packedField227;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy228 __nbu__packedField228;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy229 __nbu__packedField229;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy230 __nbu__packedField230;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy231 __nbu__packedField231;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy232 __nbu__packedField232;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy233 __nbu__packedField233;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy234 __nbu__packedField234;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy235 __nbu__packedField235;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy236 __nbu__packedField236;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy237 __nbu__packedField237;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy238 __nbu__packedField238;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy239 __nbu__packedField239;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy240 __nbu__packedField240;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy241 __nbu__packedField241;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy242 __nbu__packedField242;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy243 __nbu__packedField243;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy244 __nbu__packedField244;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy245 __nbu__packedField245;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy246 __nbu__packedField246;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy247 __nbu__packedField247;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy248 __nbu__packedField248;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy249 __nbu__packedField249;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy250 __nbu__packedField250;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy251 __nbu__packedField251;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy252 __nbu__packedField252;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy253 __nbu__packedField253;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy254 __nbu__packedField254;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy255 __nbu__packedField255;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly NonBoxingUnions.Tests.GeneratorTests.Dummy256 __nbu__packedField256;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy1 __nbu__packedField1;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy2 __nbu__packedField2;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy3 __nbu__packedField3;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy4 __nbu__packedField4;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy5 __nbu__packedField5;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy6 __nbu__packedField6;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy7 __nbu__packedField7;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy8 __nbu__packedField8;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy9 __nbu__packedField9;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy10 __nbu__packedField10;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy11 __nbu__packedField11;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy12 __nbu__packedField12;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy13 __nbu__packedField13;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy14 __nbu__packedField14;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy15 __nbu__packedField15;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy16 __nbu__packedField16;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy17 __nbu__packedField17;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy18 __nbu__packedField18;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy19 __nbu__packedField19;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy20 __nbu__packedField20;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy21 __nbu__packedField21;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy22 __nbu__packedField22;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy23 __nbu__packedField23;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy24 __nbu__packedField24;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy25 __nbu__packedField25;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy26 __nbu__packedField26;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy27 __nbu__packedField27;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy28 __nbu__packedField28;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy29 __nbu__packedField29;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy30 __nbu__packedField30;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy31 __nbu__packedField31;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy32 __nbu__packedField32;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy33 __nbu__packedField33;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy34 __nbu__packedField34;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy35 __nbu__packedField35;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy36 __nbu__packedField36;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy37 __nbu__packedField37;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy38 __nbu__packedField38;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy39 __nbu__packedField39;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy40 __nbu__packedField40;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy41 __nbu__packedField41;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy42 __nbu__packedField42;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy43 __nbu__packedField43;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy44 __nbu__packedField44;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy45 __nbu__packedField45;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy46 __nbu__packedField46;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy47 __nbu__packedField47;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy48 __nbu__packedField48;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy49 __nbu__packedField49;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy50 __nbu__packedField50;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy51 __nbu__packedField51;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy52 __nbu__packedField52;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy53 __nbu__packedField53;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy54 __nbu__packedField54;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy55 __nbu__packedField55;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy56 __nbu__packedField56;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy57 __nbu__packedField57;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy58 __nbu__packedField58;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy59 __nbu__packedField59;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy60 __nbu__packedField60;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy61 __nbu__packedField61;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy62 __nbu__packedField62;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy63 __nbu__packedField63;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy64 __nbu__packedField64;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy65 __nbu__packedField65;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy66 __nbu__packedField66;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy67 __nbu__packedField67;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy68 __nbu__packedField68;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy69 __nbu__packedField69;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy70 __nbu__packedField70;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy71 __nbu__packedField71;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy72 __nbu__packedField72;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy73 __nbu__packedField73;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy74 __nbu__packedField74;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy75 __nbu__packedField75;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy76 __nbu__packedField76;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy77 __nbu__packedField77;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy78 __nbu__packedField78;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy79 __nbu__packedField79;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy80 __nbu__packedField80;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy81 __nbu__packedField81;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy82 __nbu__packedField82;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy83 __nbu__packedField83;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy84 __nbu__packedField84;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy85 __nbu__packedField85;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy86 __nbu__packedField86;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy87 __nbu__packedField87;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy88 __nbu__packedField88;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy89 __nbu__packedField89;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy90 __nbu__packedField90;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy91 __nbu__packedField91;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy92 __nbu__packedField92;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy93 __nbu__packedField93;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy94 __nbu__packedField94;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy95 __nbu__packedField95;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy96 __nbu__packedField96;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy97 __nbu__packedField97;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy98 __nbu__packedField98;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy99 __nbu__packedField99;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy100 __nbu__packedField100;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy101 __nbu__packedField101;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy102 __nbu__packedField102;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy103 __nbu__packedField103;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy104 __nbu__packedField104;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy105 __nbu__packedField105;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy106 __nbu__packedField106;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy107 __nbu__packedField107;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy108 __nbu__packedField108;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy109 __nbu__packedField109;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy110 __nbu__packedField110;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy111 __nbu__packedField111;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy112 __nbu__packedField112;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy113 __nbu__packedField113;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy114 __nbu__packedField114;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy115 __nbu__packedField115;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy116 __nbu__packedField116;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy117 __nbu__packedField117;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy118 __nbu__packedField118;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy119 __nbu__packedField119;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy120 __nbu__packedField120;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy121 __nbu__packedField121;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy122 __nbu__packedField122;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy123 __nbu__packedField123;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy124 __nbu__packedField124;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy125 __nbu__packedField125;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy126 __nbu__packedField126;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy127 __nbu__packedField127;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy128 __nbu__packedField128;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy129 __nbu__packedField129;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy130 __nbu__packedField130;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy131 __nbu__packedField131;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy132 __nbu__packedField132;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy133 __nbu__packedField133;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy134 __nbu__packedField134;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy135 __nbu__packedField135;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy136 __nbu__packedField136;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy137 __nbu__packedField137;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy138 __nbu__packedField138;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy139 __nbu__packedField139;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy140 __nbu__packedField140;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy141 __nbu__packedField141;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy142 __nbu__packedField142;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy143 __nbu__packedField143;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy144 __nbu__packedField144;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy145 __nbu__packedField145;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy146 __nbu__packedField146;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy147 __nbu__packedField147;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy148 __nbu__packedField148;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy149 __nbu__packedField149;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy150 __nbu__packedField150;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy151 __nbu__packedField151;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy152 __nbu__packedField152;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy153 __nbu__packedField153;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy154 __nbu__packedField154;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy155 __nbu__packedField155;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy156 __nbu__packedField156;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy157 __nbu__packedField157;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy158 __nbu__packedField158;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy159 __nbu__packedField159;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy160 __nbu__packedField160;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy161 __nbu__packedField161;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy162 __nbu__packedField162;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy163 __nbu__packedField163;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy164 __nbu__packedField164;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy165 __nbu__packedField165;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy166 __nbu__packedField166;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy167 __nbu__packedField167;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy168 __nbu__packedField168;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy169 __nbu__packedField169;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy170 __nbu__packedField170;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy171 __nbu__packedField171;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy172 __nbu__packedField172;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy173 __nbu__packedField173;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy174 __nbu__packedField174;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy175 __nbu__packedField175;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy176 __nbu__packedField176;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy177 __nbu__packedField177;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy178 __nbu__packedField178;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy179 __nbu__packedField179;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy180 __nbu__packedField180;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy181 __nbu__packedField181;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy182 __nbu__packedField182;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy183 __nbu__packedField183;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy184 __nbu__packedField184;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy185 __nbu__packedField185;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy186 __nbu__packedField186;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy187 __nbu__packedField187;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy188 __nbu__packedField188;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy189 __nbu__packedField189;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy190 __nbu__packedField190;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy191 __nbu__packedField191;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy192 __nbu__packedField192;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy193 __nbu__packedField193;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy194 __nbu__packedField194;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy195 __nbu__packedField195;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy196 __nbu__packedField196;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy197 __nbu__packedField197;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy198 __nbu__packedField198;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy199 __nbu__packedField199;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy200 __nbu__packedField200;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy201 __nbu__packedField201;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy202 __nbu__packedField202;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy203 __nbu__packedField203;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy204 __nbu__packedField204;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy205 __nbu__packedField205;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy206 __nbu__packedField206;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy207 __nbu__packedField207;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy208 __nbu__packedField208;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy209 __nbu__packedField209;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy210 __nbu__packedField210;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy211 __nbu__packedField211;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy212 __nbu__packedField212;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy213 __nbu__packedField213;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy214 __nbu__packedField214;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy215 __nbu__packedField215;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy216 __nbu__packedField216;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy217 __nbu__packedField217;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy218 __nbu__packedField218;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy219 __nbu__packedField219;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy220 __nbu__packedField220;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy221 __nbu__packedField221;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy222 __nbu__packedField222;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy223 __nbu__packedField223;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy224 __nbu__packedField224;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy225 __nbu__packedField225;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy226 __nbu__packedField226;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy227 __nbu__packedField227;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy228 __nbu__packedField228;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy229 __nbu__packedField229;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy230 __nbu__packedField230;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy231 __nbu__packedField231;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy232 __nbu__packedField232;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy233 __nbu__packedField233;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy234 __nbu__packedField234;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy235 __nbu__packedField235;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy236 __nbu__packedField236;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy237 __nbu__packedField237;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy238 __nbu__packedField238;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy239 __nbu__packedField239;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy240 __nbu__packedField240;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy241 __nbu__packedField241;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy242 __nbu__packedField242;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy243 __nbu__packedField243;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy244 __nbu__packedField244;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy245 __nbu__packedField245;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy246 __nbu__packedField246;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy247 __nbu__packedField247;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy248 __nbu__packedField248;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy249 __nbu__packedField249;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy250 __nbu__packedField250;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy251 __nbu__packedField251;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy252 __nbu__packedField252;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy253 __nbu__packedField253;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy254 __nbu__packedField254;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy255 __nbu__packedField255;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy256 __nbu__packedField256;
 
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy1 value) => __nbu__packedField1 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy2 value) => __nbu__packedField2 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy3 value) => __nbu__packedField3 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy4 value) => __nbu__packedField4 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy5 value) => __nbu__packedField5 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy6 value) => __nbu__packedField6 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy7 value) => __nbu__packedField7 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy8 value) => __nbu__packedField8 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy9 value) => __nbu__packedField9 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy10 value) => __nbu__packedField10 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy11 value) => __nbu__packedField11 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy12 value) => __nbu__packedField12 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy13 value) => __nbu__packedField13 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy14 value) => __nbu__packedField14 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy15 value) => __nbu__packedField15 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy16 value) => __nbu__packedField16 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy17 value) => __nbu__packedField17 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy18 value) => __nbu__packedField18 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy19 value) => __nbu__packedField19 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy20 value) => __nbu__packedField20 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy21 value) => __nbu__packedField21 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy22 value) => __nbu__packedField22 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy23 value) => __nbu__packedField23 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy24 value) => __nbu__packedField24 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy25 value) => __nbu__packedField25 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy26 value) => __nbu__packedField26 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy27 value) => __nbu__packedField27 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy28 value) => __nbu__packedField28 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy29 value) => __nbu__packedField29 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy30 value) => __nbu__packedField30 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy31 value) => __nbu__packedField31 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy32 value) => __nbu__packedField32 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy33 value) => __nbu__packedField33 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy34 value) => __nbu__packedField34 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy35 value) => __nbu__packedField35 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy36 value) => __nbu__packedField36 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy37 value) => __nbu__packedField37 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy38 value) => __nbu__packedField38 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy39 value) => __nbu__packedField39 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy40 value) => __nbu__packedField40 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy41 value) => __nbu__packedField41 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy42 value) => __nbu__packedField42 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy43 value) => __nbu__packedField43 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy44 value) => __nbu__packedField44 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy45 value) => __nbu__packedField45 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy46 value) => __nbu__packedField46 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy47 value) => __nbu__packedField47 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy48 value) => __nbu__packedField48 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy49 value) => __nbu__packedField49 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy50 value) => __nbu__packedField50 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy51 value) => __nbu__packedField51 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy52 value) => __nbu__packedField52 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy53 value) => __nbu__packedField53 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy54 value) => __nbu__packedField54 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy55 value) => __nbu__packedField55 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy56 value) => __nbu__packedField56 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy57 value) => __nbu__packedField57 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy58 value) => __nbu__packedField58 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy59 value) => __nbu__packedField59 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy60 value) => __nbu__packedField60 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy61 value) => __nbu__packedField61 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy62 value) => __nbu__packedField62 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy63 value) => __nbu__packedField63 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy64 value) => __nbu__packedField64 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy65 value) => __nbu__packedField65 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy66 value) => __nbu__packedField66 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy67 value) => __nbu__packedField67 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy68 value) => __nbu__packedField68 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy69 value) => __nbu__packedField69 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy70 value) => __nbu__packedField70 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy71 value) => __nbu__packedField71 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy72 value) => __nbu__packedField72 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy73 value) => __nbu__packedField73 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy74 value) => __nbu__packedField74 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy75 value) => __nbu__packedField75 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy76 value) => __nbu__packedField76 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy77 value) => __nbu__packedField77 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy78 value) => __nbu__packedField78 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy79 value) => __nbu__packedField79 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy80 value) => __nbu__packedField80 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy81 value) => __nbu__packedField81 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy82 value) => __nbu__packedField82 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy83 value) => __nbu__packedField83 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy84 value) => __nbu__packedField84 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy85 value) => __nbu__packedField85 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy86 value) => __nbu__packedField86 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy87 value) => __nbu__packedField87 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy88 value) => __nbu__packedField88 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy89 value) => __nbu__packedField89 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy90 value) => __nbu__packedField90 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy91 value) => __nbu__packedField91 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy92 value) => __nbu__packedField92 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy93 value) => __nbu__packedField93 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy94 value) => __nbu__packedField94 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy95 value) => __nbu__packedField95 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy96 value) => __nbu__packedField96 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy97 value) => __nbu__packedField97 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy98 value) => __nbu__packedField98 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy99 value) => __nbu__packedField99 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy100 value) => __nbu__packedField100 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy101 value) => __nbu__packedField101 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy102 value) => __nbu__packedField102 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy103 value) => __nbu__packedField103 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy104 value) => __nbu__packedField104 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy105 value) => __nbu__packedField105 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy106 value) => __nbu__packedField106 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy107 value) => __nbu__packedField107 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy108 value) => __nbu__packedField108 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy109 value) => __nbu__packedField109 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy110 value) => __nbu__packedField110 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy111 value) => __nbu__packedField111 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy112 value) => __nbu__packedField112 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy113 value) => __nbu__packedField113 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy114 value) => __nbu__packedField114 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy115 value) => __nbu__packedField115 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy116 value) => __nbu__packedField116 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy117 value) => __nbu__packedField117 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy118 value) => __nbu__packedField118 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy119 value) => __nbu__packedField119 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy120 value) => __nbu__packedField120 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy121 value) => __nbu__packedField121 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy122 value) => __nbu__packedField122 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy123 value) => __nbu__packedField123 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy124 value) => __nbu__packedField124 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy125 value) => __nbu__packedField125 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy126 value) => __nbu__packedField126 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy127 value) => __nbu__packedField127 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy128 value) => __nbu__packedField128 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy129 value) => __nbu__packedField129 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy130 value) => __nbu__packedField130 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy131 value) => __nbu__packedField131 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy132 value) => __nbu__packedField132 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy133 value) => __nbu__packedField133 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy134 value) => __nbu__packedField134 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy135 value) => __nbu__packedField135 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy136 value) => __nbu__packedField136 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy137 value) => __nbu__packedField137 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy138 value) => __nbu__packedField138 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy139 value) => __nbu__packedField139 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy140 value) => __nbu__packedField140 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy141 value) => __nbu__packedField141 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy142 value) => __nbu__packedField142 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy143 value) => __nbu__packedField143 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy144 value) => __nbu__packedField144 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy145 value) => __nbu__packedField145 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy146 value) => __nbu__packedField146 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy147 value) => __nbu__packedField147 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy148 value) => __nbu__packedField148 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy149 value) => __nbu__packedField149 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy150 value) => __nbu__packedField150 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy151 value) => __nbu__packedField151 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy152 value) => __nbu__packedField152 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy153 value) => __nbu__packedField153 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy154 value) => __nbu__packedField154 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy155 value) => __nbu__packedField155 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy156 value) => __nbu__packedField156 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy157 value) => __nbu__packedField157 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy158 value) => __nbu__packedField158 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy159 value) => __nbu__packedField159 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy160 value) => __nbu__packedField160 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy161 value) => __nbu__packedField161 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy162 value) => __nbu__packedField162 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy163 value) => __nbu__packedField163 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy164 value) => __nbu__packedField164 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy165 value) => __nbu__packedField165 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy166 value) => __nbu__packedField166 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy167 value) => __nbu__packedField167 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy168 value) => __nbu__packedField168 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy169 value) => __nbu__packedField169 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy170 value) => __nbu__packedField170 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy171 value) => __nbu__packedField171 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy172 value) => __nbu__packedField172 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy173 value) => __nbu__packedField173 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy174 value) => __nbu__packedField174 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy175 value) => __nbu__packedField175 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy176 value) => __nbu__packedField176 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy177 value) => __nbu__packedField177 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy178 value) => __nbu__packedField178 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy179 value) => __nbu__packedField179 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy180 value) => __nbu__packedField180 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy181 value) => __nbu__packedField181 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy182 value) => __nbu__packedField182 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy183 value) => __nbu__packedField183 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy184 value) => __nbu__packedField184 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy185 value) => __nbu__packedField185 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy186 value) => __nbu__packedField186 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy187 value) => __nbu__packedField187 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy188 value) => __nbu__packedField188 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy189 value) => __nbu__packedField189 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy190 value) => __nbu__packedField190 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy191 value) => __nbu__packedField191 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy192 value) => __nbu__packedField192 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy193 value) => __nbu__packedField193 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy194 value) => __nbu__packedField194 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy195 value) => __nbu__packedField195 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy196 value) => __nbu__packedField196 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy197 value) => __nbu__packedField197 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy198 value) => __nbu__packedField198 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy199 value) => __nbu__packedField199 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy200 value) => __nbu__packedField200 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy201 value) => __nbu__packedField201 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy202 value) => __nbu__packedField202 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy203 value) => __nbu__packedField203 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy204 value) => __nbu__packedField204 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy205 value) => __nbu__packedField205 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy206 value) => __nbu__packedField206 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy207 value) => __nbu__packedField207 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy208 value) => __nbu__packedField208 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy209 value) => __nbu__packedField209 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy210 value) => __nbu__packedField210 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy211 value) => __nbu__packedField211 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy212 value) => __nbu__packedField212 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy213 value) => __nbu__packedField213 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy214 value) => __nbu__packedField214 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy215 value) => __nbu__packedField215 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy216 value) => __nbu__packedField216 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy217 value) => __nbu__packedField217 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy218 value) => __nbu__packedField218 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy219 value) => __nbu__packedField219 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy220 value) => __nbu__packedField220 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy221 value) => __nbu__packedField221 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy222 value) => __nbu__packedField222 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy223 value) => __nbu__packedField223 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy224 value) => __nbu__packedField224 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy225 value) => __nbu__packedField225 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy226 value) => __nbu__packedField226 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy227 value) => __nbu__packedField227 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy228 value) => __nbu__packedField228 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy229 value) => __nbu__packedField229 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy230 value) => __nbu__packedField230 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy231 value) => __nbu__packedField231 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy232 value) => __nbu__packedField232 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy233 value) => __nbu__packedField233 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy234 value) => __nbu__packedField234 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy235 value) => __nbu__packedField235 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy236 value) => __nbu__packedField236 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy237 value) => __nbu__packedField237 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy238 value) => __nbu__packedField238 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy239 value) => __nbu__packedField239 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy240 value) => __nbu__packedField240 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy241 value) => __nbu__packedField241 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy242 value) => __nbu__packedField242 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy243 value) => __nbu__packedField243 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy244 value) => __nbu__packedField244 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy245 value) => __nbu__packedField245 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy246 value) => __nbu__packedField246 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy247 value) => __nbu__packedField247 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy248 value) => __nbu__packedField248 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy249 value) => __nbu__packedField249 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy250 value) => __nbu__packedField250 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy251 value) => __nbu__packedField251 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy252 value) => __nbu__packedField252 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy253 value) => __nbu__packedField253 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy254 value) => __nbu__packedField254 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy255 value) => __nbu__packedField255 = value;
-        public __Nbu__PackedStruct(NonBoxingUnions.Tests.GeneratorTests.Dummy256 value) => __nbu__packedField256 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy1 value) => __nbu__packedField1 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy2 value) => __nbu__packedField2 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy3 value) => __nbu__packedField3 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy4 value) => __nbu__packedField4 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy5 value) => __nbu__packedField5 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy6 value) => __nbu__packedField6 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy7 value) => __nbu__packedField7 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy8 value) => __nbu__packedField8 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy9 value) => __nbu__packedField9 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy10 value) => __nbu__packedField10 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy11 value) => __nbu__packedField11 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy12 value) => __nbu__packedField12 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy13 value) => __nbu__packedField13 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy14 value) => __nbu__packedField14 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy15 value) => __nbu__packedField15 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy16 value) => __nbu__packedField16 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy17 value) => __nbu__packedField17 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy18 value) => __nbu__packedField18 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy19 value) => __nbu__packedField19 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy20 value) => __nbu__packedField20 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy21 value) => __nbu__packedField21 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy22 value) => __nbu__packedField22 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy23 value) => __nbu__packedField23 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy24 value) => __nbu__packedField24 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy25 value) => __nbu__packedField25 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy26 value) => __nbu__packedField26 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy27 value) => __nbu__packedField27 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy28 value) => __nbu__packedField28 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy29 value) => __nbu__packedField29 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy30 value) => __nbu__packedField30 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy31 value) => __nbu__packedField31 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy32 value) => __nbu__packedField32 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy33 value) => __nbu__packedField33 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy34 value) => __nbu__packedField34 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy35 value) => __nbu__packedField35 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy36 value) => __nbu__packedField36 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy37 value) => __nbu__packedField37 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy38 value) => __nbu__packedField38 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy39 value) => __nbu__packedField39 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy40 value) => __nbu__packedField40 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy41 value) => __nbu__packedField41 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy42 value) => __nbu__packedField42 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy43 value) => __nbu__packedField43 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy44 value) => __nbu__packedField44 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy45 value) => __nbu__packedField45 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy46 value) => __nbu__packedField46 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy47 value) => __nbu__packedField47 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy48 value) => __nbu__packedField48 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy49 value) => __nbu__packedField49 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy50 value) => __nbu__packedField50 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy51 value) => __nbu__packedField51 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy52 value) => __nbu__packedField52 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy53 value) => __nbu__packedField53 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy54 value) => __nbu__packedField54 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy55 value) => __nbu__packedField55 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy56 value) => __nbu__packedField56 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy57 value) => __nbu__packedField57 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy58 value) => __nbu__packedField58 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy59 value) => __nbu__packedField59 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy60 value) => __nbu__packedField60 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy61 value) => __nbu__packedField61 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy62 value) => __nbu__packedField62 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy63 value) => __nbu__packedField63 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy64 value) => __nbu__packedField64 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy65 value) => __nbu__packedField65 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy66 value) => __nbu__packedField66 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy67 value) => __nbu__packedField67 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy68 value) => __nbu__packedField68 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy69 value) => __nbu__packedField69 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy70 value) => __nbu__packedField70 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy71 value) => __nbu__packedField71 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy72 value) => __nbu__packedField72 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy73 value) => __nbu__packedField73 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy74 value) => __nbu__packedField74 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy75 value) => __nbu__packedField75 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy76 value) => __nbu__packedField76 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy77 value) => __nbu__packedField77 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy78 value) => __nbu__packedField78 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy79 value) => __nbu__packedField79 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy80 value) => __nbu__packedField80 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy81 value) => __nbu__packedField81 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy82 value) => __nbu__packedField82 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy83 value) => __nbu__packedField83 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy84 value) => __nbu__packedField84 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy85 value) => __nbu__packedField85 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy86 value) => __nbu__packedField86 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy87 value) => __nbu__packedField87 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy88 value) => __nbu__packedField88 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy89 value) => __nbu__packedField89 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy90 value) => __nbu__packedField90 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy91 value) => __nbu__packedField91 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy92 value) => __nbu__packedField92 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy93 value) => __nbu__packedField93 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy94 value) => __nbu__packedField94 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy95 value) => __nbu__packedField95 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy96 value) => __nbu__packedField96 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy97 value) => __nbu__packedField97 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy98 value) => __nbu__packedField98 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy99 value) => __nbu__packedField99 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy100 value) => __nbu__packedField100 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy101 value) => __nbu__packedField101 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy102 value) => __nbu__packedField102 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy103 value) => __nbu__packedField103 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy104 value) => __nbu__packedField104 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy105 value) => __nbu__packedField105 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy106 value) => __nbu__packedField106 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy107 value) => __nbu__packedField107 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy108 value) => __nbu__packedField108 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy109 value) => __nbu__packedField109 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy110 value) => __nbu__packedField110 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy111 value) => __nbu__packedField111 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy112 value) => __nbu__packedField112 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy113 value) => __nbu__packedField113 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy114 value) => __nbu__packedField114 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy115 value) => __nbu__packedField115 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy116 value) => __nbu__packedField116 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy117 value) => __nbu__packedField117 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy118 value) => __nbu__packedField118 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy119 value) => __nbu__packedField119 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy120 value) => __nbu__packedField120 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy121 value) => __nbu__packedField121 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy122 value) => __nbu__packedField122 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy123 value) => __nbu__packedField123 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy124 value) => __nbu__packedField124 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy125 value) => __nbu__packedField125 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy126 value) => __nbu__packedField126 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy127 value) => __nbu__packedField127 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy128 value) => __nbu__packedField128 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy129 value) => __nbu__packedField129 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy130 value) => __nbu__packedField130 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy131 value) => __nbu__packedField131 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy132 value) => __nbu__packedField132 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy133 value) => __nbu__packedField133 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy134 value) => __nbu__packedField134 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy135 value) => __nbu__packedField135 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy136 value) => __nbu__packedField136 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy137 value) => __nbu__packedField137 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy138 value) => __nbu__packedField138 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy139 value) => __nbu__packedField139 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy140 value) => __nbu__packedField140 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy141 value) => __nbu__packedField141 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy142 value) => __nbu__packedField142 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy143 value) => __nbu__packedField143 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy144 value) => __nbu__packedField144 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy145 value) => __nbu__packedField145 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy146 value) => __nbu__packedField146 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy147 value) => __nbu__packedField147 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy148 value) => __nbu__packedField148 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy149 value) => __nbu__packedField149 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy150 value) => __nbu__packedField150 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy151 value) => __nbu__packedField151 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy152 value) => __nbu__packedField152 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy153 value) => __nbu__packedField153 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy154 value) => __nbu__packedField154 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy155 value) => __nbu__packedField155 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy156 value) => __nbu__packedField156 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy157 value) => __nbu__packedField157 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy158 value) => __nbu__packedField158 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy159 value) => __nbu__packedField159 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy160 value) => __nbu__packedField160 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy161 value) => __nbu__packedField161 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy162 value) => __nbu__packedField162 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy163 value) => __nbu__packedField163 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy164 value) => __nbu__packedField164 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy165 value) => __nbu__packedField165 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy166 value) => __nbu__packedField166 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy167 value) => __nbu__packedField167 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy168 value) => __nbu__packedField168 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy169 value) => __nbu__packedField169 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy170 value) => __nbu__packedField170 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy171 value) => __nbu__packedField171 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy172 value) => __nbu__packedField172 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy173 value) => __nbu__packedField173 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy174 value) => __nbu__packedField174 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy175 value) => __nbu__packedField175 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy176 value) => __nbu__packedField176 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy177 value) => __nbu__packedField177 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy178 value) => __nbu__packedField178 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy179 value) => __nbu__packedField179 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy180 value) => __nbu__packedField180 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy181 value) => __nbu__packedField181 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy182 value) => __nbu__packedField182 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy183 value) => __nbu__packedField183 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy184 value) => __nbu__packedField184 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy185 value) => __nbu__packedField185 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy186 value) => __nbu__packedField186 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy187 value) => __nbu__packedField187 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy188 value) => __nbu__packedField188 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy189 value) => __nbu__packedField189 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy190 value) => __nbu__packedField190 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy191 value) => __nbu__packedField191 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy192 value) => __nbu__packedField192 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy193 value) => __nbu__packedField193 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy194 value) => __nbu__packedField194 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy195 value) => __nbu__packedField195 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy196 value) => __nbu__packedField196 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy197 value) => __nbu__packedField197 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy198 value) => __nbu__packedField198 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy199 value) => __nbu__packedField199 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy200 value) => __nbu__packedField200 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy201 value) => __nbu__packedField201 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy202 value) => __nbu__packedField202 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy203 value) => __nbu__packedField203 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy204 value) => __nbu__packedField204 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy205 value) => __nbu__packedField205 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy206 value) => __nbu__packedField206 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy207 value) => __nbu__packedField207 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy208 value) => __nbu__packedField208 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy209 value) => __nbu__packedField209 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy210 value) => __nbu__packedField210 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy211 value) => __nbu__packedField211 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy212 value) => __nbu__packedField212 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy213 value) => __nbu__packedField213 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy214 value) => __nbu__packedField214 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy215 value) => __nbu__packedField215 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy216 value) => __nbu__packedField216 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy217 value) => __nbu__packedField217 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy218 value) => __nbu__packedField218 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy219 value) => __nbu__packedField219 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy220 value) => __nbu__packedField220 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy221 value) => __nbu__packedField221 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy222 value) => __nbu__packedField222 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy223 value) => __nbu__packedField223 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy224 value) => __nbu__packedField224 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy225 value) => __nbu__packedField225 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy226 value) => __nbu__packedField226 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy227 value) => __nbu__packedField227 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy228 value) => __nbu__packedField228 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy229 value) => __nbu__packedField229 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy230 value) => __nbu__packedField230 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy231 value) => __nbu__packedField231 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy232 value) => __nbu__packedField232 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy233 value) => __nbu__packedField233 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy234 value) => __nbu__packedField234 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy235 value) => __nbu__packedField235 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy236 value) => __nbu__packedField236 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy237 value) => __nbu__packedField237 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy238 value) => __nbu__packedField238 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy239 value) => __nbu__packedField239 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy240 value) => __nbu__packedField240 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy241 value) => __nbu__packedField241 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy242 value) => __nbu__packedField242 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy243 value) => __nbu__packedField243 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy244 value) => __nbu__packedField244 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy245 value) => __nbu__packedField245 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy246 value) => __nbu__packedField246 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy247 value) => __nbu__packedField247 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy248 value) => __nbu__packedField248 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy249 value) => __nbu__packedField249 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy250 value) => __nbu__packedField250 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy251 value) => __nbu__packedField251 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy252 value) => __nbu__packedField252 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy253 value) => __nbu__packedField253 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy254 value) => __nbu__packedField254 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy255 value) => __nbu__packedField255 = value;
+        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy256 value) => __nbu__packedField256 = value;
     }
 }
 
