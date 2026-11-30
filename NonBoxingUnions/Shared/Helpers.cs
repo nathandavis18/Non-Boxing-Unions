@@ -227,6 +227,9 @@ internal static class Helpers
 		if (symbol.TypeKind == TypeKind.TypeParameter)
 			return false;
 
+		if (symbol.OriginalDefinition.SpecialType is SpecialType.System_Nullable_T)
+			return false;
+
 		if (ContainsOpenTypeParameter(symbol))
 			return false;
 
@@ -245,6 +248,7 @@ internal static class Helpers
 			}
 		}
 
+		seen.Remove(symbol);
 		return true;
 	}
 

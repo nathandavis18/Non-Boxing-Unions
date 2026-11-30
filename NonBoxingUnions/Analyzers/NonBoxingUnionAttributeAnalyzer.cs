@@ -27,6 +27,7 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 		NonBoxingUnionDiagnostics.UserDefinedCtorMustBePartial,
 		NonBoxingUnionDiagnostics.UnionMustNotBeRecordType,
 		NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn,
+		NonBoxingUnionDiagnostics.MultipleAttributesNotAllowed,
 		NonBoxingUnionDiagnostics.UserDefinedCtorShouldOnlyContainGenericType,
 		NonBoxingUnionDiagnostics.RedundantDefaultRule,
 	];
@@ -36,8 +37,8 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 		context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.Analyze | GeneratedCodeAnalysisFlags.ReportDiagnostics);
 		context.EnableConcurrentExecution();
 
-		context.RegisterSyntaxNodeAction(AnalyzeAttributeArgument, SyntaxKind.AttributeArgument);
 		context.RegisterSymbolAction(AnalyzeAttributeForErrors, SymbolKind.NamedType);
+		context.RegisterSyntaxNodeAction(AnalyzeAttributeArgument, SyntaxKind.AttributeArgument);
 	}
 
 	private static void AnalyzeAttributeArgument(SyntaxNodeAnalysisContext context)
@@ -72,6 +73,15 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 			return;
 
 		AttributeData? attribute = null;
+		if (type.GetAttributes().Count(a => a.AttributeClass?.ToDisplayString(Format) == $"{Constants.AttributeNamespace}.{Constants.AttributeName}") > 1)
+		{
+			context.ReportDiagnostic(Diagnostic.Create(
+				NonBoxingUnionDiagnostics.MultipleAttributesNotAllowed,
+				type.DeclaringSyntaxReferences.First().GetSyntax().GetLocation(),
+				messageArgs: type.Name));
+
+			return;
+		}
 		foreach (AttributeData tmp in type.GetAttributes())
 		{
 			if (tmp.AttributeClass?.ToDisplayString(Format) == $"{Constants.AttributeNamespace}.{Constants.AttributeName}")

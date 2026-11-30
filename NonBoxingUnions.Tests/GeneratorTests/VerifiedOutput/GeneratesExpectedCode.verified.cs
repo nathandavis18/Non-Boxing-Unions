@@ -11,13 +11,14 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 {
     private readonly object? __nbu__refTypeField;
     private readonly __Nbu__PackedStruct __nbu__packedField;
-    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy __nbu__field1;
+    private readonly int? __nbu__field1;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy __nbu__field2;
     private readonly __Nbu__Tag __nbu__tag;
 
     public MyUnion(int? value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField1;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__nbu__field1;
+        __nbu__field1 = value;
     }
     public MyUnion(string value)
     {
@@ -26,38 +27,38 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
     }
     public MyUnion(double value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField2;
+        __nbu__tag = __Nbu__Tag.__nbu__packedField1;
         __nbu__packedField = new __Nbu__PackedStruct(value);
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__field1;
-        __nbu__field1 = value;
+        __nbu__tag = __Nbu__Tag.__nbu__field2;
+        __nbu__field2 = value;
     }
 
     public bool HasValue => __nbu__tag switch
     {
-        __Nbu__Tag.__nbu__packedField1 => __nbu__packedField.__nbu__packedField1 is not null,
-        __Nbu__Tag.__nbu__packedField2 => true,
-        __Nbu__Tag.__nbu__field1 => true,
+        __Nbu__Tag.__nbu__field1 => __nbu__field1 is not null,
+        __Nbu__Tag.__nbu__packedField1 => true,
+        __Nbu__Tag.__nbu__field2 => true,
         __Nbu__Tag.__RefType__ => __nbu__refTypeField is not null,
         _ => false
     };
 
     public object? Value => __nbu__tag switch
     {
-        __Nbu__Tag.__nbu__packedField1 => __nbu__packedField.__nbu__packedField1,
-        __Nbu__Tag.__nbu__packedField2 => __nbu__packedField.__nbu__packedField2,
         __Nbu__Tag.__nbu__field1 => __nbu__field1,
+        __Nbu__Tag.__nbu__packedField1 => __nbu__packedField.__nbu__packedField1,
+        __Nbu__Tag.__nbu__field2 => __nbu__field2,
         __Nbu__Tag.__RefType__ => __nbu__refTypeField,
         _ => null
     };
 
     public bool TryGetValue(out int? value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField1)
+        if (__nbu__tag is __Nbu__Tag.__nbu__field1)
         {
-            value = __nbu__packedField.__nbu__packedField1;
+            value = __nbu__field1;
             return value is not null;
         }
 
@@ -75,9 +76,9 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
     }
     public bool TryGetValue(out double value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField2)
+        if (__nbu__tag is __Nbu__Tag.__nbu__packedField1)
         {
-            value = __nbu__packedField.__nbu__packedField2;
+            value = __nbu__packedField.__nbu__packedField1;
             return true;
         }
 
@@ -85,9 +86,9 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__field1)
+        if (__nbu__tag is __Nbu__Tag.__nbu__field2)
         {
-            value = __nbu__field1;
+            value = __nbu__field2;
             return true;
         }
 
@@ -99,9 +100,9 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
         output = default;
         bool result = __nbu__tag switch
         {
-            __Nbu__Tag.__nbu__packedField1 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField1, out output),
-            __Nbu__Tag.__nbu__packedField2 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField2, out output),
             __Nbu__Tag.__nbu__field1 => __Nbu__Converter.TryConvertValueType(__nbu__field1, out output),
+            __Nbu__Tag.__nbu__packedField1 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField1, out output),
+            __Nbu__Tag.__nbu__field2 => __Nbu__Converter.TryConvertValueType(__nbu__field2, out output),
             __Nbu__Tag.__RefType__ => TryConvertFromReferenceType(__nbu__refTypeField, out output),
             _ => false
         };
@@ -123,9 +124,9 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
     private enum __Nbu__Tag : byte
     {
         __Uninitialized__ = 0,
-        __nbu__packedField1,
-        __nbu__packedField2,
         __nbu__field1,
+        __nbu__packedField1,
+        __nbu__field2,
         __RefType__
     }
 
@@ -133,11 +134,9 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
     [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit)]
     private readonly struct __Nbu__PackedStruct
     {
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly int? __nbu__packedField1;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly double __nbu__packedField2;
+        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly double __nbu__packedField1;
 
-        public __Nbu__PackedStruct(int? value) => __nbu__packedField1 = value;
-        public __Nbu__PackedStruct(double value) => __nbu__packedField2 = value;
+        public __Nbu__PackedStruct(double value) => __nbu__packedField1 = value;
     }
 }
 

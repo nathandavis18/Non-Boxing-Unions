@@ -27,7 +27,10 @@ internal static class UnionMemberHelpers
 			cb.AppendLine($"private readonly {PackedStructIdentifier} {PackableFieldIdentifier};");
 		
 		foreach (FieldInfo type in model.Parameters.Where(t => t.Type is FieldType.NonPackedStruct or FieldType.GenericType))
-			cb.AppendLine($"private readonly {type.FullyQualifiedName} {type.FieldName};");
+		{
+			string? nullabilityMarker = type.Type is FieldType.GenericType ? "?" : null;
+			cb.AppendLine($"private readonly {type.FullNameWithoutNullability}{nullabilityMarker} {type.FieldName};");
+		}
 
 		cb.AppendLine($"private readonly {TagEnumIdentifier} {TagFieldIdentifier};");
 	}

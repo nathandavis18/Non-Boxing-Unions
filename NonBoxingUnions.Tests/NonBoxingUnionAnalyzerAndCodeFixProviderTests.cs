@@ -296,6 +296,28 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 		await VerifyCodeFixProvider<UserDefinedCtorRefTypeProvider>(testCode, fixedCode);
 	}
 
+	[Test]
+	public async Task AnalyzerMarksUnionWithMultipleNonBoxingUnionAttributes()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			{|{{NonBoxingUnionDiagnostics.MultipleAttributesNotAllowed.Id}}:[NonBoxingUnion<int>]
+			[NonBoxingUnion<int, char>]
+			public partial struct MyUnion;|}
+			""";
+
+		string additionalSources =
+			$"""
+			namespace {Constants.AttributeNamespace};
+
+			internal sealed class {Constants.AttributeName}<T1> : Attribute;
+			internal sealed class {Constants.AttributeName}<T1, T2> : Attribute;
+			""";
+		await VerifyAnalyzer(testCode, false, additionalSources);
+	}
+
 	private static async Task VerifyCodeFixProvider<TProvider>(string testCode, string fixedCode) where TProvider : CodeFixProvider, new()
 	{
 		NonBoxingUnionCodeFixProviderTest<TProvider> test = new()
@@ -311,17 +333,23 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 		await test.RunAsync();
 	}
 
-	private static async Task VerifyAnalyzer(string testCode)
+	private static async Task VerifyAnalyzer(string testCode, bool enableGenerator = true, string? additionalSources = null)
 	{
-		NonBoxingUnionAnalyzerTest test = new()
+		NonBoxingUnionAnalyzerTest test = new(enableGenerator)
 		{
 			TestCode = testCode,
+			TestState =
+			{
+				Sources =
+				{
+					additionalSources ?? ""
+				}
+			},
 			ReferenceAssemblies = Net110,
 			MarkupOptions = MarkupOptions.UseFirstDescriptor,
 			CompilerDiagnostics = CompilerDiagnostics.None
 		};
 		test.TestBehaviors |= TestBehaviors.SkipGeneratedSourcesCheck;
-
 		await test.RunAsync();
 	}
 	private static readonly ReferenceAssemblies Net110 = new(
@@ -334,8 +362,8 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 		protected override IEnumerable<Type> GetSourceGenerators() => [typeof(NonBoxingUnionGenerator)];
 	}
 
-	private sealed class NonBoxingUnionAnalyzerTest : CSharpAnalyzerTest<NonBoxingUnionAttributeAnalyzer, DefaultVerifier>
+	private sealed class NonBoxingUnionAnalyzerTest(bool enableGenerator) : CSharpAnalyzerTest<NonBoxingUnionAttributeAnalyzer, DefaultVerifier>
 	{
-		protected override IEnumerable<Type> GetSourceGenerators() => [typeof(NonBoxingUnionGenerator)];
+		protected override IEnumerable<Type> GetSourceGenerators() => enableGenerator ? [typeof(NonBoxingUnionGenerator)] : [];
 	}
 }

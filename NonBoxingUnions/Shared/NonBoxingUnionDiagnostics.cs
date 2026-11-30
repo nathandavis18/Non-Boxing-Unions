@@ -76,6 +76,14 @@ internal static class NonBoxingUnionDiagnostics
 		defaultSeverity: DiagnosticSeverity.Error,
 		isEnabledByDefault: true);
 
+	internal static readonly DiagnosticDescriptor MultipleAttributesNotAllowed = new(
+		id: "NBU010",
+		title: "Multiple 'NonBoxingUnion' Attributes Not Allowed",
+		messageFormat: "NonBoxingUnion '{0}' cannot have multiple 'NonBoxingUnion' attributes",
+		category: "NonBoxingUnion",
+		defaultSeverity: DiagnosticSeverity.Error,
+		isEnabledByDefault: true);
+
 	internal static readonly DiagnosticDescriptor UserDefinedCtorShouldOnlyContainGenericType = new(
 		id: "NBU050",
 		title: "Non Generic Type in User Defined Constructor",
