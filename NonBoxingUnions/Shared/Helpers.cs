@@ -210,11 +210,14 @@ internal static class Helpers
 			return FieldType.ReferenceType;
 		if (disableStructPacking)
 			return FieldType.NonPackedStruct;
-		return IsTypeSafeToPack(symbol, isUnionRefStruct) ? FieldType.PackedStruct : FieldType.NonPackedStruct;
+		return IsTypeSafeToPack(symbol, isUnionRefStruct, []) ? FieldType.PackedStruct : FieldType.NonPackedStruct;
 	}
 
-	private static bool IsTypeSafeToPack(ITypeSymbol symbol, bool isUnionRefStruct)
+	private static bool IsTypeSafeToPack(ITypeSymbol symbol, bool isUnionRefStruct, HashSet<ITypeSymbol> seen)
 	{
+		if (!seen.Add(symbol))
+			return false;
+
 		if (!symbol.IsUnmanagedType)
 			return false;
 
@@ -229,6 +232,18 @@ internal static class Helpers
 
 		if (IsPartial(symbol))
 			return false;
+
+		if (symbol is INamedTypeSymbol namedType)
+		{
+			foreach (IFieldSymbol field in namedType.GetMembers().OfType<IFieldSymbol>())
+			{
+				if (field.IsStatic)
+					continue;
+
+				if (!IsTypeSafeToPack(field.Type, isUnionRefStruct, seen))
+					return false;
+			}
+		}
 
 		return true;
 	}
