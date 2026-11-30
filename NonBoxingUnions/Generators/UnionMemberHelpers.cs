@@ -106,9 +106,9 @@ internal static class UnionMemberHelpers
 	}
 		
 
-	internal static void AppendTryGetValues(CodeBuilder cb, ImmutableArray<FieldInfo> fields)
+	internal static void AppendTryGetValues(CodeBuilder cb, TypeModel model)
 	{
-		foreach (FieldInfo field in fields)
+		foreach (FieldInfo field in model.Parameters)
 		{
 			string? notNullAttribute = field.TypeInfo.Type.UsesNullReference ? NotNullAttribute : null;
 			string? nullabilityMarker = field.TypeInfo.Type.UsesNullReference ? "?" : null;
@@ -122,8 +122,16 @@ internal static class UnionMemberHelpers
 					cb.AppendLine($"return {returnStatement};");				
 				}
 
-				cb.AppendLine();
-				cb.AppendLine("return TryConvertValue(out value);");
+				if (model.EnableStrictValueTypeMatching)
+				{
+					cb.AppendLine("value = default;");
+					cb.AppendLine("return false;");
+				}
+				else
+				{
+					cb.AppendLine();
+					cb.AppendLine("return TryConvertValue(out value);");
+				}
 			}
 		}
 	}

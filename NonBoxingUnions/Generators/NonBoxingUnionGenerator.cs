@@ -23,7 +23,8 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 					INamedTypeSymbol typeSymbol = (INamedTypeSymbol)ctx.TargetSymbol;
 
 					bool disableStructPacking = (bool?)attribute.NamedArguments.FirstOrDefault(n => n.Key == Constants.DisableStructPacking).Value.Value ?? false;
-					return Helpers.GetTypeModelForUnion(attribute, typeSymbol, disableStructPacking);
+					bool enableStrictValueTypeMatching = (bool?)attribute.NamedArguments.FirstOrDefault(n => n.Key == Constants.EnableStrictValueTypeCheck).Value.Value ?? false;
+					return Helpers.GetTypeModelForUnion(attribute, typeSymbol, disableStructPacking, enableStrictValueTypeMatching);
 				}));
 
 		for (int generic = 1; generic <= 16; ++generic)
@@ -37,7 +38,8 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 					INamedTypeSymbol typeSymbol = (INamedTypeSymbol)ctx.TargetSymbol;
 
 					bool disableStructPacking = (bool?)attribute.NamedArguments.FirstOrDefault(n => n.Key == Constants.DisableStructPacking).Value.Value ?? false;
-					return Helpers.GetTypeModelForUnion(attribute, typeSymbol, disableStructPacking);
+					bool enableStrictValueTypeMatching = (bool?)attribute.NamedArguments.FirstOrDefault(n => n.Key == Constants.EnableStrictValueTypeCheck).Value.Value ?? false;
+					return Helpers.GetTypeModelForUnion(attribute, typeSymbol, disableStructPacking, enableStrictValueTypeMatching);
 				}));
 		}
 	}
@@ -81,7 +83,7 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				cb.AppendLine();
 				UnionMemberHelpers.AppendValueProperty(cb, source);
 				cb.AppendLine();
-				UnionMemberHelpers.AppendTryGetValues(cb, source.Parameters.AsImmutableArray());
+				UnionMemberHelpers.AppendTryGetValues(cb, source);
 				cb.AppendLine();
 				UnionMemberHelpers.AppendConvertHelperMethods(cb, source);
 				cb.AppendLine();

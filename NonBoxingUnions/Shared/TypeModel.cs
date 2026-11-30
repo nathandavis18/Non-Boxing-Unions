@@ -34,6 +34,7 @@ internal readonly record struct TypeModel(
 	EquatableArray<ConstructorParameter> Constructors,
 	bool IsPartial,
 	bool IsRecord,
+	bool EnableStrictValueTypeMatching,
 	bool HasMultipleAttributes);
 
 internal enum FieldType

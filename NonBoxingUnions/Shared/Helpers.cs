@@ -15,7 +15,7 @@ internal static class Helpers
 		typeQualificationStyle: SymbolDisplayTypeQualificationStyle.NameAndContainingTypesAndNamespaces,
 		genericsOptions: SymbolDisplayGenericsOptions.None);
 
-	internal static TypeModel GetTypeModelForUnion(AttributeData attribute, INamedTypeSymbol typeSymbol, bool disableStructPacking)
+	internal static TypeModel GetTypeModelForUnion(AttributeData attribute, INamedTypeSymbol typeSymbol, bool disableStructPacking, bool enableStrictValueTypeMatching)
 	{
 		(ITypeSymbol, Location)[] types = [.. GetTypesFromAttributeData(attribute)];
 
@@ -93,6 +93,7 @@ internal static class Helpers
 			userCtors.ToEquatableArray(),
 			IsSymbolPartial(typeSymbol),
 			typeSymbol.IsRecord,
+			enableStrictValueTypeMatching,
 			typeSymbol.GetAttributes().Count(a => a.AttributeClass?.ToDisplayString(AttributeNameFormat) == $"{Constants.AttributeNamespace}.{Constants.AttributeName}") > 1);
 	}
 

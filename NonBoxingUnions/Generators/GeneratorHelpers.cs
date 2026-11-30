@@ -40,6 +40,17 @@ internal static class GeneratorHelpers
 			    /// </remarks>
 			    [global::System.ComponentModel.DefaultValue(false)]
 			    public bool {{Constants.DisableStructPacking}} { get; init; } = false;
+
+			    /// <summary>
+			    /// When <see langword="true"/>, requires value types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
+			    /// Defaults to <see langword="false"/>.
+			    /// </summary>
+			    /// <remarks>
+			    /// Enabling this will increase performance for value types and generic types not constrained to <see langword="class"/> at the cost
+			    /// of value types no longer resolving against their interfaces or nullable types.
+			    /// </remarks>
+			    [global::System.ComponentModel.DefaultValue(false)]
+			    public bool {{Constants.EnableStrictValueTypeCheck}} { get; init; } = false;
 			}
 			""");
 			
@@ -72,6 +83,17 @@ internal static class GeneratorHelpers
 				    /// </remarks>
 				    [global::System.ComponentModel.DefaultValue(false)]
 				    public bool {{Constants.DisableStructPacking}} { get; init; } = false;
+
+				    /// <summary>
+				    /// When <see langword="true"/>, requires value types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
+				    /// Defaults to <see langword="false"/>.
+				    /// </summary>
+				    /// <remarks>
+				    /// Enabling this will increase performance for value types and generic types not constrained to <see langword="class"/> at the cost
+				    /// of value types no longer resolving against their interfaces or nullable types.
+				    /// </remarks>
+				    [global::System.ComponentModel.DefaultValue(false)]
+				    public bool {{Constants.EnableStrictValueTypeCheck}} { get; init; } = false;
 				}
 				""");
 		}
