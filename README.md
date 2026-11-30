@@ -81,3 +81,9 @@ ___
 	* If the `out` type is `Nullable<T>` and the input type is `T` the value is wrapped in a nullable and returned.
 	* If the `out` type is `T` and the input type is `Nullable<T>` the value is checked for null then assigned if `Nullable<T>.HasValue` is `true`.
 	* If the `out` type and the input type are both value types with no runtime relation (i.e. `double` and `int`) no conversion is made, and the delegate will immediately return `false`.
+
+___
+
+# Known Issues
+
+See the Issues tab for a list of all known issues. I will be tracking any issues as well as feature requests from that tab.
