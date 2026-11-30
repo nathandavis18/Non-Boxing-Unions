@@ -3,6 +3,8 @@
 
 namespace NonBoxingUnions.Tests.GeneratorTests;
 
+#pragma warning disable CS0693
+#pragma warning disable IL2091
 [global::System.Runtime.CompilerServices.Union]
 [global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "3.0.0")]
 readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
@@ -152,6 +154,9 @@ file static class __Nbu__Converter
             Reader(value, out output);
         private static ConvertHandler CreateReader()
         {
+            if (typeof(TIn) == typeof(TOut))
+                return SameType;
+
             if (!typeof(TOut).IsValueType)
                 return BoxedConversion;
 
@@ -200,5 +205,12 @@ file static class __Nbu__Converter
             output = default;
             return false;
         }
+        private static bool SameType<T1, T2>(T1 value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T2? output)
+        {
+            output = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref value);
+            return output is not null;
+        }
     }
 }
+#pragma warning restore CS0693
+#pragma warning restore IL2091

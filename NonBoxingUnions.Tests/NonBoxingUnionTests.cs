@@ -259,7 +259,7 @@ public partial class NonBoxingUnionTests
 		Assert.That(u1.TryGetValue(out int _), Is.False);
 		Assert.That(u1.TryGetValue(out double _), Is.False);
 		Assert.That(u1.TryGetValue(out short _), Is.False);
-		Assert.That(u1.TryGetValue(out TestDummy _), Is.False);
+		Assert.That(u1.TryGetValue(out TestDummy[]? _), Is.False);
 		Assert.That(u1.TryGetValue(out Test? _), Is.True);
 
 		GenericUnion<int, TestDummy, ITest2, char> u2 = (ITest2)new Test();
@@ -269,7 +269,7 @@ public partial class NonBoxingUnionTests
 		Assert.That(u2.TryGetValue(out int _), Is.False);
 		Assert.That(u2.TryGetValue(out double _), Is.False);
 		Assert.That(u2.TryGetValue(out short _), Is.False);
-		Assert.That(u2.TryGetValue(out TestDummy _), Is.False);
+		Assert.That(u2.TryGetValue(out TestDummy[]? _), Is.False);
 		Assert.That(u2.TryGetValue(out char _), Is.False);
 
 		GenericUnion<int, TestDummy, Test, ITest2> u3 = new Test();
@@ -279,17 +279,17 @@ public partial class NonBoxingUnionTests
 		Assert.That(u3.TryGetValue(out int _), Is.False);
 		Assert.That(u3.TryGetValue(out double _), Is.False);
 		Assert.That(u3.TryGetValue(out short _), Is.False);
-		Assert.That(u3.TryGetValue(out TestDummy _), Is.False);
+		Assert.That(u3.TryGetValue(out TestDummy[]? _), Is.False);
 		Assert.That(u3.TryGetValue(out Test? _), Is.True);
 
-		GenericUnion<int, TestDummy, Test, ITest2> u4 = new TestDummy();
+		GenericUnion<int, TestDummy, Test, ITest2> u4 = new(new TestDummy());
 
 		Assert.That(u4.TryGetValue(out ITest1? _), Is.False);
 		Assert.That(u4.TryGetValue(out ITest2? _), Is.False);
 		Assert.That(u4.TryGetValue(out int _), Is.False);
 		Assert.That(u4.TryGetValue(out double _), Is.False);
 		Assert.That(u4.TryGetValue(out short _), Is.False);
-		Assert.That(u4.TryGetValue(out TestDummy _), Is.True);
+		Assert.That(u4.TryGetValue(out TestDummy[]? _), Is.True);
 		Assert.That(u4.TryGetValue(out Test? _), Is.False);
 
 		GenericUnion<float, char, IComparable<int>, int?> u5 = (int?)10;
@@ -298,7 +298,7 @@ public partial class NonBoxingUnionTests
 		Assert.That(u5.TryGetValue(out int? _), Is.True);
 		Assert.That(u5.TryGetValue(out IComparable<int>? _), Is.True);
 		Assert.That(u5.TryGetValue(out float _), Is.False);
-		Assert.That(u5.TryGetValue(out char _), Is.False);
+		Assert.That(u5.TryGetValue(out char[]? _), Is.False);
 		Assert.That(u5.TryGetValue(out double _), Is.False);
 		Assert.That(u5.TryGetValue(out short _), Is.False);
 		Assert.That(u5.TryGetValue(out ITest1? _), Is.False);
@@ -349,10 +349,10 @@ public partial class NonBoxingUnionTests
 		where T2 : struct
 		where T3 : class
 	{
-		public partial GenericUnion(T1 value);
-		public partial GenericUnion(T2 value);
-		public partial GenericUnion(T3 value);
-		public partial GenericUnion(T4 value);
+		public partial GenericUnion(in T1 value);
+		public partial GenericUnion(params T2[] someName);
+		public partial GenericUnion(in T3 test);
+		public partial GenericUnion(T4 something);
 	}
 
 	private interface ITest1;

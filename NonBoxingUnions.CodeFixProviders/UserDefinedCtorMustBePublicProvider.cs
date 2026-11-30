@@ -52,11 +52,13 @@ internal sealed class UserDefinedCtorMustBePublicProvider : CodeFixProvider
 		if (modifiers.Any(SyntaxKind.PublicKeyword))
 			return Task.FromResult(document);
 
-		if (modifiers.Any(SyntaxKind.PrivateKeyword) || modifiers.Any(SyntaxKind.InternalKeyword) || modifiers.Any(SyntaxKind.ProtectedKeyword) || modifiers.Any(SyntaxKind.FileKeyword))
-			modifiers = modifiers.Replace(modifiers.First(m =>
-				m.IsKind(SyntaxKind.PrivateKeyword) || m.IsKind(SyntaxKind.InternalKeyword) || m.IsKind(SyntaxKind.ProtectedKeyword) || m.IsKind(SyntaxKind.FileKeyword)), publicToken);
-		else
-			modifiers = modifiers.Insert(0, publicToken);
+		while (modifiers.Any(m => m.Kind() is SyntaxKind.PrivateKeyword or SyntaxKind.InternalKeyword or SyntaxKind.ProtectedKeyword or SyntaxKind.FileKeyword))
+		{
+			SyntaxToken token = modifiers.First(m => m.Kind() is SyntaxKind.PrivateKeyword or SyntaxKind.InternalKeyword or SyntaxKind.ProtectedKeyword or SyntaxKind.FileKeyword);
+			modifiers = modifiers.Remove(token);
+		}
+
+		modifiers = modifiers.Insert(0, publicToken);
 
 		root = root.ReplaceNode(constructor, constructor.WithModifiers(modifiers));
 		return Task.FromResult(document.WithSyntaxRoot(root));

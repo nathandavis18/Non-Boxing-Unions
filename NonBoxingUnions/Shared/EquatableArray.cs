@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Microsoft.CodeAnalysis.CSharp.Syntax;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -11,7 +12,8 @@ internal readonly struct EquatableArray<T>(ImmutableArray<T> array) : IEquatable
 	public int Length => AsImmutableArray().Length;
 	public bool IsDefaultOrEmpty => AsImmutableArray().IsDefaultOrEmpty;
 	public ImmutableArray<T> AsImmutableArray() => array.IsDefaultOrEmpty ? [] : array;
-
+	
+	public T this[int index] => array[index];
 	public bool Equals(EquatableArray<T> other) => AsImmutableArray().SequenceEqual(other.AsImmutableArray());
 	public override bool Equals(object? obj) => obj is EquatableArray<T> other && Equals(other);
 

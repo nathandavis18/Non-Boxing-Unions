@@ -26,6 +26,7 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 		NonBoxingUnionDiagnostics.UserDefinedCtorMustOnlyAcceptSingleArgument,
 		NonBoxingUnionDiagnostics.UserDefinedCtorMustBePartial,
 		NonBoxingUnionDiagnostics.UnionMustNotBeRecordType,
+		NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn,
 		NonBoxingUnionDiagnostics.UserDefinedCtorShouldOnlyContainGenericType,
 		NonBoxingUnionDiagnostics.RedundantDefaultRule,
 	];
@@ -73,7 +74,7 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 		AttributeData? attribute = null;
 		foreach (AttributeData tmp in type.GetAttributes())
 		{
-			if (tmp.AttributeClass?.ContainingNamespace?.Name == Constants.AttributeNamespace && tmp.AttributeClass?.Name == Constants.AttributeName)
+			if (tmp.AttributeClass?.ToDisplayString(Format) == $"{Constants.AttributeNamespace}.{Constants.AttributeName}")
 			{
 				attribute = tmp;
 				break;

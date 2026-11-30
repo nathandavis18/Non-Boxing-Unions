@@ -7,6 +7,8 @@ internal readonly record struct ContainingType(string Name, string FullName, boo
 
 internal readonly record struct FieldInfo(string FullyQualifiedName, string FieldName, FieldType Type, bool IsNullable, bool IsUserDefined);
 
+internal readonly record struct ConstructorParameter(string Name, string FullyQualifiedName, RefKind RefKind, bool IsParams);
+
 internal readonly record struct EquatableLocation(string FilePath, TextSpan Source, LinePositionSpan Position)
 {
 	public EquatableLocation(Location location)
@@ -25,6 +27,7 @@ internal readonly record struct TypeModel(
 	EquatableArray<ContainingType> ContainingTypes,
 	EquatableArray<DuplicateType> DuplicateTypes,
 	EquatableArray<FieldInfo> Parameters,
+	EquatableArray<ConstructorParameter> Constructors,
 	bool IsPartial,
 	bool IsRecord);
 

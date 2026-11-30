@@ -51,18 +51,25 @@ internal static class Helpers
 		int fieldCount = 1;
 
 		List<(ITypeSymbol symbol, FieldType type)> userFieldsInfo = [];
+		List<ConstructorParameter> userCtors = [];
 		foreach (IMethodSymbol constructor in typeSymbol.InstanceConstructors)
 		{
 			if (constructor.DeclaringSyntaxReferences.Any(r => r.SyntaxTree.FilePath.EndsWith(".g.cs")) || constructor.Parameters.Length != 1)
 				continue;
 
-			ITypeSymbol type = constructor.Parameters[0].Type;
-			if (!seen.Add(type))
+			IParameterSymbol parameter = constructor.Parameters[0];
+			if (!seen.Add(parameter.Type))
 				duplicateTypes.Add(new DuplicateType(
-					type.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
+					parameter.Type.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
 					new EquatableLocation(constructor.Locations.FirstOrDefault(l => l.IsInSource) ?? Location.None)));
 
-			userFieldsInfo.Add((type, GetFieldType(type, disableStructPacking, typeSymbol.IsRefLikeType)));
+			userFieldsInfo.Add((parameter.Type, GetFieldType(parameter.Type, disableStructPacking, typeSymbol.IsRefLikeType)));
+
+			userCtors.Add(new ConstructorParameter(
+				parameter.Name,
+				parameter.Type.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
+				parameter.RefKind,
+				parameter.IsParams));
 		}
 
 		IEnumerable<FieldInfo> userFields = userFieldsInfo.Select(f => new FieldInfo(
@@ -91,6 +98,7 @@ internal static class Helpers
 			containingTypes.ToEquatableArray(),
 			duplicateTypes.ToEquatableArray(),
 			combinedFields.ToEquatableArray(),
+			userCtors.ToEquatableArray(),
 			IsSymbolPartial(typeSymbol),
 			typeSymbol.IsRecord);
 	}
@@ -99,6 +107,9 @@ internal static class Helpers
 	{
 		if (type.TypeKind == TypeKind.TypeParameter)
 			return true;
+
+		if (type is IArrayTypeSymbol arrayType)
+			return ContainsOpenTypeParameter(arrayType.ElementType);
 
 		if (type is IPointerTypeSymbol pointerType)
 			return ContainsOpenTypeParameter(pointerType.PointedAtType);

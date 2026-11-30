@@ -190,10 +190,11 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int, char>]
-			public partial struct MyUnion<T> where T : struct
+			public partial struct MyUnion<T, T2> where T : struct
 			{
 			    private partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic.Id}}:MyUnion|}(T value);
-			    partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic.Id}}:MyUnion|}(T? value);
+			    private protected partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic.Id}}:MyUnion|}(T? value);
+				partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic.Id}}:MyUnion|}(in T2 value);
 			}
 			""";
 
@@ -202,10 +203,11 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int, char>]
-			public partial struct MyUnion<T> where T : struct
+			public partial struct MyUnion<T, T2> where T : struct
 			{
 			    public partial MyUnion(T value);
 			    public partial MyUnion(T? value);
+			    public partial MyUnion(in T2 value);
 			}
 			""";
 
@@ -260,6 +262,38 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 			""";
 
 		await VerifyCodeFixProvider<UnionMustNotBeRecordProvider>(testCode, fixedCode);
+	}
+
+	[Test]
+	public async Task AnalyzerMarksUnionConstructorsWithInvalidRefTypeParameter()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			[NonBoxingUnion<int, char>]
+			public partial struct MyUnion<T1, T2, T3> where T : struct
+			{
+			    public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn.Id}}:MyUnion|}(ref T1 value);
+			    public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn.Id}}:MyUnion|}(ref readonly T2 value);
+			    public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn.Id}}:MyUnion|}(out T3 value);
+			}
+			""";
+
+		const string fixedCode =
+			"""
+			namespace NonBoxingUnions.Tests;
+
+			[NonBoxingUnion<int, char>]
+			public partial struct MyUnion<T1, T2, T3> where T : struct
+			{
+			    public partial MyUnion(in T1 value);
+			    public partial MyUnion(in T2 value);
+			    public partial MyUnion(in T3 value);
+			}
+			""";
+
+		await VerifyCodeFixProvider<UserDefinedCtorRefTypeProvider>(testCode, fixedCode);
 	}
 
 	private static async Task VerifyCodeFixProvider<TProvider>(string testCode, string fixedCode) where TProvider : CodeFixProvider, new()

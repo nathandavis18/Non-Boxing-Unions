@@ -87,6 +87,12 @@ internal static class ModelVerification
 				tmpDiagnostics.Add(new DiagnosticData(
 					NonBoxingUnionDiagnostics.UserDefinedCtorShouldOnlyContainGenericType,
 					ctor.Locations.FirstOrDefault() ?? Location.None));
+
+			if (ctor.Parameters.Length == 1 && ctor.Parameters[0].RefKind is not RefKind.In and not RefKind.None)
+				tmpDiagnostics.Add(new DiagnosticData(
+					NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn,
+					ctor.Locations.FirstOrDefault() ?? Location.None,
+					MessageFormatArguments: source.Name));
 		}
 
 		diagnostics = tmpDiagnostics;

@@ -1,4 +1,5 @@
-﻿using NonBoxingUnions.Shared;
+﻿using Microsoft.CodeAnalysis;
+using NonBoxingUnions.Shared;
 using System;
 using System.Collections.Immutable;
 using System.Linq;
@@ -36,7 +37,25 @@ internal static class UnionMemberHelpers
 
 	internal static void AppendConstructors(CodeBuilder cb, TypeModel model)
 	{
-		foreach (FieldInfo type in model.Parameters)
+		for (int i = 0; i < model.Constructors.Length; ++i)
+		{
+			ConstructorParameter parameter = model.Constructors[i];
+			if (parameter.RefKind is not RefKind.In and not RefKind.None)
+				continue;
+
+			FieldInfo field = model.Parameters[i];
+
+			string? prefix = parameter.RefKind is RefKind.In ? "in " : parameter.IsParams ? "params " : null;
+			using (cb.WriteBlock($"public partial {model.Name}({prefix}{parameter.FullyQualifiedName} {parameter.Name})"))
+			{
+				cb.AppendLine($"{TagFieldIdentifier} = {TagEnumIdentifier}.{GetEnumIdentifier(field)};");
+				if (field.Type is FieldType.PackedStruct)
+					cb.AppendLine($"{PackableFieldIdentifier} = new {PackedStructIdentifier}({parameter.Name});");
+				else
+					cb.AppendLine($"{GetFieldName(field)} = {parameter.Name};");
+			}
+		}
+		foreach (FieldInfo type in model.Parameters.Where(p => !p.IsUserDefined))
 		{
 			string? partialModifier = type.IsUserDefined ? "partial " : null;
 			using (cb.WriteBlock($"public {partialModifier}{model.Name}({type.FullyQualifiedName} value)"))
@@ -127,7 +146,7 @@ internal static class UnionMemberHelpers
 	{
 		// Each struct gets its own tag, plus a None tag and a tag for reference types when there is at least 1 reference type.
 		int uniqueTags = types.Count(t => t.Type is FieldType.NonPackedStruct or FieldType.PackedStruct or FieldType.GenericType) 
-			+ (types.Any(t => t.Type is FieldType.ReferenceType) ? 2 : 1);
+			+ (types.Any(t => t.Type is FieldType.ReferenceType) ? 1 : 0);
 
 		using (cb.WriteBlock($"private enum {TagEnumIdentifier} : {GetMinimumRequiredSizeTypeForTagIdentifer(uniqueTags)}"))
 		{
@@ -173,6 +192,7 @@ internal static class UnionMemberHelpers
 		const string unwrap = "UnwrapNullable";
 		const string wrap = "WrapNullable";
 		const string boxed = "BoxedConversion";
+		const string sameType = "SameType";
 		const string noConversion = "NoConversion";
 
 		const string flags = "global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Static";
@@ -199,6 +219,9 @@ internal static class UnionMemberHelpers
 				{
 					cb.AppendLine(
 						$"""
+						if (typeof(TIn) == typeof(TOut))
+						    return {sameType};
+
 						if (!typeof(TOut).IsValueType)
 						    return {boxed};
 
@@ -242,6 +265,12 @@ internal static class UnionMemberHelpers
 				{
 					cb.AppendLine("output = default;");
 					cb.AppendLine("return false;");
+				}
+
+				using (cb.WriteBlock($"private static bool {sameType}<T1, T2>(T1 value, {NotNullAttribute}out T2? output)"))
+				{
+					cb.AppendLine("output = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref value);");
+					cb.AppendLine("return output is not null;");
 				}
 			}
 		}

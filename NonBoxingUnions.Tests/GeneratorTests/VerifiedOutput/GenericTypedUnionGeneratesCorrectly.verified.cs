@@ -3,47 +3,50 @@
 
 namespace NonBoxingUnions.Tests.GeneratorTests;
 
+#pragma warning disable CS0693
+#pragma warning disable IL2091
 [global::System.Runtime.CompilerServices.Union]
 [global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "3.0.0")]
 readonly partial struct MyUnion<T1, T2, T3, T4> : global::System.Runtime.CompilerServices.IUnion
 {
     private readonly object? __nbu__refTypeField;
     private readonly T1 __nbu__field1;
-    private readonly T3 __nbu__field2;
-    private readonly T4? __nbu__field3;
-    private readonly int __nbu__field4;
-    private readonly double __nbu__field5;
+    private readonly T1? __nbu__field2;
+    private readonly T3 __nbu__field3;
+    private readonly T4? __nbu__field4;
+    private readonly int __nbu__field5;
+    private readonly double __nbu__field6;
     private readonly __Nbu__Tag __nbu__tag;
 
-    public partial MyUnion(T1 value)
+    public partial MyUnion(T1 someStruct)
     {
         __nbu__tag = __Nbu__Tag.__nbu__field1;
-        __nbu__field1 = value;
+        __nbu__field1 = someStruct;
     }
-    public partial MyUnion(System.Collections.Generic.List<T2> value)
-    {
-        __nbu__tag = __Nbu__Tag.__RefType__;
-        __nbu__refTypeField = value;
-    }
-    public partial MyUnion(T3 value)
+    public partial MyUnion(T1? nullableStruct)
     {
         __nbu__tag = __Nbu__Tag.__nbu__field2;
-        __nbu__field2 = value;
+        __nbu__field2 = nullableStruct;
     }
-    public partial MyUnion(T4 value)
+    public partial MyUnion(T3 test)
     {
         __nbu__tag = __Nbu__Tag.__nbu__field3;
-        __nbu__field3 = value;
+        __nbu__field3 = test;
     }
-    public partial MyUnion(T2 value)
-    {
-        __nbu__tag = __Nbu__Tag.__RefType__;
-        __nbu__refTypeField = value;
-    }
-    public MyUnion(int value)
+    public partial MyUnion(in T4? value)
     {
         __nbu__tag = __Nbu__Tag.__nbu__field4;
         __nbu__field4 = value;
+    }
+    public partial MyUnion(T2? other)
+    {
+        __nbu__tag = __Nbu__Tag.__RefType__;
+        __nbu__refTypeField = other;
+    }
+    public MyUnion(int value)
+    {
+        __nbu__tag = __Nbu__Tag.__nbu__field5;
+        __nbu__field5 = value;
     }
     public MyUnion(string value)
     {
@@ -52,17 +55,18 @@ readonly partial struct MyUnion<T1, T2, T3, T4> : global::System.Runtime.Compile
     }
     public MyUnion(double value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__field5;
-        __nbu__field5 = value;
+        __nbu__tag = __Nbu__Tag.__nbu__field6;
+        __nbu__field6 = value;
     }
 
     public bool HasValue => __nbu__tag switch
     {
         __Nbu__Tag.__nbu__field1 => true,
-        __Nbu__Tag.__nbu__field2 => true,
-        __Nbu__Tag.__nbu__field3 => __nbu__field3 is not null,
-        __Nbu__Tag.__nbu__field4 => true,
+        __Nbu__Tag.__nbu__field2 => __nbu__field2 is not null,
+        __Nbu__Tag.__nbu__field3 => true,
+        __Nbu__Tag.__nbu__field4 => __nbu__field4 is not null,
         __Nbu__Tag.__nbu__field5 => true,
+        __Nbu__Tag.__nbu__field6 => true,
         __Nbu__Tag.__RefType__ => __nbu__refTypeField is not null,
         _ => false
     };
@@ -74,6 +78,7 @@ readonly partial struct MyUnion<T1, T2, T3, T4> : global::System.Runtime.Compile
         __Nbu__Tag.__nbu__field3 => __nbu__field3,
         __Nbu__Tag.__nbu__field4 => __nbu__field4,
         __Nbu__Tag.__nbu__field5 => __nbu__field5,
+        __Nbu__Tag.__nbu__field6 => __nbu__field6,
         __Nbu__Tag.__RefType__ => __nbu__refTypeField,
         _ => null
     };
@@ -88,11 +93,11 @@ readonly partial struct MyUnion<T1, T2, T3, T4> : global::System.Runtime.Compile
 
         return TryConvertValue(out value);
     }
-    public bool TryGetValue([global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out System.Collections.Generic.List<T2>? value)
+    public bool TryGetValue(out T1? value)
     {
-        if (__nbu__tag is __Nbu__Tag.__RefType__)
+        if (__nbu__tag is __Nbu__Tag.__nbu__field2)
         {
-            value = __nbu__refTypeField as System.Collections.Generic.List<T2>;
+            value = __nbu__field2;
             return value is not null;
         }
 
@@ -100,9 +105,9 @@ readonly partial struct MyUnion<T1, T2, T3, T4> : global::System.Runtime.Compile
     }
     public bool TryGetValue(out T3 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__field2)
+        if (__nbu__tag is __Nbu__Tag.__nbu__field3)
         {
-            value = __nbu__field2;
+            value = __nbu__field3;
             return true;
         }
 
@@ -110,9 +115,9 @@ readonly partial struct MyUnion<T1, T2, T3, T4> : global::System.Runtime.Compile
     }
     public bool TryGetValue([global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T4? value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__field3)
+        if (__nbu__tag is __Nbu__Tag.__nbu__field4)
         {
-            value = __nbu__field3;
+            value = __nbu__field4;
             return value is not null;
         }
 
@@ -130,9 +135,9 @@ readonly partial struct MyUnion<T1, T2, T3, T4> : global::System.Runtime.Compile
     }
     public bool TryGetValue(out int value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__field4)
+        if (__nbu__tag is __Nbu__Tag.__nbu__field5)
         {
-            value = __nbu__field4;
+            value = __nbu__field5;
             return true;
         }
 
@@ -150,9 +155,9 @@ readonly partial struct MyUnion<T1, T2, T3, T4> : global::System.Runtime.Compile
     }
     public bool TryGetValue(out double value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__field5)
+        if (__nbu__tag is __Nbu__Tag.__nbu__field6)
         {
-            value = __nbu__field5;
+            value = __nbu__field6;
             return true;
         }
 
@@ -166,9 +171,10 @@ readonly partial struct MyUnion<T1, T2, T3, T4> : global::System.Runtime.Compile
         {
             __Nbu__Tag.__nbu__field1 => __Nbu__Converter.TryConvertValueType(__nbu__field1, out output),
             __Nbu__Tag.__nbu__field2 => __Nbu__Converter.TryConvertValueType(__nbu__field2, out output),
-            __Nbu__Tag.__nbu__field3 => TryConvertFromGenericType(__nbu__field3, out output),
-            __Nbu__Tag.__nbu__field4 => __Nbu__Converter.TryConvertValueType(__nbu__field4, out output),
+            __Nbu__Tag.__nbu__field3 => __Nbu__Converter.TryConvertValueType(__nbu__field3, out output),
+            __Nbu__Tag.__nbu__field4 => TryConvertFromGenericType(__nbu__field4, out output),
             __Nbu__Tag.__nbu__field5 => __Nbu__Converter.TryConvertValueType(__nbu__field5, out output),
+            __Nbu__Tag.__nbu__field6 => __Nbu__Converter.TryConvertValueType(__nbu__field6, out output),
             __Nbu__Tag.__RefType__ => TryConvertFromReferenceType(__nbu__refTypeField, out output),
             _ => false
         };
@@ -197,6 +203,7 @@ readonly partial struct MyUnion<T1, T2, T3, T4> : global::System.Runtime.Compile
         __nbu__field3,
         __nbu__field4,
         __nbu__field5,
+        __nbu__field6,
         __RefType__
     }
 }
@@ -214,6 +221,9 @@ file static class __Nbu__Converter
             Reader(value, out output);
         private static ConvertHandler CreateReader()
         {
+            if (typeof(TIn) == typeof(TOut))
+                return SameType;
+
             if (!typeof(TOut).IsValueType)
                 return BoxedConversion;
 
@@ -262,5 +272,12 @@ file static class __Nbu__Converter
             output = default;
             return false;
         }
+        private static bool SameType<T1, T2>(T1 value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T2? output)
+        {
+            output = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref value);
+            return output is not null;
+        }
     }
 }
+#pragma warning restore CS0693
+#pragma warning restore IL2091

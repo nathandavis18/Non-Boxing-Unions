@@ -60,6 +60,8 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				cb.Indent();
 			}
 
+			cb.AppendLine("#pragma warning disable CS0693");
+			cb.AppendLine("#pragma warning disable IL2091");
 			cb.AppendUnionAttribute();
 			cb.AppendGeneratedCodeAttribute();
 			using (cb.WriteBlock($"readonly partial struct {source.FullName} : global::System.Runtime.CompilerServices.IUnion"))
@@ -97,6 +99,8 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				cb.AppendGeneratedCodeAttribute();
 				UnionMemberHelpers.WriteValueConverter(cb);
 			}
+			cb.AppendLine("#pragma warning restore CS0693");
+			cb.AppendLine("#pragma warning restore IL2091");
 
 			spc.AddSource($"{GetFileHintName(source)}", SourceText.From(cb.ToString(), Encoding.UTF8));
 		});

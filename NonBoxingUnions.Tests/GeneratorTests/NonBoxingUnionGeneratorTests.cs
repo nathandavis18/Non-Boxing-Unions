@@ -43,8 +43,6 @@ internal class NonBoxingUnionGeneratorTests
 	{
 		const string source =
 			"""
-			using System.Collections.Generic;
-
 			namespace NonBoxingUnions.Tests.GeneratorTests;
 
 			[NonBoxingUnion<int, string, double>]
@@ -53,11 +51,11 @@ internal class NonBoxingUnionGeneratorTests
 				where T2 : class
 				where T3 : unmanaged
 			{
-			    public partial MyUnion(T1 value);
-			    public partial MyUnion(List<T2> value);
-			    public partial MyUnion(T3 value);
-			    public partial MyUnion(T4  value);
-			    public partial MyUnion(T2 value);
+			    public partial MyUnion(T1 someStruct);
+			    public partial MyUnion(T1? nullableStruct);
+			    public partial MyUnion(T3 test);
+			    public partial MyUnion(in T4? value);
+			    public partial MyUnion(T2? other);
 			}
 			""";
 

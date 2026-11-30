@@ -68,6 +68,14 @@ internal static class NonBoxingUnionDiagnostics
 		defaultSeverity: DiagnosticSeverity.Error,
 		isEnabledByDefault: true);
 
+	internal static readonly DiagnosticDescriptor UserDefinedCtorRefTypeCanOnlyBeIn = new(
+		id: "NBU009",
+		title: "Invalid Union Constructor Parameter Ref Type",
+		messageFormat: "Constructor of NonBoxingUnion '{0}' is declaring an invalid ref type parameter",
+		category: "NonBoxingUnion",
+		defaultSeverity: DiagnosticSeverity.Error,
+		isEnabledByDefault: true);
+
 	internal static readonly DiagnosticDescriptor UserDefinedCtorShouldOnlyContainGenericType = new(
 		id: "NBU050",
 		title: "Non Generic Type in User Defined Constructor",
