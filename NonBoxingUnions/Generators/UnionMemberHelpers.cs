@@ -20,15 +20,15 @@ internal static class UnionMemberHelpers
 
 	internal static void AppendFieldDeclarations(CodeBuilder cb, TypeModel model)
 	{
-		if (model.Parameters.Any(t => t.Type is FieldType.ReferenceType))
+		if (model.Parameters.Any(t => t.Type is FieldType.Reference))
 			cb.AppendLine($"private readonly object? {Constants.RefTypeFieldIdentifier};");
 
-		if (model.Parameters.Any(t => t.Type is FieldType.PackedStruct))
+		if (model.Parameters.Any(t => t.Type is FieldType.Unmanaged))
 			cb.AppendLine($"private readonly {PackedStructIdentifier} {PackableFieldIdentifier};");
 		
-		foreach (FieldInfo type in model.Parameters.Where(t => t.Type is FieldType.NonPackedStruct or FieldType.GenericType))
+		foreach (FieldInfo type in model.Parameters.Where(t => t.Type is FieldType.Struct or FieldType.Generic or FieldType.GenericStruct))
 		{
-			string? nullabilityMarker = type.Type is FieldType.GenericType ? "?" : null;
+			string? nullabilityMarker = type.Type is FieldType.Generic ? "?" : null;
 			cb.AppendLine($"private readonly {type.FullNameWithoutNullability}{nullabilityMarker} {type.FieldName};");
 		}
 
@@ -49,7 +49,7 @@ internal static class UnionMemberHelpers
 			using (cb.WriteBlock($"public partial {model.Name}({prefix}{parameter.FullyQualifiedName} {parameter.Name})"))
 			{
 				cb.AppendLine($"{TagFieldIdentifier} = {TagEnumIdentifier}.{GetEnumIdentifier(field)};");
-				if (field.Type is FieldType.PackedStruct)
+				if (field.Type is FieldType.Unmanaged)
 					cb.AppendLine($"{PackableFieldIdentifier} = new {PackedStructIdentifier}({parameter.Name});");
 				else
 					cb.AppendLine($"{GetFieldName(field)} = {parameter.Name};");
@@ -61,7 +61,7 @@ internal static class UnionMemberHelpers
 			using (cb.WriteBlock($"public {partialModifier}{model.Name}({type.FullyQualifiedName} value)"))
 			{
 				cb.AppendLine($"{TagFieldIdentifier} = {TagEnumIdentifier}.{GetEnumIdentifier(type)};");
-				if (type.Type is FieldType.PackedStruct)
+				if (type.Type is FieldType.Unmanaged)
 					cb.AppendLine($"{PackableFieldIdentifier} = new {PackedStructIdentifier}(value);");
 				else
 					cb.AppendLine($"{GetFieldName(type)} = value;");
@@ -73,10 +73,10 @@ internal static class UnionMemberHelpers
 	{
 		using (cb.WriteBlock($"public object? Value => {TagFieldIdentifier} switch", false))
 		{
-			foreach (FieldInfo type in model.Parameters.Where(t => t.Type is FieldType.PackedStruct or FieldType.NonPackedStruct or FieldType.GenericType))
+			foreach (FieldInfo type in model.Parameters.Where(t => t.Type.RequiresDiscriminatedField))
 				cb.AppendLine($"{TagEnumIdentifier}.{GetEnumIdentifier(type)} => {GetFieldName(type)},");
 
-			if (model.Parameters.Any(p => p.Type is FieldType.ReferenceType))
+			if (model.Parameters.Any(p => p.Type is FieldType.Reference))
 				cb.AppendLine($"{TagEnumIdentifier}.{RefTypeEnumIdentifier} => {Constants.RefTypeFieldIdentifier},");
 
 			cb.AppendLine("_ => null");
@@ -91,14 +91,14 @@ internal static class UnionMemberHelpers
 		{
 			foreach (FieldInfo type in types)
 			{
-				if (type.Type is FieldType.ReferenceType)
+				if (type.Type is FieldType.Reference)
 					continue;
 
-				string returnStatement = type.IsNullable ? $"{GetFieldName(type)} is not null" : "true";
+				string returnStatement = type.NullabilityInfo.IsNullable ? $"{GetFieldName(type)} is not null" : "true";
 				cb.AppendLine($"{TagEnumIdentifier}.{type.FieldName} => {returnStatement},");
 			}
 
-			if (types.Any(t => t.Type is FieldType.ReferenceType))
+			if (types.Any(t => t.Type is FieldType.Reference))
 				cb.AppendLine($"{TagEnumIdentifier}.{RefTypeEnumIdentifier} => {Constants.RefTypeFieldIdentifier} is not null,");
 
 			cb.AppendLine("_ => false");
@@ -111,15 +111,15 @@ internal static class UnionMemberHelpers
 	{
 		foreach (FieldInfo type in types)
 		{
-			string? notNullAttribute = type.Type is FieldType.ReferenceType or FieldType.GenericType ? NotNullAttribute : null;
-			string? nullabilityMarker = type.Type is FieldType.ReferenceType or FieldType.GenericType ? "?" : null;
+			string? notNullAttribute = type.Type is FieldType.Reference or FieldType.Generic ? NotNullAttribute : null;
+			string? nullabilityMarker = type.Type is FieldType.Reference or FieldType.Generic ? "?" : null;
 			using (cb.WriteBlock($"public bool TryGetValue({notNullAttribute}out {type.FullNameWithoutNullability}{nullabilityMarker} value)"))
 			{
 				using (cb.WriteBlock($"if ({TagFieldIdentifier} is {TagEnumIdentifier}.{GetEnumIdentifier(type)})"))
 				{
-					string field = type.Type is FieldType.ReferenceType ? $"{type.FieldName} as {type.FullNameWithoutNullability}" : GetFieldName(type);
+					string field = type.Type is FieldType.Reference ? $"{type.FieldName} as {type.FullNameWithoutNullability}" : GetFieldName(type);
 					cb.AppendLine($"value = {field};");
-					string returnStatement = type.IsNullable ? "value is not null" : "true";
+					string returnStatement = type.NullabilityInfo.IsNullable ? "value is not null" : "true";
 					cb.AppendLine($"return {returnStatement};");				
 				}
 
@@ -132,9 +132,9 @@ internal static class UnionMemberHelpers
 	internal static void AppendConvertHelperMethods(CodeBuilder cb, TypeModel model)
 	{
 		WriteTryConvertValueMethod(cb, model.Parameters.AsImmutableArray());
-		if (model.Parameters.Any(p => p.Type is FieldType.ReferenceType or FieldType.GenericType))
+		if (model.Parameters.Any(p => p.Type is FieldType.Reference or FieldType.Generic))
 			WriteConvertHelperMethod(cb, $"private static bool TryConvertFromReferenceType<TOut>(object? value, {NotNullAttribute}out TOut? output)", "TOut");
-		if (model.Parameters.Any(p => p.Type is FieldType.GenericType))
+		if (model.Parameters.Any(p => p.Type is FieldType.Generic))
 			cb.AppendLine(
 				$"""
 				private static bool TryConvertFromGenericType<TIn, TOut>(TIn? value, {NotNullAttribute}out TOut? output) =>
@@ -145,8 +145,8 @@ internal static class UnionMemberHelpers
 	internal static void AppendEnumDeclaration(CodeBuilder cb, ImmutableArray<FieldInfo> types)
 	{
 		// Each struct gets its own tag, plus a None tag and a tag for reference types when there is at least 1 reference type.
-		int uniqueTags = types.Count(t => t.Type is FieldType.NonPackedStruct or FieldType.PackedStruct or FieldType.GenericType) 
-			+ (types.Any(t => t.Type is FieldType.ReferenceType) ? 1 : 0);
+		int uniqueTags = types.Count(t => t.Type.RequiresDiscriminatedField) 
+			+ (types.Any(t => t.Type is FieldType.Reference) ? 1 : 0);
 
 		using (cb.WriteBlock($"private enum {TagEnumIdentifier} : {GetMinimumRequiredSizeTypeForTagIdentifer(uniqueTags)}"))
 		{
@@ -154,13 +154,13 @@ internal static class UnionMemberHelpers
 
 			foreach (FieldInfo type in types)
 			{
-				if (type.Type is FieldType.ReferenceType)
+				if (type.Type is FieldType.Reference)
 					continue;
 
 				cb.AppendLine($"{type.FieldName},");
 			}
 
-			if (types.Any(t => t.Type is FieldType.ReferenceType))
+			if (types.Any(t => t.Type is FieldType.Reference))
 				cb.AppendLine($"{RefTypeEnumIdentifier}");
 		}
 	}
@@ -172,12 +172,12 @@ internal static class UnionMemberHelpers
 		using (cb.WriteBlock($"private readonly struct {PackedStructIdentifier}"))
 		{
 			const string fieldOffset = "[global::System.Runtime.InteropServices.FieldOffset(0)]";
-			foreach (FieldInfo type in model.Parameters.Where(t => t.Type is FieldType.PackedStruct))
+			foreach (FieldInfo type in model.Parameters.Where(t => t.Type is FieldType.Unmanaged))
 				cb.AppendLine($"{fieldOffset} public readonly {type.FullyQualifiedName} {type.FieldName};");
 
 			cb.AppendLine();
 
-			foreach (FieldInfo type in model.Parameters.Where(t => t.Type is FieldType.PackedStruct))
+			foreach (FieldInfo type in model.Parameters.Where(t => t.Type is FieldType.Unmanaged))
 				cb.AppendLine($"public {PackedStructIdentifier}({type.FullyQualifiedName} value) => {type.FieldName} = value;");
 		}
 	}
@@ -285,14 +285,14 @@ internal static class UnionMemberHelpers
 			{
 				foreach (FieldInfo type in types)
 				{
-					if (type.Type is FieldType.ReferenceType)
+					if (type.Type is FieldType.Reference)
 						continue;
 
-					string methodToCall = type.Type is FieldType.GenericType ? "TryConvertFromGenericType" : $"{ConverterHelper}.{ConverterHelperMethod}";
+					string methodToCall = type.Type is FieldType.Generic ? "TryConvertFromGenericType" : $"{ConverterHelper}.{ConverterHelperMethod}";
 					cb.AppendLine($"{TagEnumIdentifier}.{type.FieldName} => {methodToCall}({GetFieldName(type)}, out output),");
 				}
 
-				if (types.Any(t => t.Type is FieldType.ReferenceType))
+				if (types.Any(t => t.Type is FieldType.Reference))
 					cb.AppendLine($"{TagEnumIdentifier}.{RefTypeEnumIdentifier} => TryConvertFromReferenceType({Constants.RefTypeFieldIdentifier}, out output),");
 
 				cb.AppendLine("_ => false");
@@ -321,14 +321,14 @@ internal static class UnionMemberHelpers
 
 	private static string GetFieldName(FieldInfo field)
 	{
-		if (field.Type is FieldType.PackedStruct)
+		if (field.Type is FieldType.Unmanaged)
 			return $"{PackableFieldIdentifier}.{field.FieldName}";
 		return field.FieldName;
 	}
 
 	private static string GetEnumIdentifier(FieldInfo field)
 	{
-		if (field.Type is FieldType.ReferenceType)
+		if (field.Type is FieldType.Reference)
 			return RefTypeEnumIdentifier;
 		return field.FieldName;
 	}

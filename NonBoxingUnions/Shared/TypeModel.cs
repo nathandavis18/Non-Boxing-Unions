@@ -3,9 +3,9 @@ using Microsoft.CodeAnalysis.Text;
 
 namespace NonBoxingUnions.Shared;
 
-internal readonly record struct ContainingType(string Name, string FullName, bool IsValueType, bool IsRecord, int Arity, bool IsPartial, EquatableLocation Location);
+internal readonly record struct ContainingType(string Name, string FullName, FieldType Type, bool IsRecord, bool IsPartial, EquatableLocation Location);
 
-internal readonly record struct FieldInfo(string FullyQualifiedName, string FullNameWithoutNullability, string FieldName, FieldType Type, bool IsNullable, bool IsUserDefined);
+internal readonly record struct FieldInfo(string FullyQualifiedName, string FullNameWithoutNullability, string FieldName, FieldType Type, FieldNullabilityInfo NullabilityInfo, bool IsUserDefined);
 
 internal readonly record struct ConstructorParameter(string Name, string FullyQualifiedName, RefKind RefKind, bool IsParams);
 
@@ -34,8 +34,20 @@ internal readonly record struct TypeModel(
 
 internal enum FieldType
 {
-	PackedStruct,
-	NonPackedStruct,
-	GenericType,
-	ReferenceType
+	Unmanaged,
+	Struct,
+	Generic,
+	GenericStruct,
+	Reference,
+	Interface
+}
+
+internal readonly record struct FieldNullabilityInfo(bool IsNullable, string? UnderlyingType);
+
+internal static class TypeExtensions
+{
+	extension (FieldType type)
+	{
+		public bool RequiresDiscriminatedField => type is FieldType.Generic or FieldType.GenericStruct or FieldType.Struct or FieldType.Unmanaged;
+	}
 }

@@ -345,11 +345,11 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 
 	private sealed class NonBoxingUnionCodeFixProviderTest<TProvider> : CSharpCodeFixTest<NonBoxingUnionAttributeAnalyzer, TProvider, DefaultVerifier> where TProvider : CodeFixProvider, new()
 	{
-		protected override IEnumerable<Type> GetSourceGenerators() => [typeof(NonBoxingUnionGenerator)];
+		protected override IEnumerable<System.Type> GetSourceGenerators() => [typeof(NonBoxingUnionGenerator)];
 	}
 
 	private sealed class NonBoxingUnionAnalyzerTest() : CSharpAnalyzerTest<NonBoxingUnionAttributeAnalyzer, DefaultVerifier>
 	{
-		protected override IEnumerable<Type> GetSourceGenerators() => [typeof(NonBoxingUnionGenerator)];
+		protected override IEnumerable<System.Type> GetSourceGenerators() => [typeof(NonBoxingUnionGenerator)];
 	}
 }

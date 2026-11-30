@@ -52,8 +52,15 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 			CodeBuilder cb = new(source.Namespace);
 			foreach (ContainingType type in source.ContainingTypes)
 			{
-				string parentKind = type.IsRecord ? type.IsValueType ? "record struct" : "record"
-					: type.IsValueType ? "struct" : "class";
+				string parentKind = (type.Type, type.IsRecord) switch
+				{
+					(FieldType.Interface, _) => "interface",
+					(FieldType.Reference, true) => "record",
+					(FieldType.Reference, false) => "class",
+					(FieldType.Struct, false) => "struct",
+					(FieldType.Struct, true) => "record struct",
+					_ => ""
+				};
 
 				cb.AppendLine($"partial {parentKind} {type.FullName}");
 				cb.AppendLine("{");
@@ -80,7 +87,7 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				cb.AppendLine();
 				UnionMemberHelpers.AppendEnumDeclaration(cb, source.Parameters.AsImmutableArray());
 
-				if (source.Parameters.Any(t => t.Type is FieldType.PackedStruct))
+				if (source.Parameters.Any(t => t.Type is FieldType.Unmanaged))
 				{
 					cb.AppendLine();
 					UnionMemberHelpers.AppendEnclosedStruct(cb, source);
@@ -93,7 +100,7 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				cb.AppendLine("}");
 			}
 
-			if (source.Parameters.Any(p => p.Type is FieldType.PackedStruct or FieldType.NonPackedStruct or FieldType.GenericType))
+			if (source.Parameters.Any(p => p.Type.RequiresDiscriminatedField))
 			{
 				cb.AppendLine();
 				cb.AppendGeneratedCodeAttribute();

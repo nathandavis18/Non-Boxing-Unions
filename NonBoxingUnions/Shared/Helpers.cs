@@ -41,9 +41,8 @@ internal static class Helpers
 			containingTypes.Push(new ContainingType(
 				current.Name,
 				current.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
-				current.IsValueType,
+				current.IsValueType ? FieldType.Struct : current.TypeKind == TypeKind.Interface ? FieldType.Interface : FieldType.Reference,
 				current.IsRecord,
-				current.Arity,
 				IsSymbolPartial(current),
 				new EquatableLocation(current.Locations.FirstOrDefault() ?? Location.None)));
 
@@ -79,9 +78,9 @@ internal static class Helpers
 		IEnumerable<FieldInfo> userFields = userFieldsInfo.Select(f => new FieldInfo(
 			f.symbol.ToDisplayString(Format),
 			f.symbol.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(Format),
-			f.type is FieldType.ReferenceType ? Constants.RefTypeFieldIdentifier : GenerateFieldName(existingNames, f.type, ref fieldCount),
+			f.type is FieldType.Reference ? Constants.RefTypeFieldIdentifier : GenerateFieldName(existingNames, f.type, ref fieldCount),
 			f.type,
-			CanTypeBeNull(f.symbol),
+			new FieldNullabilityInfo(CanTypeBeNull(f.symbol), null),
 			true
 			));
 
@@ -90,9 +89,9 @@ internal static class Helpers
 		IEnumerable<FieldInfo> otherFields = otherFieldsInfo.Select(f => new FieldInfo(
 			f.symbol.ToDisplayString(Format),
 			f.symbol.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(Format),
-			f.type is FieldType.ReferenceType ? Constants.RefTypeFieldIdentifier : GenerateFieldName(existingNames, f.type, ref fieldCount),
+			f.type is FieldType.Reference ? Constants.RefTypeFieldIdentifier : GenerateFieldName(existingNames, f.type, ref fieldCount),
 			f.type,
-			CanTypeBeNull(f.symbol),
+			new FieldNullabilityInfo(CanTypeBeNull(f.symbol), null),
 			false));
 
 		IEnumerable<FieldInfo> combinedFields = [.. userFields, .. otherFields];
@@ -141,7 +140,7 @@ internal static class Helpers
 		const string packedFieldIdentifier = "packedField";
 		const string otherFieldIdentifier = "field";
 
-		if (fieldType is FieldType.PackedStruct)
+		if (fieldType is FieldType.Unmanaged)
 		{
 			int packedStructCounter = 1;
 			string nameToUse = $"{Constants.FieldPrefix}{packedFieldIdentifier}{packedStructCounter++}";
@@ -205,17 +204,17 @@ internal static class Helpers
 		if (symbol is ITypeParameterSymbol genericType)
 		{
 			if (genericType.HasReferenceTypeConstraint)
-				return FieldType.ReferenceType;
+				return FieldType.Reference;
 			if (genericType.HasValueTypeConstraint)
-				return FieldType.NonPackedStruct;
-			return FieldType.GenericType;
+				return FieldType.GenericStruct;
+			return FieldType.Generic;
 		}
 
 		if (!symbol.IsValueType)
-			return FieldType.ReferenceType;
+			return FieldType.Reference;
 		if (disableStructPacking)
-			return FieldType.NonPackedStruct;
-		return IsTypeSafeToPack(symbol, isUnionRefStruct, []) ? FieldType.PackedStruct : FieldType.NonPackedStruct;
+			return FieldType.Struct;
+		return IsTypeSafeToPack(symbol, isUnionRefStruct, []) ? FieldType.Unmanaged : FieldType.Struct;
 	}
 
 	private static bool IsTypeSafeToPack(ITypeSymbol symbol, bool isUnionRefStruct, HashSet<ITypeSymbol> seen)
