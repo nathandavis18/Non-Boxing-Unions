@@ -30,7 +30,7 @@ jobs:
 
       - name: Pack NuGet Package
         if: success() && github.event_name == 'push' && github.ref_name == 'release'
-        run: dotnet pack NonBoxingUnions/NonBoxingUnions.csproj -c Release --no-build --output ./artifacts
+        run: dotnet pack NonBoxingUnions.Package/NonBoxingUnions.Package.csproj -c Release --no-build --output ./artifacts
 
       - name: Upload NuGet Packages
         if: success() && github.event_name == 'push' && github.ref_name == 'release'

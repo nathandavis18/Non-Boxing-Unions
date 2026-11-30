@@ -1,0 +1,60 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    
+    <IsRoslynComponent>true</IsRoslynComponent>
+    <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);_AddAnalyzersToOutput</TargetsForTfmSpecificContentInPackage>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>NonBoxingUnions.Generator</PackageId>
+    <Version>3.0.0</Version>
+    <Authors>Nathan Davis</Authors>
+    <Description>A source generator for creating non-boxing unions</Description>
+    <Copyright>Copyright © 2026 Nathan Davis</Copyright>
+
+    <PackageTags>c#;union;net11</PackageTags>
+    <RepositoryUrl>https://github.com/nathandavis18/Non-Boxing-Unions</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/nathandavis18/Non-Boxing-Unions</PackageProjectUrl>
+    <PackageReleaseNotes>
+      - Enabled support for generic types via a user defined partial constructor.
+      - Fixed an issue where non-disjoint types did not resolve correctly.
+      - Added analyzer warnings/errors for the new constructor definitions.
+      - Added code fix providers for the new analyzer errors.
+      - Added better handling to try and ensure no naming conflicts happen with user defined variables.
+    </PackageReleaseNotes>
+
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NonBoxingUnions.CodeFixProviders\NonBoxingUnions.CodeFixProviders.csproj" 
+                      OutputItem="Analyzer"
+                      ReferenceOutputAssembly="True"/>
+    <ProjectReference Include="..\NonBoxingUnions\NonBoxingUnions.csproj" 
+                      OutputItem="Analyzer"
+                      ReferenceOutputAssembly="True"/>
+  </ItemGroup>
+
+  <Target Name="_AddAnalyzersToOutput">
+    <Touch Files="$(IntermediateOutputPath)_._" AlwaysCreate="true" />
+
+    <ItemGroup>
+      <TfmSpecificPackageFile Include="$(OutputPath)\NonBoxingUnions.CodeFixProviders.dll" PackagePath="analyzers/dotnet/cs" />
+      <TfmSpecificPackageFile Include="$(OutputPath)\NonBoxingUnions.dll" PackagePath="analyzers/dotnet/cs" />
+      <TfmSpecificPackageFile Include="$(IntermediateOutputPath)_._" PackagePath="lib/net11.0" />
+    </ItemGroup>
+  </Target>
+
+</Project>
