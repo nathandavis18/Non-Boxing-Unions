@@ -14,7 +14,7 @@
 
   <PropertyGroup>
     <PackageId>NonBoxingUnions.Generator</PackageId>
-    <Version>3.0.2</Version>
+    <Version>3.1.0-preview.1</Version>
     <Authors>Nathan Davis</Authors>
     <Description>A source generator for creating non-boxing unions</Description>
     <Copyright>Copyright © 2026 Nathan Davis</Copyright>
@@ -24,11 +24,10 @@
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/nathandavis18/Non-Boxing-Unions</PackageProjectUrl>
     <PackageReleaseNotes>
-      - Enabled support for generic types via a user defined partial constructor.
-      - Fixed an issue where non-disjoint types did not resolve correctly.
-      - Added analyzer warnings/errors for the new constructor definitions.
-      - Added code fix providers for the new analyzer errors.
-      - Added better handling to try and ensure no naming conflicts happen with user defined variables.
+      - Improved performance when type checking against value types
+      - Added a new `EnableStrictTypeCheck` flag which, when enabled, requires exact type match for `TryGetValue` to succeed.
+        - This flag can improve performance even further when you don't need the behavior of non-disjoint type matching.
+      - No longer packs certain types like `decimal` which, while packable, greatly hurt performance due to loss of JIT optimizations.
     </PackageReleaseNotes>
 
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
