@@ -84,6 +84,14 @@ internal static class NonBoxingUnionDiagnostics
 		defaultSeverity: DiagnosticSeverity.Error,
 		isEnabledByDefault: true);
 
+	internal static readonly DiagnosticDescriptor UnionCannotBeRefStruct = new(
+		id: "NBU011",
+		title: "NonBoxingUnion Must Not Be A Ref Struct",
+		messageFormat: "NonBoxingUnion '{0}' must not have the 'ref' qualifier",
+		category: "NonBoxingUnion",
+		defaultSeverity: DiagnosticSeverity.Error,
+		isEnabledByDefault: true);
+
 	internal static readonly DiagnosticDescriptor UserDefinedCtorShouldOnlyContainGenericType = new(
 		id: "NBU050",
 		title: "Non Generic Type in User Defined Constructor",

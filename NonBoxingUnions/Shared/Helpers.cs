@@ -76,10 +76,10 @@ internal static class Helpers
 		}
 
 		IEnumerable<FieldInfo> userFields = userFieldsInfo.Select(f => 
-			GetFieldInfo(f, true, disableStructPacking, typeSymbol.IsRefLikeType, existingNames, ref fieldCount));
+			GetFieldInfo(f, true, disableStructPacking, existingNames, ref fieldCount));
 
 		IEnumerable<FieldInfo> otherFields = types.Select(f =>
-			GetFieldInfo(f.Item1, false, disableStructPacking, typeSymbol.IsRefLikeType, existingNames, ref fieldCount));
+			GetFieldInfo(f.Item1, false, disableStructPacking, existingNames, ref fieldCount));
 
 		IEnumerable<FieldInfo> combinedFields = [.. userFields, .. otherFields];
 
@@ -93,6 +93,7 @@ internal static class Helpers
 			userCtors.ToEquatableArray(),
 			IsSymbolPartial(typeSymbol),
 			typeSymbol.IsRecord,
+			typeSymbol.IsRefLikeType,
 			enableStrictValueTypeMatching,
 			typeSymbol.GetAttributes().Count(a => a.AttributeClass?.ToDisplayString(AttributeNameFormat) == $"{Constants.AttributeNamespace}.{Constants.AttributeName}") > 1);
 	}
@@ -123,13 +124,13 @@ internal static class Helpers
 		return false;
 	}
 
-	private static TypeInfo GetTypeInfo(ITypeSymbol typeSymbol, bool isUserDefined, bool disableStructPacking, bool isUnionRefStruct)
+	private static TypeInfo GetTypeInfo(ITypeSymbol typeSymbol, bool isUserDefined, bool disableStructPacking)
 	{
-		FieldType type = GetFieldType(typeSymbol, disableStructPacking, isUnionRefStruct);
+		FieldType type = GetFieldType(typeSymbol, disableStructPacking);
 		bool canTypeBeNull = CanTypeBeNull(typeSymbol);
 		TypeNullabilityInfo nullabilityInfo = new TypeNullabilityInfo(canTypeBeNull,
 			canTypeBeNull && typeSymbol.IsValueType ?
-			GetTypeInfo(((INamedTypeSymbol)typeSymbol).TypeArguments[0], isUserDefined, disableStructPacking, isUnionRefStruct)
+			GetTypeInfo(((INamedTypeSymbol)typeSymbol).TypeArguments[0], isUserDefined, disableStructPacking)
 			: null);
 
 		return new TypeInfo(
@@ -139,13 +140,13 @@ internal static class Helpers
 			isUserDefined);
 	}
 
-	private static FieldInfo GetFieldInfo(ITypeSymbol typeSymbol, bool isUserDefined, bool disableStructPacking, bool isUnionRefStruct, HashSet<string> existingNames, ref int fieldCount)
+	private static FieldInfo GetFieldInfo(ITypeSymbol typeSymbol, bool isUserDefined, bool disableStructPacking, HashSet<string> existingNames, ref int fieldCount)
 	{
-		TypeInfo typeInfo = GetTypeInfo(typeSymbol, isUserDefined, disableStructPacking, isUnionRefStruct);
+		TypeInfo typeInfo = GetTypeInfo(typeSymbol, isUserDefined, disableStructPacking);
 		bool canTypeBeNull = CanTypeBeNull(typeSymbol);
 		TypeNullabilityInfo nullabilityInfo = new TypeNullabilityInfo(canTypeBeNull,
 			canTypeBeNull && typeSymbol.IsValueType ?
-			GetTypeInfo(((INamedTypeSymbol)typeSymbol).TypeArguments[0], isUserDefined, disableStructPacking, isUnionRefStruct)
+			GetTypeInfo(((INamedTypeSymbol)typeSymbol).TypeArguments[0], isUserDefined, disableStructPacking)
 			: null);
 
 		return new FieldInfo(
@@ -218,7 +219,7 @@ internal static class Helpers
 			.OfType<BaseTypeDeclarationSyntax>()
 			.Any(s => s.Modifiers.Any(SyntaxKind.PartialKeyword));
 
-	private static FieldType GetFieldType(ITypeSymbol symbol, bool disableStructPacking, bool isUnionRefStruct)
+	private static FieldType GetFieldType(ITypeSymbol symbol, bool disableStructPacking)
 	{
 		if (symbol is ITypeParameterSymbol genericType)
 		{
@@ -233,18 +234,36 @@ internal static class Helpers
 			return symbol.TypeKind is TypeKind.Interface ? FieldType.Interface : FieldType.Class;
 		if (disableStructPacking)
 			return FieldType.Struct;
-		return IsTypeSafeToPack(symbol, isUnionRefStruct, []) ? FieldType.Unmanaged : FieldType.Struct;
+		return IsTypeSafeToPack(symbol, []) ? FieldType.Unmanaged : FieldType.Struct;
 	}
 
-	private static bool IsTypeSafeToPack(ITypeSymbol symbol, bool isUnionRefStruct, HashSet<ITypeSymbol> seen)
+	private static bool IsTypeSafeToPack(ITypeSymbol symbol, HashSet<ITypeSymbol> seen)
 	{
+		// Decimal relies on a lot of JIT optimizations, and packing it can remove those optimizations and slow down the union a lot.
+		if (symbol.SpecialType is SpecialType.System_Decimal)
+			return false;
+
+		// These other types can also slow down the JIT if they are packed in a struct, so we shouldn't allow it.
+		bool isDisallowedSymbol = symbol is INamedTypeSymbol
+		{
+			Name: "DateTimeOffset" or "Int128" or "UInt128",
+			ContainingNamespace:
+			{
+				Name: "System",
+				ContainingNamespace.IsGlobalNamespace: true
+			}
+		};
+
+		if (isDisallowedSymbol)
+			return false;
+
 		if (!seen.Add(symbol))
 			return false;
 
 		if (!symbol.IsUnmanagedType)
 			return false;
 
-		if (symbol.IsRefLikeType && !isUnionRefStruct)
+		if (symbol.IsRefLikeType)
 			return false;
 
 		if (symbol.TypeKind == TypeKind.TypeParameter)
@@ -266,7 +285,7 @@ internal static class Helpers
 				if (field.IsStatic)
 					continue;
 
-				if (!IsTypeSafeToPack(field.Type, isUnionRefStruct, seen))
+				if (!IsTypeSafeToPack(field.Type, seen))
 					return false;
 			}
 		}

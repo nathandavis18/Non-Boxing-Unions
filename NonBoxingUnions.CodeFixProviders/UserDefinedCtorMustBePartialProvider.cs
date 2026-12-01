@@ -45,7 +45,7 @@ internal sealed class UserDefinedCtorMustBePartialProvider : CodeFixProvider
 		ConstructorDeclarationSyntax constructor,
 		CancellationToken _)
 	{
-		if (constructor.Modifiers.Any(SyntaxKind.PartialKeyword))
+		if (constructor.Modifiers.Any(SyntaxKind.PartialKeyword) && constructor.Body is null && constructor.ExpressionBody is null)
 			return Task.FromResult(document);
 
 		root = root.ReplaceNode(constructor, constructor.AddModifiers(SyntaxFactory.Token(SyntaxKind.PartialKeyword))

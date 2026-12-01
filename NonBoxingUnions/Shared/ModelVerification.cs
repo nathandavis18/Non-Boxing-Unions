@@ -12,6 +12,14 @@ internal static class ModelVerification
 	{
 		List<DiagnosticData> tmpDiagnostics = [];
 
+		if (source.IsRefStruct)
+		{
+			tmpDiagnostics.Add(new DiagnosticData(
+				NonBoxingUnionDiagnostics.UnionCannotBeRefStruct,
+				reportLocation,
+				MessageFormatArguments: [source.Name]));
+		}
+
 		if (source.HasMultipleAttributes)
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
