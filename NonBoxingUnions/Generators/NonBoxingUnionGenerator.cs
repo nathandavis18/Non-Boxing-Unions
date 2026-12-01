@@ -85,8 +85,6 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				cb.AppendLine();
 				UnionMemberHelpers.AppendTryGetValues(cb, source);
 				cb.AppendLine();
-				UnionMemberHelpers.AppendConvertHelperMethods(cb, source);
-				cb.AppendLine();
 				UnionMemberHelpers.AppendEnumDeclaration(cb, source.Parameters.AsImmutableArray());
 
 				if (source.Parameters.Any(t => t.TypeInfo.Type is FieldType.Unmanaged))
@@ -102,7 +100,7 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				cb.AppendLine("}");
 			}
 
-			if (source.Parameters.Any(p => p.TypeInfo.Type.RequiresDiscriminatedField))
+			if (!source.EnableStrictValueTypeMatching && source.Parameters.Any(p => p.TypeInfo.Type.RequiresDiscriminatedField))
 			{
 				cb.AppendLine();
 				cb.AppendGeneratedCodeAttribute();

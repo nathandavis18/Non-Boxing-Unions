@@ -56,5 +56,6 @@ internal static class TypeExtensions
 		public bool IsReference => type is FieldType.Class or FieldType.Interface or FieldType.GenericReference;
 		public bool UsesNullReference => type.IsReference || type is FieldType.Generic;
 		public bool IsTypeKnown => type is FieldType.Unmanaged or FieldType.Struct or FieldType.Class or FieldType.Interface;
+		public bool HasValueTypeConstraint => type is FieldType.Unmanaged or FieldType.Struct or FieldType.GenericStruct;
 	}
 }
