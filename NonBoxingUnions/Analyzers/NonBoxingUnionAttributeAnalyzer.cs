@@ -44,7 +44,7 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 
 	private static void AnalyzeAttributeArgument(SyntaxNodeAnalysisContext context)
 	{
-		if (context.Node is not AttributeArgumentSyntax { NameEquals.Name.Identifier.ValueText: Constants.DisableStructPacking or Constants.EnableStrictValueTypeCheck } argument)
+		if (context.Node is not AttributeArgumentSyntax { NameEquals.Name.Identifier.ValueText: Constants.DisableStructPacking or Constants.EnableStrictTypeCheck } argument)
 			return;
 
 		if (argument.Parent?.Parent is not AttributeSyntax attributeSyntax)
@@ -86,7 +86,7 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 		if (attribute is null)
 			return;
 
-		TypeModel model = Helpers.GetTypeModelForUnion(attribute, type, false, false);
+		TypeModel model = Helpers.GetTypeModelForUnion(attribute, type, null, false, false);
 		IEnumerable<IMethodSymbol> ctors = type.InstanceConstructors.Where(c => !c.IsImplicitlyDeclared && !c.DeclaringSyntaxReferences.Any(r => r.SyntaxTree.FilePath.EndsWith(".g.cs")));
 		bool hasDiagnostics = !ModelVerification.IsModelValid(model, out IReadOnlyList<DiagnosticData> diagnostics, type.DeclaringSyntaxReferences.First().GetSyntax().GetLocation());
 		hasDiagnostics |= ModelVerification.HasConstructorDiagnositcData(model, ctors, ref diagnostics);

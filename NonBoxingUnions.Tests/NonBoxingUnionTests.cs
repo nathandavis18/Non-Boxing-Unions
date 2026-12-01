@@ -343,7 +343,7 @@ public partial class NonBoxingUnionTests
 	[NonBoxingUnion<double, int, short, TestDummy>]
 	private partial struct DoesNotPackNonPackableStructs;
 
-	[NonBoxingUnion<double, int, short, ITest1>]
+	[NonBoxingUnion<double, int, short, ITest1, IReadOnlyList<int>>]
 	private partial struct GenericUnion<T1, T2, T3, T4>
 		where T1 : unmanaged
 		where T2 : struct
@@ -351,6 +351,7 @@ public partial class NonBoxingUnionTests
 	{
 		public partial GenericUnion(in T1 value);
 		public partial GenericUnion(params T2[] someName);
+		public partial GenericUnion(IReadOnlyList<T2> lst);
 		public partial GenericUnion(in T3 test);
 		public partial GenericUnion(T4 something);
 	}

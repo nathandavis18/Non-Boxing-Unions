@@ -23,8 +23,8 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 					INamedTypeSymbol typeSymbol = (INamedTypeSymbol)ctx.TargetSymbol;
 
 					bool disableStructPacking = (bool?)attribute.NamedArguments.FirstOrDefault(n => n.Key == Constants.DisableStructPacking).Value.Value ?? false;
-					bool enableStrictValueTypeMatching = (bool?)attribute.NamedArguments.FirstOrDefault(n => n.Key == Constants.EnableStrictValueTypeCheck).Value.Value ?? false;
-					return Helpers.GetTypeModelForUnion(attribute, typeSymbol, disableStructPacking, enableStrictValueTypeMatching);
+					bool enableStrictValueTypeMatching = (bool?)attribute.NamedArguments.FirstOrDefault(n => n.Key == Constants.EnableStrictTypeCheck).Value.Value ?? false;
+					return Helpers.GetTypeModelForUnion(attribute, typeSymbol, ctx.SemanticModel.Compilation, disableStructPacking, enableStrictValueTypeMatching);
 				}));
 
 		for (int generic = 1; generic <= 16; ++generic)
@@ -38,8 +38,8 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 					INamedTypeSymbol typeSymbol = (INamedTypeSymbol)ctx.TargetSymbol;
 
 					bool disableStructPacking = (bool?)attribute.NamedArguments.FirstOrDefault(n => n.Key == Constants.DisableStructPacking).Value.Value ?? false;
-					bool enableStrictValueTypeMatching = (bool?)attribute.NamedArguments.FirstOrDefault(n => n.Key == Constants.EnableStrictValueTypeCheck).Value.Value ?? false;
-					return Helpers.GetTypeModelForUnion(attribute, typeSymbol, disableStructPacking, enableStrictValueTypeMatching);
+					bool enableStrictValueTypeMatching = (bool?)attribute.NamedArguments.FirstOrDefault(n => n.Key == Constants.EnableStrictTypeCheck).Value.Value ?? false;
+					return Helpers.GetTypeModelForUnion(attribute, typeSymbol, ctx.SemanticModel.Compilation, disableStructPacking, enableStrictValueTypeMatching);
 				}));
 		}
 	}
@@ -81,7 +81,7 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				cb.AppendLine();
 				UnionMemberHelpers.AppendHasValue(cb, source.Parameters.AsImmutableArray());
 				cb.AppendLine();
-				UnionMemberHelpers.AppendValueProperty(cb, source);
+				UnionMemberHelpers.AppendValueProperty(cb, source.Parameters.AsImmutableArray());
 				cb.AppendLine();
 				UnionMemberHelpers.AppendTryGetValues(cb, source);
 				cb.AppendLine();

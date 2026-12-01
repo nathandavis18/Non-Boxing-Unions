@@ -11,15 +11,16 @@ internal static class UnionMemberHelpers
 	private const string NotNullAttribute = "[global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] ";
 	private const string PackedStructIdentifier = $"{Constants.TypePrefix}PackedStruct";
 	private const string PackableFieldIdentifier = $"{Constants.FieldPrefix}packedField";
-	private const string RefTypeEnumIdentifier = "__RefType__";
 	private const string TagEnumIdentifier = $"{Constants.TypePrefix}Tag";
 	private const string TagFieldIdentifier = $"{Constants.FieldPrefix}tag";
 	private const string UninitializedTagIdentifier = "__Uninitialized__";
 
 	private const string ConverterHelper = $"{Constants.TypePrefix}Converter";
-	private const string ConverterHelperMethod = "TryConvertValueType";
+	private const string ConverterHelperMethod = "TryConvertUnknownGeneric";
 	private const string ConverterUnwrap = "TryUnwrapNullable";
 	private const string ConverterWrap = "TryWrapNullable";
+	private const string ConverterUnwrapGeneric = "TryUnwrapGenericNullable";
+	private const string ConverterWrapGeneric = "TryWrapGenericNullable";
 	private const string ConverterBoxed = "TryBoxedConversion";
 	private const string ConverterSameType = "SameType";
 	private const string ConverterNoConversion = "NoConversion";
@@ -54,7 +55,7 @@ internal static class UnionMemberHelpers
 			string? prefix = parameter.RefKind is RefKind.In ? "in " : parameter.IsParams ? "params " : null;
 			using (cb.WriteBlock($"public partial {model.Name}({prefix}{parameter.FullyQualifiedName} {parameter.Name})"))
 			{
-				cb.AppendLine($"{TagFieldIdentifier} = {TagEnumIdentifier}.{GetEnumIdentifier(field)};");
+				cb.AppendLine($"{TagFieldIdentifier} = {TagEnumIdentifier}.{field.EnumIdentifier};");
 				if (field.TypeInfo.Type is FieldType.Unmanaged)
 					cb.AppendLine($"{PackableFieldIdentifier} = new {PackedStructIdentifier}({parameter.Name});");
 				else
@@ -65,7 +66,7 @@ internal static class UnionMemberHelpers
 		{
 			using (cb.WriteBlock($"public {model.Name}({field.TypeInfo.FullyQualifiedName} value)"))
 			{
-				cb.AppendLine($"{TagFieldIdentifier} = {TagEnumIdentifier}.{GetEnumIdentifier(field)};");
+				cb.AppendLine($"{TagFieldIdentifier} = {TagEnumIdentifier}.{field.EnumIdentifier};");
 				if (field.TypeInfo.Type is FieldType.Unmanaged)
 					cb.AppendLine($"{PackableFieldIdentifier} = new {PackedStructIdentifier}(value);");
 				else
@@ -74,15 +75,18 @@ internal static class UnionMemberHelpers
 		}
 	}
 
-	internal static void AppendValueProperty(CodeBuilder cb, TypeModel model)
+	internal static void AppendValueProperty(CodeBuilder cb, ImmutableArray<FieldInfo> fields)
 	{
 		using (cb.WriteBlock($"public object? Value => {TagFieldIdentifier} switch", false))
 		{
-			foreach (FieldInfo field in model.Parameters.Where(t => t.TypeInfo.Type.RequiresDiscriminatedField))
-				cb.AppendLine($"{TagEnumIdentifier}.{GetEnumIdentifier(field)} => {GetFieldName(field)},");
+			foreach (FieldInfo field in fields.Where(t => t.TypeInfo.Type.RequiresDiscriminatedField))
+				cb.AppendLine($"{TagEnumIdentifier}.{field.EnumIdentifier} => {GetFieldName(field)},");
 
-			if (model.Parameters.Any(p => p.TypeInfo.Type.IsReference))
-				cb.AppendLine($"{TagEnumIdentifier}.{RefTypeEnumIdentifier} => {Constants.RefTypeFieldIdentifier},");
+			if (fields.Any(p => p.TypeInfo.Type.IsReference))
+			{
+				string refTypeEnums = string.Join(" or ", fields.Where(p => p.TypeInfo.Type.IsReference).Select(p => $"{TagEnumIdentifier}.{p.EnumIdentifier}"));
+				cb.AppendLine($"{refTypeEnums} => {Constants.RefTypeFieldIdentifier},");
+			}
 
 			cb.AppendLine("_ => null");
 		}
@@ -100,11 +104,14 @@ internal static class UnionMemberHelpers
 					continue;
 
 				string returnStatement = field.NullabilityInfo.IsNullable ? $"{GetFieldName(field)} is not null" : "true";
-				cb.AppendLine($"{TagEnumIdentifier}.{field.FieldName} => {returnStatement},");
+				cb.AppendLine($"{TagEnumIdentifier}.{field.EnumIdentifier} => {returnStatement},");
 			}
 
-			if (fields.Any(t => t.TypeInfo.Type.IsReference))
-				cb.AppendLine($"{TagEnumIdentifier}.{RefTypeEnumIdentifier} => {Constants.RefTypeFieldIdentifier} is not null,");
+			if (fields.Any(p => p.TypeInfo.Type.IsReference))
+			{
+				string refTypeEnums = string.Join(" or ", fields.Where(p => p.TypeInfo.Type.IsReference).Select(p => $"{TagEnumIdentifier}.{p.EnumIdentifier}"));
+				cb.AppendLine($"{refTypeEnums} => {Constants.RefTypeFieldIdentifier} is not null,");
+			}
 
 			cb.AppendLine("_ => false");
 		}
@@ -120,7 +127,7 @@ internal static class UnionMemberHelpers
 			string? nullabilityMarker = field.TypeInfo.Type.UsesNullReference ? "?" : null;
 			using (cb.WriteBlock($"public bool TryGetValue({notNullAttribute}out {field.TypeInfo.RawFullyQualifiedName}{nullabilityMarker} value)"))
 			{
-				using (cb.WriteBlock($"if ({TagFieldIdentifier} is {TagEnumIdentifier}.{GetEnumIdentifier(field)})"))
+				using (cb.WriteBlock($"if ({TagFieldIdentifier} is {TagEnumIdentifier}.{field.EnumIdentifier})"))
 				{
 					string fieldName = field.TypeInfo.Type.IsReference ? $"{Constants.RefTypeFieldIdentifier} as {field.TypeInfo.RawFullyQualifiedName}" : GetFieldName(field);
 					cb.AppendLine($"value = {fieldName};");
@@ -149,17 +156,7 @@ internal static class UnionMemberHelpers
 		using (cb.WriteBlock($"private enum {TagEnumIdentifier} : {GetMinimumRequiredSizeTypeForTagIdentifer(uniqueTags)}"))
 		{
 			cb.AppendLine($"{UninitializedTagIdentifier} = 0,");
-
-			foreach (FieldInfo type in types)
-			{
-				if (type.TypeInfo.Type.IsReference)
-					continue;
-
-				cb.AppendLine($"{type.FieldName},");
-			}
-
-			if (types.Any(t => t.TypeInfo.Type.IsReference))
-				cb.AppendLine($"{RefTypeEnumIdentifier}");
+			cb.AppendLine(string.Join(",\n", types.Select(t => t.EnumIdentifier)));
 		}
 	}
 
@@ -254,6 +251,26 @@ internal static class UnionMemberHelpers
 				cb.AppendLine("return true;");
 			}
 
+			using (cb.WriteBlock($"internal static bool {ConverterUnwrapGeneric}<T1, T2>(T1? value, out T2 output) where T1 : struct where T2 : struct"))
+			{
+				using (cb.WriteBlock("if (value.HasValue)"))
+				{
+					cb.AppendLine("T1 tmp = value.Value;");
+					cb.AppendLine("output = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref tmp);");
+					cb.AppendLine("return true;");
+				}
+
+				cb.AppendLine("output = default;");
+				cb.AppendLine("return false;");
+			}
+
+			using (cb.WriteBlock($"internal static bool {ConverterWrapGeneric}<T1, T2>(T1 value, out T2? output) where T1 : struct where T2 : struct"))
+			{
+				cb.AppendLine("T2 tmp = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref value);");
+				cb.AppendLine("output = tmp;");
+				cb.AppendLine("return true;");
+			}
+
 			using (cb.WriteBlock($"internal static bool {ConverterBoxed}<T1, T2>(T1 value, {NotNullAttribute}out T2? output)"))
 			{
 				using (cb.WriteBlock($"if (value is T2 t)"))
@@ -292,31 +309,59 @@ internal static class UnionMemberHelpers
 		{
 			foreach (FieldInfo field in allFields)
 			{
-				if (field == currentField || field.TypeInfo.Type.IsReference)
+				if (field == currentField)
 					continue;
 
-				cb.Append($"{TagEnumIdentifier}.{GetEnumIdentifier(field)} => ");
+				cb.Append($"{TagEnumIdentifier}.{field.EnumIdentifier} => ");
 				if (currentField.TypeInfo.Type.IsTypeKnown && field.TypeInfo.Type.IsTypeKnown)
 				{
-					if (currentField.NullabilityInfo.UnderlyingType == field.TypeInfo)
-						cb.AppendLine($"{ConverterHelper}.{ConverterWrap}({GetFieldName(field)}, out value),");
-					else if (currentField.TypeInfo == field.NullabilityInfo.UnderlyingType)
-						cb.AppendLine($"{ConverterHelper}.{ConverterUnwrap}({GetFieldName(field)}, out value),");
-					else if (currentField.TypeInfo.Type.IsReference)
-						cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
+					if (field.TypeInfo.Type.HasValueTypeConstraint)
+					{
+						if (currentField.NullabilityInfo.UnderlyingType == field.TypeInfo)
+							cb.AppendLine($"{ConverterHelper}.{ConverterWrap}({GetFieldName(field)}, out value),");
+						else if (currentField.TypeInfo == field.NullabilityInfo.UnderlyingType)
+							cb.AppendLine($"{ConverterHelper}.{ConverterUnwrap}({GetFieldName(field)}, out value),");
+						else if (field.AssignableTo.Any(t => t == currentField.TypeInfo) || currentField.AssignableTo.Any(t => t == field.TypeInfo))
+							cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
+						else
+							cb.AppendLine($"{ConverterHelper}.{ConverterNoConversion}(out value),");
+					}
 					else
-						cb.AppendLine($"{ConverterHelper}.{ConverterNoConversion}(out value),");
+					{
+						if (currentField.TypeInfo.Type.HasValueTypeConstraint || currentField.TypeInfo.Type is FieldType.Class || field.TypeInfo.Type is FieldType.Class)
+						{
+							if (field.AssignableTo.Any(t => t == currentField.TypeInfo) || currentField.AssignableTo.Any(t => t == field.TypeInfo))
+								cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
+							else
+								cb.AppendLine($"{ConverterHelper}.{ConverterNoConversion}(out value),");
+						}
+						else
+							cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
+					}
 				}
 				else
 				{
 					if (currentField.TypeInfo.Type.HasValueTypeConstraint && field.TypeInfo.Type.HasValueTypeConstraint)
 					{
-						if (currentField.NullabilityInfo.IsNullable == field.NullabilityInfo.IsNullable)
+						if (currentField.NullabilityInfo.UnderlyingType == field.TypeInfo)
+							cb.AppendLine($"{ConverterHelper}.{ConverterWrap}({GetFieldName(field)}, out value),");
+						else if (currentField.TypeInfo == field.NullabilityInfo.UnderlyingType)
+							cb.AppendLine($"{ConverterHelper}.{ConverterUnwrap}({GetFieldName(field)}, out value),");
+						else if (currentField.NullabilityInfo.IsNullable == field.NullabilityInfo.IsNullable)
 							cb.AppendLine($"typeof({currentField.TypeInfo.FullyQualifiedName}) == typeof({field.TypeInfo.FullyQualifiedName}) ? {ConverterHelper}.{ConverterSameType}({GetFieldName(field)}, out value) : {ConverterHelper}.{ConverterNoConversion}(out value),");
 						else if (currentField.NullabilityInfo.IsNullable)
-							cb.AppendLine($"global::System.Nullable.GetUnderlyingType(typeof({currentField.TypeInfo.FullyQualifiedName})) == typeof({field.TypeInfo.FullyQualifiedName}) ? {ConverterHelper}.{ConverterSameType}({GetFieldName(field)}, out value) : {ConverterHelper}.{ConverterNoConversion}(out value),");
+							cb.AppendLine($"global::System.Nullable.GetUnderlyingType(typeof({currentField.TypeInfo.FullyQualifiedName})) == typeof({field.TypeInfo.FullyQualifiedName}) ? {ConverterHelper}.{ConverterWrapGeneric}({GetFieldName(field)}, out value) : {ConverterHelper}.{ConverterNoConversion}(out value),");
 						else
-							cb.AppendLine($"typeof({currentField.TypeInfo.FullyQualifiedName}) == global::System.Nullable.GetUnderlyingType(typeof({field.TypeInfo.FullyQualifiedName})) ? {ConverterHelper}.{ConverterSameType}({GetFieldName(field)}, out value) : {ConverterHelper}.{ConverterNoConversion}(out value),");
+							cb.AppendLine($"typeof({currentField.TypeInfo.FullyQualifiedName}) == global::System.Nullable.GetUnderlyingType(typeof({field.TypeInfo.FullyQualifiedName})) ? {ConverterHelper}.{ConverterUnwrapGeneric}({GetFieldName(field)}, out value) : {ConverterHelper}.{ConverterNoConversion}(out value),");
+					}
+					else if (field.TypeInfo.Type.HasValueTypeConstraint)
+					{
+						if (currentField.TypeInfo.Type is FieldType.Interface or FieldType.GenericReference || field.AssignableTo.Any(t => t == currentField.TypeInfo) || currentField.AssignableTo.Any(t => t == field.TypeInfo))
+							cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
+						else if (currentField.TypeInfo.Type is FieldType.Generic)
+							cb.AppendLine($"{ConverterHelper}.{ConverterHelperMethod}({GetFieldName(field)}, out value),");
+						else
+							cb.AppendLine($"{ConverterHelper}.{ConverterNoConversion}(out value),");
 					}
 					else if (currentField.TypeInfo.Type.IsReference || field.TypeInfo.Type.IsReference)
 						cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
@@ -324,9 +369,6 @@ internal static class UnionMemberHelpers
 						cb.AppendLine($"{ConverterHelper}.{ConverterHelperMethod}({GetFieldName(field)}, out value),");
 				}
 			}
-
-			if (allFields.Any(f => f.TypeInfo.Type.IsReference))
-				cb.AppendLine($"{TagEnumIdentifier}.{RefTypeEnumIdentifier} => {ConverterHelper}.{ConverterBoxed}({Constants.RefTypeFieldIdentifier}, out value),");
 
 			cb.AppendLine($"_ => {ConverterHelper}.{ConverterNoConversion}(out value)");
 		}
@@ -337,13 +379,6 @@ internal static class UnionMemberHelpers
 	{
 		if (field.TypeInfo.Type is FieldType.Unmanaged)
 			return $"{PackableFieldIdentifier}.{field.FieldName}";
-		return field.FieldName;
-	}
-
-	private static string GetEnumIdentifier(FieldInfo field)
-	{
-		if (field.TypeInfo.Type.IsReference)
-			return RefTypeEnumIdentifier;
 		return field.FieldName;
 	}
 

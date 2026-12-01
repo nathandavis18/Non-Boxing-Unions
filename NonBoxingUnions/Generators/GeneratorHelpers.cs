@@ -42,15 +42,15 @@ internal static class GeneratorHelpers
 			    public bool {{Constants.DisableStructPacking}} { get; init; } = false;
 
 			    /// <summary>
-			    /// When <see langword="true"/>, requires value types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
+			    /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
 			    /// Defaults to <see langword="false"/>.
 			    /// </summary>
 			    /// <remarks>
 			    /// Enabling this will increase performance for value types and generic types not constrained to <see langword="class"/> at the cost
-			    /// of value types no longer resolving against their interfaces or nullable types.
+			    /// of types no longer resolving against non-disjoint case types.
 			    /// </remarks>
 			    [global::System.ComponentModel.DefaultValue(false)]
-			    public bool {{Constants.EnableStrictValueTypeCheck}} { get; init; } = false;
+			    public bool {{Constants.EnableStrictTypeCheck}} { get; init; } = false;
 			}
 			""");
 			
@@ -85,15 +85,15 @@ internal static class GeneratorHelpers
 				    public bool {{Constants.DisableStructPacking}} { get; init; } = false;
 
 				    /// <summary>
-				    /// When <see langword="true"/>, requires value types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
+				    /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
 				    /// Defaults to <see langword="false"/>.
 				    /// </summary>
 				    /// <remarks>
 				    /// Enabling this will increase performance for value types and generic types not constrained to <see langword="class"/> at the cost
-				    /// of value types no longer resolving against their interfaces or nullable types.
+				    /// of types no longer resolving against non-disjoint case types.
 				    /// </remarks>
 				    [global::System.ComponentModel.DefaultValue(false)]
-				    public bool {{Constants.EnableStrictValueTypeCheck}} { get; init; } = false;
+				    public bool {{Constants.EnableStrictTypeCheck}} { get; init; } = false;
 				}
 				""");
 		}

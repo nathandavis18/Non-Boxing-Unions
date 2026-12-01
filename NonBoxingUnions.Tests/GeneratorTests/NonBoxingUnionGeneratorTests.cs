@@ -5,6 +5,7 @@ using Microsoft.CodeAnalysis.Testing;
 using Microsoft.CodeAnalysis.Text;
 using NonBoxingUnions.Analyzers;
 using NonBoxingUnions.Generators;
+using NonBoxingUnions.Shared;
 using NUnit.Framework;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -30,7 +31,7 @@ internal class NonBoxingUnionGeneratorTests
 			}
 			#pragma warning restore CS0649
 
-			[NonBoxingUnion<int?, string, double, Dummy>]
+			[NonBoxingUnion<int?, string, double, decimal, Dummy, System.IComparable, System.IFormattable>]
 			partial struct MyUnion;
 			""";
 
@@ -67,10 +68,24 @@ internal class NonBoxingUnionGeneratorTests
 	public async Task DisableStructPackingMakesAllValueTypesGetTheirOwnField()
 	{
 		const string source =
-			"""
+			$"""
 			namespace NonBoxingUnions.Tests.GeneratorTests;
 
-			[NonBoxingUnion<int, string, double>(DisableStructPacking = true)]
+			[NonBoxingUnion<int, string, double>({Constants.DisableStructPacking} = true)]
+			partial struct MyUnion;
+			""";
+
+		await VerifyGenerator(source, "MyUnion");
+	}
+
+	[Test]
+	public async Task EnableStrictTypeMatchingChangesTryGetValuePattern()
+	{
+		const string source =
+			$"""
+			namespace NonBoxingUnions.Tests.GeneratorTests;
+
+			[NonBoxingUnion<int, string, double, System.IComparable, System.IFormattable>({Constants.EnableStrictTypeCheck} = true)]
 			partial struct MyUnion;
 			""";
 
@@ -86,7 +101,7 @@ internal class NonBoxingUnionGeneratorTests
 			$"""
 			namespace NonBoxingUnions.Tests.GeneratorTests;
 
-			[NonBoxingUnion({typeParams})]
+			[NonBoxingUnion({typeParams}, {Constants.EnableStrictTypeCheck} = true)]
 			public partial struct MyUnion;
 			
 			{dummyStructs}

@@ -9,7 +9,7 @@ internal readonly record struct TypeInfo(string FullyQualifiedName, string RawFu
 
 internal readonly record struct TypeNullabilityInfo(bool IsNullable, TypeInfo? UnderlyingType);
 
-internal readonly record struct FieldInfo(string FieldName, TypeInfo TypeInfo, TypeNullabilityInfo NullabilityInfo);
+internal readonly record struct FieldInfo(string FieldName, string EnumIdentifier, TypeInfo TypeInfo, TypeNullabilityInfo NullabilityInfo, EquatableArray<TypeInfo> AssignableTo);
 
 internal readonly record struct ConstructorParameter(string Name, string FullyQualifiedName, RefKind RefKind, bool IsParams);
 
