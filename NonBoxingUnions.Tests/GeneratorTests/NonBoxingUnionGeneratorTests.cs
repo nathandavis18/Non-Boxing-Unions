@@ -47,7 +47,7 @@ internal class NonBoxingUnionGeneratorTests
 			namespace NonBoxingUnions.Tests.GeneratorTests;
 
 			[NonBoxingUnion<int, string, double>]
-			partial struct MyUnion<T1, T2, T3, T4>
+			partial struct MyUnion<T1, T2, T3, T4, T5>
 				where T1 : struct
 				where T2 : class
 				where T3 : unmanaged
@@ -58,10 +58,11 @@ internal class NonBoxingUnionGeneratorTests
 			    public partial MyUnion(in T4? value);
 			    public partial MyUnion(T2? other);
 			    public partial MyUnion(in System.Collections.Generic.List<T4>? listVal);
+			    public partial MyUnion(T5 t5);
 			}
 			""";
 
-		await VerifyGenerator(source, "MyUnion{T1, T2, T3, T4}");
+		await VerifyGenerator(source, "MyUnion{T1, T2, T3, T4, T5}");
 	}
 
 	[Test]

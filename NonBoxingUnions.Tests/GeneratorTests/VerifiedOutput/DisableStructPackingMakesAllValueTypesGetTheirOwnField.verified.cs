@@ -104,38 +104,6 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 [global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "3.0.1")]
 file static class __Nbu__Converter
 {
-    public static bool TryConvertUnknownGeneric<TIn, TOut>(TIn value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output) =>
-        GenericConverter<TIn, TOut>.Convert(value, out output);
-    private static class GenericConverter<TIn, TOut>
-    {
-        private delegate bool ConvertHandler(TIn value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output);
-        private static readonly ConvertHandler Reader = CreateReader();
-        public static bool Convert(TIn value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output) =>
-            Reader(value, out output);
-        private static ConvertHandler CreateReader()
-        {
-            if (typeof(TIn) == typeof(TOut))
-                return SameType;
-
-            if (!typeof(TOut).IsValueType || !typeof(TIn).IsValueType)
-                return TryBoxedConversion;
-
-            if (global::System.Nullable.GetUnderlyingType(typeof(TIn)) == typeof(TOut))
-                return typeof(__Nbu__Converter)
-                    .GetMethod(nameof(TryUnwrapNullable), global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Static)!
-                    .MakeGenericMethod(typeof(TOut))
-                    .CreateDelegate<ConvertHandler>();
-
-            if (global::System.Nullable.GetUnderlyingType(typeof(TOut)) == typeof(TIn))
-                return typeof(__Nbu__Converter)
-                    .GetMethod(nameof(TryWrapNullable), global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Static)!
-                    .MakeGenericMethod(typeof(TIn))
-                    .CreateDelegate<ConvertHandler>();
-
-            return NoConversion;
-        }
-    }
-
     internal static bool TryUnwrapNullable<T>(T? value, out T output) where T : struct
     {
         if (value.HasValue)
@@ -151,18 +119,18 @@ file static class __Nbu__Converter
         output = value;
         return true;
     }
-    internal static bool TryUnwrapGenericNullable<T1, T2>(T1? value, out T2 output) where T1 : struct where T2 : struct
+    internal static bool TryUnwrapGenericNullable<T1, T2>(T1 value, out T2 output) where T2 : struct
     {
-        if (value.HasValue)
+        T2? tmp = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2?>(ref value);
+        if (tmp.HasValue)
         {
-            T1 tmp = value.Value;
-            output = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref tmp);
+            output = tmp.Value;
             return true;
         }
         output = default;
         return false;
     }
-    internal static bool TryWrapGenericNullable<T1, T2>(T1 value, out T2? output) where T1 : struct where T2 : struct
+    internal static bool TryWrapGenericNullable<T1, T2>(T1 value, out T2? output) where T2 : struct
     {
         T2 tmp = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref value);
         output = tmp;
@@ -186,6 +154,24 @@ file static class __Nbu__Converter
     }
     internal static bool NoConversion<T>([global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T? output)
     {
+        output = default;
+        return false;
+    }
+    private static bool GenericToStructWrapper<T1, T2>(T1 value, out T2 output) where T1 : struct
+    {
+        T1? tmp = value;
+        output = global::System.Runtime.CompilerServices.Unsafe.As<T1?, T2>(ref tmp);
+        return true;
+    }
+    private static bool GenericToStructUnwrapper<T1, T2>(T1? value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T2? output) where T1 : struct
+    {
+        if (value.HasValue)
+        {
+            T1 tmp = value.Value;
+            output = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref tmp)!;
+            return true;
+        }
+
         output = default;
         return false;
     }

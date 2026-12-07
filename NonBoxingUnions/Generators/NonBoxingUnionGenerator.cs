@@ -104,7 +104,7 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 			{
 				cb.AppendLine();
 				cb.AppendGeneratedCodeAttribute();
-				UnionMemberHelpers.WriteValueConverter(cb);
+				UnionMemberHelpers.WriteValueConverter(cb, source.Parameters.AsImmutableArray());
 			}
 			cb.AppendLine("#pragma warning restore CS0693");
 			cb.AppendLine("#pragma warning restore IL2091");

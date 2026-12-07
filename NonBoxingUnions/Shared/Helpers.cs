@@ -133,7 +133,8 @@ internal static class Helpers
 			typeSymbol.ToDisplayString(Format),
 			typeSymbol.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(Format),
 			type,
-			isUserDefined);
+			isUserDefined,
+			typeSymbol.IsSealed);
 	}
 
 	private static FieldInfo GetFieldInfo(ITypeSymbol typeSymbol, Compilation? compilation, bool isUserDefined, bool disableStructPacking, HashSet<string> existingNames, ref int fieldCount, ref int enumCount, bool extractNullable = true)
