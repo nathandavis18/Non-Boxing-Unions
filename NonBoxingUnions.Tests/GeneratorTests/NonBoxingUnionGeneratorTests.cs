@@ -66,7 +66,7 @@ internal class NonBoxingUnionGeneratorTests
 	}
 
 	[Test]
-	public async Task DisableStructPackingMakesAllValueTypesGetTheirOwnField()
+	public async Task EnableStructPackingPacksPackableValueTypes()
 	{
 		const string source =
 			$"""

@@ -82,6 +82,16 @@ ___
 
 ___
 
+# Benchmark Data
+
+This is some quick benchmark data, showcasing the difference between my union (methods marked with CustomUnionXXX) vs the built in union (methods marked with BuiltInUnion).
+This benchmark was calculated using unions with `int`, `double`, `float`, and `decimal`. For the generic unions, `decimal` was the generic parameter instead of being explicitly marked.
+You can see that my union is around 2.5x faster when all types are known to be value types or `EnableStrictTypeCheck` is enabled. Even with an unconstrained generic, my union still performs slightly better than the built in union in terms of speed.
+I am still working to optimize the unconstrained generic path, and while it won't get as low as when all types are known to be value types, I am hoping I can close that gap and extend the gap with the built in `union` types.
+
+
+___
+
 # Known Issues
 
 See the Issues tab for a list of all known issues. I will be tracking any issues as well as feature requests from that tab.

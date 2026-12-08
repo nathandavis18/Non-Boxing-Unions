@@ -133,7 +133,7 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 			$$"""
 			  namespace NonBoxingUnions.Tests;
 
-			  [NonBoxingUnion<int, char>({|{{NonBoxingUnionDiagnostics.RedundantDefaultRule.Id}}:DisableStructPacking = false|})]
+			  [NonBoxingUnion<int, char>({|{{NonBoxingUnionDiagnostics.RedundantDefaultRule.Id}}:{{Constants.EnableStructPacking}} = false|})]
 			  public partial struct MyUnion;
 			  """;
 

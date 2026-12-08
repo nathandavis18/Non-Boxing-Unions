@@ -10,10 +10,10 @@ namespace NonBoxingUnions.Tests.GeneratorTests;
 readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 {
     private readonly object? __nbu__refTypeField;
-    private readonly __Nbu__PackedStruct __nbu__packedField;
     private readonly int? __nbu__field1;
-    private readonly decimal __nbu__field2;
-    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy __nbu__field3;
+    private readonly double __nbu__field2;
+    private readonly decimal __nbu__field3;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy __nbu__field4;
     private readonly __Nbu__Tag __nbu__tag;
 
     public MyUnion(int? value)
@@ -29,17 +29,17 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
     public MyUnion(double value)
     {
         __nbu__tag = __Nbu__Tag.__Nbu__tag_id3;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__field2 = value;
     }
     public MyUnion(decimal value)
     {
         __nbu__tag = __Nbu__Tag.__Nbu__tag_id4;
-        __nbu__field2 = value;
+        __nbu__field3 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy value)
     {
         __nbu__tag = __Nbu__Tag.__Nbu__tag_id5;
-        __nbu__field3 = value;
+        __nbu__field4 = value;
     }
     public MyUnion(global::System.IComparable value)
     {
@@ -65,9 +65,9 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
     public object? Value => __nbu__tag switch
     {
         __Nbu__Tag.__Nbu__tag_id1 => __nbu__field1,
-        __Nbu__Tag.__Nbu__tag_id3 => __nbu__packedField.__nbu__packedField2,
-        __Nbu__Tag.__Nbu__tag_id4 => __nbu__field2,
-        __Nbu__Tag.__Nbu__tag_id5 => __nbu__field3,
+        __Nbu__Tag.__Nbu__tag_id3 => __nbu__field2,
+        __Nbu__Tag.__Nbu__tag_id4 => __nbu__field3,
+        __Nbu__Tag.__Nbu__tag_id5 => __nbu__field4,
         __Nbu__Tag.__Nbu__tag_id2 or __Nbu__Tag.__Nbu__tag_id6 or __Nbu__Tag.__Nbu__tag_id7 => __nbu__refTypeField,
         _ => null
     };
@@ -114,7 +114,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
     {
         if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id3)
         {
-            value = __nbu__packedField.__nbu__packedField2;
+            value = __nbu__field2;
             return true;
         }
 
@@ -133,7 +133,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
     {
         if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id4)
         {
-            value = __nbu__field2;
+            value = __nbu__field3;
             return true;
         }
 
@@ -152,7 +152,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
     {
         if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id5)
         {
-            value = __nbu__field3;
+            value = __nbu__field4;
             return true;
         }
 
@@ -179,8 +179,8 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
         {
             __Nbu__Tag.__Nbu__tag_id1 => __Nbu__Converter.TryBoxedConversion(__nbu__field1, out value),
             __Nbu__Tag.__Nbu__tag_id2 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
-            __Nbu__Tag.__Nbu__tag_id3 => __Nbu__Converter.TryBoxedConversion(__nbu__packedField.__nbu__packedField2, out value),
-            __Nbu__Tag.__Nbu__tag_id4 => __Nbu__Converter.TryBoxedConversion(__nbu__field2, out value),
+            __Nbu__Tag.__Nbu__tag_id3 => __Nbu__Converter.TryBoxedConversion(__nbu__field2, out value),
+            __Nbu__Tag.__Nbu__tag_id4 => __Nbu__Converter.TryBoxedConversion(__nbu__field3, out value),
             __Nbu__Tag.__Nbu__tag_id5 => __Nbu__Converter.NoConversion(out value),
             __Nbu__Tag.__Nbu__tag_id7 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
             _ => __Nbu__Converter.NoConversion(out value)
@@ -198,8 +198,8 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
         {
             __Nbu__Tag.__Nbu__tag_id1 => __Nbu__Converter.TryBoxedConversion(__nbu__field1, out value),
             __Nbu__Tag.__Nbu__tag_id2 => __Nbu__Converter.NoConversion(out value),
-            __Nbu__Tag.__Nbu__tag_id3 => __Nbu__Converter.TryBoxedConversion(__nbu__packedField.__nbu__packedField2, out value),
-            __Nbu__Tag.__Nbu__tag_id4 => __Nbu__Converter.TryBoxedConversion(__nbu__field2, out value),
+            __Nbu__Tag.__Nbu__tag_id3 => __Nbu__Converter.TryBoxedConversion(__nbu__field2, out value),
+            __Nbu__Tag.__Nbu__tag_id4 => __Nbu__Converter.TryBoxedConversion(__nbu__field3, out value),
             __Nbu__Tag.__Nbu__tag_id5 => __Nbu__Converter.NoConversion(out value),
             __Nbu__Tag.__Nbu__tag_id6 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
             _ => __Nbu__Converter.NoConversion(out value)
@@ -217,21 +217,12 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
         __Nbu__tag_id6,
         __Nbu__tag_id7
     }
-
-    [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit)]
-    private readonly struct __Nbu__PackedStruct
-    {
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly double __nbu__packedField2;
-
-        public __Nbu__PackedStruct(double value) => __nbu__packedField2 = value;
-    }
 }
 
 [global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "3.0.1")]
 file static class __Nbu__Converter
 {
-    internal static bool TryUnwrapNullable<T>(T? value, out T output) where T : struct
+    internal static bool TryUnwrap<T>(T? value, out T output) where T : struct
     {
         if (value.HasValue)
         {
@@ -241,12 +232,12 @@ file static class __Nbu__Converter
         output = default;
         return false;
     }
-    internal static bool TryWrapNullable<T>(T value, out T? output) where T : struct
+    internal static bool TryWrap<T>(T value, out T? output) where T : struct
     {
         output = value;
         return true;
     }
-    internal static bool TryUnwrapGenericNullable<T1, T2>(T1 value, out T2 output) where T2 : struct
+    internal static bool TryUnwrapGeneric<T1, T2>(T1 value, out T2 output) where T2 : struct
     {
         T2? tmp = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2?>(ref value);
         if (tmp.HasValue)
@@ -257,7 +248,7 @@ file static class __Nbu__Converter
         output = default;
         return false;
     }
-    internal static bool TryWrapGenericNullable<T1, T2>(T1 value, out T2? output) where T2 : struct
+    internal static bool TryWrapGeneric<T1, T2>(T1 value, out T2? output) where T2 : struct
     {
         T2 tmp = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref value);
         output = tmp;
@@ -279,18 +270,13 @@ file static class __Nbu__Converter
         output = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref value);
         return output is not null;
     }
-    internal static bool NoConversion<T>([global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T? output)
-    {
-        output = default;
-        return false;
-    }
-    private static bool GenericToStructWrapper<T1, T2>(T1 value, out T2 output) where T1 : struct
+    internal static bool TryWrapStructToGeneric<T1, T2>(T1 value, out T2 output) where T1 : struct
     {
         T1? tmp = value;
         output = global::System.Runtime.CompilerServices.Unsafe.As<T1?, T2>(ref tmp);
         return true;
     }
-    private static bool GenericToStructUnwrapper<T1, T2>(T1? value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T2? output) where T1 : struct
+    internal static bool TryUnwrapStructToGeneric<T1, T2>(T1? value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T2? output) where T1 : struct
     {
         if (value.HasValue)
         {
@@ -299,6 +285,11 @@ file static class __Nbu__Converter
             return true;
         }
 
+        output = default;
+        return false;
+    }
+    internal static bool NoConversion<T>([global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T? output)
+    {
         output = default;
         return false;
     }

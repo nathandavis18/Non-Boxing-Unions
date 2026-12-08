@@ -10,13 +10,14 @@ namespace NonBoxingUnions.Tests.GeneratorTests;
 readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 {
     private readonly object? __nbu__refTypeField;
-    private readonly __Nbu__PackedStruct __nbu__packedField;
+    private readonly int __nbu__field1;
+    private readonly double __nbu__field2;
     private readonly __Nbu__Tag __nbu__tag;
 
     public MyUnion(int value)
     {
         __nbu__tag = __Nbu__Tag.__Nbu__tag_id1;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__field1 = value;
     }
     public MyUnion(string value)
     {
@@ -26,7 +27,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
     public MyUnion(double value)
     {
         __nbu__tag = __Nbu__Tag.__Nbu__tag_id3;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__field2 = value;
     }
     public MyUnion(global::System.IComparable value)
     {
@@ -49,8 +50,8 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 
     public object? Value => __nbu__tag switch
     {
-        __Nbu__Tag.__Nbu__tag_id1 => __nbu__packedField.__nbu__packedField1,
-        __Nbu__Tag.__Nbu__tag_id3 => __nbu__packedField.__nbu__packedField2,
+        __Nbu__Tag.__Nbu__tag_id1 => __nbu__field1,
+        __Nbu__Tag.__Nbu__tag_id3 => __nbu__field2,
         __Nbu__Tag.__Nbu__tag_id2 or __Nbu__Tag.__Nbu__tag_id4 or __Nbu__Tag.__Nbu__tag_id5 => __nbu__refTypeField,
         _ => null
     };
@@ -59,7 +60,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
     {
         if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id1)
         {
-            value = __nbu__packedField.__nbu__packedField1;
+            value = __nbu__field1;
             return true;
         }
 
@@ -81,7 +82,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
     {
         if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id3)
         {
-            value = __nbu__packedField.__nbu__packedField2;
+            value = __nbu__field2;
             return true;
         }
 
@@ -119,17 +120,6 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
         __Nbu__tag_id3,
         __Nbu__tag_id4,
         __Nbu__tag_id5
-    }
-
-    [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit)]
-    private readonly struct __Nbu__PackedStruct
-    {
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly int __nbu__packedField1;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly double __nbu__packedField2;
-
-        public __Nbu__PackedStruct(int value) => __nbu__packedField1 = value;
-        public __Nbu__PackedStruct(double value) => __nbu__packedField2 = value;
     }
 }
 #pragma warning restore CS0693
