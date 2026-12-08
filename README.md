@@ -66,9 +66,9 @@ ___
 * **No External Dependencies:** The only dependency is that your consuming project targets .NET 11+
 * **Compiler Errors for malformed attributes:** If your `[NonBoxingUnion]` attribute is malformed a compiler error will be generated tagging the malformed union.
 * **Discriminated Tag Backing Size Growth:** If your union uses more than 255 types that require a discriminated field the backing size of the underlying tag structure grows with it, up to `int`.
-* **Unmanaged Value Type Packing When Non-Generic:** If your union is not enclosed within a generic type and is not itself a generic type all packable value types will be packed by default.
+* **Unmanaged Value Type Packing When Non-Generic:** If your union is not enclosed within a generic type and is not itself a generic type all packable value types can be packed by setting the `EnableStructPacking` option to `true`.
 	* This means if you have an `int`, `short`, `ushort`, `byte`, `sbyte`, and `char` the union will only be 8 bytes: 4 bytes for the int, 1 byte for a `byte`-sized tracking tag, and 3 bytes of padding.
-	* This can be disabled by setting the `DisableStructPacking` flag to `true`.
+	* For performance reasons, this option is disabled by default. If memory size matters more than speed you can enable this feature.
 * **Supports Generic Types:** You can define constructors using generic types. Doing so will automatically fill out the union with a field for the generic type, depending on its generic constraints:
 	* Unconstrained generic types and generic types constrained to `struct` or `unmanaged` get their own discriminated field to prevent boxing.
 	* Generic types constrained to `class` or wrapped in a reference type (such as `List<T>`) get assigned to the shared reference type field.
@@ -76,11 +76,9 @@ ___
 		* Invalid: `public MyUnion(T value) {}`, `public partial MyUnion(T value, T2 value2);`, `public MyUnion() {}`
 		* Valid: `public partial MyUnion(T value);`
 	* While non-generic types can also be defined using the constructor syntax, you should prefer using the attribute's generic or `params Type[]` syntax for defining known types. As such, an analyzer warning will be generated for constructors that define known types.
-* **Non-Boxing Conversion between `Nullable<T>` and `T`:** Uses (and reuses) a delegate when attempting to extract the current value type. 
-	* If the `out` type is a reference type a boxing conversion still must happen.
-	* If the `out` type is `Nullable<T>` and the input type is `T` the value is wrapped in a nullable and returned.
-	* If the `out` type is `T` and the input type is `Nullable<T>` the value is checked for null then assigned if `Nullable<T>.HasValue` is `true`.
-	* If the `out` type and the input type are both value types with no runtime relation (i.e. `double` and `int`) no conversion is made, and the delegate will immediately return `false`.
+* **Non-Boxing Conversion between `Nullable<T>` and `T`:** Uses (and reuses) a delegate when attempting to extract the current value type. Even value types passed in through an unconstrained generic avoid boxing when they are not being assigned to an interface type.
+* **Optionally enforce strict type matching:** Set the `EnableStrictTypeCheck` option to `true` to require the value extracted from the `TryGetValue` methods to have been the same type whose constructor/implicit conversion operator was called.
+	* This means if you have a union with `int` and `int?`, switching on `int` will only return `true` if the `int` constructor was called. If the `int?` constructor was called, you must extract the value via the `int?` variant. 
 
 ___
 

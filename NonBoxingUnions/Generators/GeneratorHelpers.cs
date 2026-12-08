@@ -39,7 +39,7 @@ internal static class GeneratorHelpers
 			    /// Consider benchmarking performance before disabling.
 			    /// </remarks>
 			    [global::System.ComponentModel.DefaultValue(false)]
-			    public bool {{Constants.DisableStructPacking}} { get; init; } = false;
+			    public bool {{Constants.EnableStructPacking}} { get; init; } = false;
 
 			    /// <summary>
 			    /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -82,7 +82,7 @@ internal static class GeneratorHelpers
 				    /// Consider benchmarking performance before disabling.
 				    /// </remarks>
 				    [global::System.ComponentModel.DefaultValue(false)]
-				    public bool {{Constants.DisableStructPacking}} { get; init; } = false;
+				    public bool {{Constants.EnableStructPacking}} { get; init; } = false;
 
 				    /// <summary>
 				    /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.

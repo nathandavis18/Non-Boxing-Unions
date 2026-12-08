@@ -16,7 +16,7 @@ internal static class Helpers
 		typeQualificationStyle: SymbolDisplayTypeQualificationStyle.NameAndContainingTypesAndNamespaces,
 		genericsOptions: SymbolDisplayGenericsOptions.None);
 
-	internal static TypeModel GetTypeModelForUnion(AttributeData attribute, INamedTypeSymbol typeSymbol, Compilation? compilation, bool disableStructPacking, bool enableStrictValueTypeMatching)
+	internal static TypeModel GetTypeModelForUnion(AttributeData attribute, INamedTypeSymbol typeSymbol, Compilation? compilation, bool enableStructPacking, bool enableStrictValueTypeMatching)
 	{
 		(ITypeSymbol, Location)[] types = [.. GetTypesFromAttributeData(attribute)];
 
@@ -72,16 +72,16 @@ internal static class Helpers
 				parameter.IsParams));
 		}
 
-		disableStructPacking |= ContainsOpenTypeParameter(typeSymbol);
+		enableStructPacking &= !ContainsOpenTypeParameter(typeSymbol);
 		HashSet<string> existingNames = [.. typeSymbol.GetMembers().Select(m => m.Name)];
 		int fieldCount = 1;
 		int enumCount = 1;
 
 		IEnumerable<FieldInfo> userFields = userFieldsInfo.Select(f => 
-			GetFieldInfo(f, compilation, true, disableStructPacking, existingNames, ref fieldCount, ref enumCount));
+			GetFieldInfo(f, compilation, true, enableStructPacking, existingNames, ref fieldCount, ref enumCount));
 
 		IEnumerable<FieldInfo> otherFields = types.Select(f =>
-			GetFieldInfo(f.Item1, compilation, false, disableStructPacking, existingNames, ref fieldCount, ref enumCount));
+			GetFieldInfo(f.Item1, compilation, false, enableStructPacking, existingNames, ref fieldCount, ref enumCount));
 
 		IEnumerable<FieldInfo> combinedFields = [.. userFields, .. otherFields];
 
@@ -126,9 +126,9 @@ internal static class Helpers
 		return false;
 	}
 
-	private static TypeInfo GetTypeInfo(ITypeSymbol typeSymbol, bool isUserDefined, bool disableStructPacking)
+	private static TypeInfo GetTypeInfo(ITypeSymbol typeSymbol, bool isUserDefined, bool enableStructPacking)
 	{
-		FieldType type = GetFieldType(typeSymbol, disableStructPacking);
+		FieldType type = GetFieldType(typeSymbol, enableStructPacking);
 		return new TypeInfo(
 			typeSymbol.ToDisplayString(Format),
 			typeSymbol.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(Format),
@@ -137,13 +137,13 @@ internal static class Helpers
 			typeSymbol.IsSealed);
 	}
 
-	private static FieldInfo GetFieldInfo(ITypeSymbol typeSymbol, Compilation? compilation, bool isUserDefined, bool disableStructPacking, HashSet<string> existingNames, ref int fieldCount, ref int enumCount, bool extractNullable = true)
+	private static FieldInfo GetFieldInfo(ITypeSymbol typeSymbol, Compilation? compilation, bool isUserDefined, bool enableStructPacking, HashSet<string> existingNames, ref int fieldCount, ref int enumCount, bool extractNullable = true)
 	{
-		TypeInfo typeInfo = GetTypeInfo(typeSymbol, isUserDefined, disableStructPacking);
+		TypeInfo typeInfo = GetTypeInfo(typeSymbol, isUserDefined, enableStructPacking);
 		bool canTypeBeNull = CanTypeBeNull(typeSymbol);
 		TypeNullabilityInfo nullabilityInfo = new(canTypeBeNull,
 			canTypeBeNull && typeSymbol.IsValueType ?
-			GetTypeInfo(((INamedTypeSymbol)typeSymbol).TypeArguments[0], isUserDefined, disableStructPacking)
+			GetTypeInfo(((INamedTypeSymbol)typeSymbol).TypeArguments[0], isUserDefined, enableStructPacking)
 			: null);
 
 		List<TypeInfo> assignableTo = [];
@@ -152,18 +152,18 @@ internal static class Helpers
 			if (extractNullable && typeInfo.Type.HasValueTypeConstraint && typeSymbol.OriginalDefinition.SpecialType != SpecialType.System_Nullable_T)
 			{
 				INamedTypeSymbol nullableDef = compilation.GetSpecialType(SpecialType.System_Nullable_T);
-				assignableTo.Add(GetTypeInfo(nullableDef.Construct(typeSymbol), isUserDefined, disableStructPacking));
+				assignableTo.Add(GetTypeInfo(nullableDef.Construct(typeSymbol), isUserDefined, enableStructPacking));
 			}
 			else if (typeSymbol.OriginalDefinition.SpecialType is SpecialType.System_Nullable_T)
 			{
 				ITypeSymbol underlyingType = ((INamedTypeSymbol)typeSymbol).TypeArguments[0];
 				int tmp = 0;
-				assignableTo.AddRange(GetFieldInfo(underlyingType, compilation, isUserDefined, disableStructPacking, existingNames, ref tmp, ref tmp, false).AssignableTo);
+				assignableTo.AddRange(GetFieldInfo(underlyingType, compilation, isUserDefined, enableStructPacking, existingNames, ref tmp, ref tmp, false).AssignableTo);
 			}
 			foreach (ITypeSymbol @interface in typeSymbol.AllInterfaces)
-				assignableTo.Add(GetTypeInfo(@interface, isUserDefined, disableStructPacking));
+				assignableTo.Add(GetTypeInfo(@interface, isUserDefined, enableStructPacking));
 			for (ITypeSymbol? current = typeSymbol.BaseType; current is not null; current = current.BaseType)
-				assignableTo.Add(GetTypeInfo(current, isUserDefined, disableStructPacking));
+				assignableTo.Add(GetTypeInfo(current, isUserDefined, enableStructPacking));
 		}
 
 		return new FieldInfo(
@@ -238,7 +238,7 @@ internal static class Helpers
 			.OfType<BaseTypeDeclarationSyntax>()
 			.Any(s => s.Modifiers.Any(SyntaxKind.PartialKeyword));
 
-	private static FieldType GetFieldType(ITypeSymbol symbol, bool disableStructPacking)
+	private static FieldType GetFieldType(ITypeSymbol symbol, bool enableStructPacking)
 	{
 		if (symbol is ITypeParameterSymbol genericType)
 		{
@@ -257,7 +257,7 @@ internal static class Helpers
 
 		if (!symbol.IsValueType)
 			return symbol.TypeKind is TypeKind.Interface ? FieldType.Interface : FieldType.Class;
-		if (disableStructPacking)
+		if (!enableStructPacking)
 			return FieldType.Struct;
 		return IsTypeSafeToPack(symbol, []) ? FieldType.Unmanaged : FieldType.Struct;
 	}

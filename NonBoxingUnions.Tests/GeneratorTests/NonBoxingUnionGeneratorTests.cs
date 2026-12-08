@@ -72,7 +72,7 @@ internal class NonBoxingUnionGeneratorTests
 			$"""
 			namespace NonBoxingUnions.Tests.GeneratorTests;
 
-			[NonBoxingUnion<int, string, double>({Constants.DisableStructPacking} = true)]
+			[NonBoxingUnion<int, string, double>({Constants.EnableStructPacking} = true)]
 			partial struct MyUnion;
 			""";
 
