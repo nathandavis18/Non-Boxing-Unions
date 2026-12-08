@@ -22,8 +22,6 @@ if (union.TryGetValue(out int i))
 	return i;
 ```
 
-___
-
 # A Quick Example
 
 This package will generate 17 attributes:
@@ -57,7 +55,6 @@ partial struct MyUnion<T>
 
 Note that if you declare a non boxing union as an enclosed type, the enclosing type must also be partial. If the enclosing type is also an enclosed type, its enclosing type must be partial, etc. etc.
 
-___
 
 # Full Feature Set
 
@@ -80,7 +77,6 @@ ___
 * **Optionally enforce strict type matching:** Set the `EnableStrictTypeCheck` option to `true` to require the value extracted from the `TryGetValue` methods to have been the same type whose constructor/implicit conversion operator was called.
 	* This means if you have a union with `int` and `int?`, switching on `int` will only return `true` if the `int` constructor was called. If the `int?` constructor was called, you must extract the value via the `int?` variant. 
 
-___
 
 # Benchmark Data
 
@@ -89,8 +85,8 @@ This benchmark was calculated using unions with `int`, `double`, `float`, and `d
 You can see that my union is around 2.5x faster when all types are known to be value types or `EnableStrictTypeCheck` is enabled. Even with an unconstrained generic, my union still performs slightly better than the built in union in terms of speed.
 I am still working to optimize the unconstrained generic path, and while it won't get as low as when all types are known to be value types, I am hoping I can close that gap and extend the gap with the built in `union` types.
 
+<img width="1880" height="397" alt="Screenshot 2026-12-08 004229" src="https://github.com/user-attachments/assets/c85cdbb8-f00b-423c-adc7-06bfdb38ac1c" />
 
-___
 
 # Known Issues
 
