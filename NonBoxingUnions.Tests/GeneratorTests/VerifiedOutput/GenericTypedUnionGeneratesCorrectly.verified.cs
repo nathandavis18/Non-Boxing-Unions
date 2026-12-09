@@ -106,12 +106,12 @@ readonly partial struct MyUnion<T1, T2, T3, T4, T5> : global::System.Runtime.Com
 
         return __nbu__tag switch
         {
-            __Nbu__Tag.__Nbu__tag_id2 => __Nbu__Converter.TryUnwrap(__nbu__field2, out value),
+            __Nbu__Tag.__Nbu__tag_id2 => __Nbu__Converter.TryUnwrapNullable(__nbu__field2, out value),
             __Nbu__Tag.__Nbu__tag_id3 => typeof(T1) == typeof(T3) ? __Nbu__Converter.SameType(__nbu__field3, out value) : __Nbu__Converter.NoConversion(out value),
-            __Nbu__Tag.__Nbu__tag_id4 => typeof(T4).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field4, out value) : typeof(T4) == typeof(T1) ? __Nbu__Converter.SameType(__nbu__field4, out value) : typeof(T4) == typeof(T1?) ? __Nbu__Converter.TryUnwrapGeneric(__nbu__field4, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id4 => __Nbu__Converter.TryConvertGenericToStruct(__nbu__field4, out value),
             __Nbu__Tag.__Nbu__tag_id5 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
             __Nbu__Tag.__Nbu__tag_id6 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
-            __Nbu__Tag.__Nbu__tag_id7 => typeof(T5).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field5, out value) : typeof(T5) == typeof(T1) ? __Nbu__Converter.SameType(__nbu__field5, out value) : typeof(T5) == typeof(T1?) ? __Nbu__Converter.TryUnwrapGeneric(__nbu__field5, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id7 => __Nbu__Converter.TryConvertGenericToStruct(__nbu__field5, out value),
             __Nbu__Tag.__Nbu__tag_id8 => typeof(T1) == typeof(int) ? __Nbu__Converter.SameType(__nbu__field6, out value) : __Nbu__Converter.NoConversion(out value),
             __Nbu__Tag.__Nbu__tag_id9 => __Nbu__Converter.NoConversion(out value),
             __Nbu__Tag.__Nbu__tag_id10 => typeof(T1) == typeof(double) ? __Nbu__Converter.SameType(__nbu__field7, out value) : __Nbu__Converter.NoConversion(out value),
@@ -128,15 +128,15 @@ readonly partial struct MyUnion<T1, T2, T3, T4, T5> : global::System.Runtime.Com
 
         return __nbu__tag switch
         {
-            __Nbu__Tag.__Nbu__tag_id1 => __Nbu__Converter.TryWrap(__nbu__field1, out value),
-            __Nbu__Tag.__Nbu__tag_id3 => global::System.Nullable.GetUnderlyingType(typeof(T1?)) == typeof(T3) ? __Nbu__Converter.TryWrapGeneric(__nbu__field3, out value) : __Nbu__Converter.NoConversion(out value),
-            __Nbu__Tag.__Nbu__tag_id4 => typeof(T4).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field4, out value) : typeof(T4) == typeof(T1?) ? __Nbu__Converter.SameType(__nbu__field4, out value) : typeof(T4) == typeof(T1) ? __Nbu__Converter.TryWrapGeneric(__nbu__field4, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id1 => __Nbu__Converter.TryWrapNullable(__nbu__field1, out value),
+            __Nbu__Tag.__Nbu__tag_id3 => global::System.Nullable.GetUnderlyingType(typeof(T1?)) == typeof(T3) ? __Nbu__Converter.TryWrapGenericNullable(__nbu__field3, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id4 => __Nbu__Converter.TryConvertGenericToStruct(__nbu__field4, out value),
             __Nbu__Tag.__Nbu__tag_id5 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
             __Nbu__Tag.__Nbu__tag_id6 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
-            __Nbu__Tag.__Nbu__tag_id7 => typeof(T5).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field5, out value) : typeof(T5) == typeof(T1?) ? __Nbu__Converter.SameType(__nbu__field5, out value) : typeof(T5) == typeof(T1) ? __Nbu__Converter.TryWrapGeneric(__nbu__field5, out value) : __Nbu__Converter.NoConversion(out value),
-            __Nbu__Tag.__Nbu__tag_id8 => global::System.Nullable.GetUnderlyingType(typeof(T1?)) == typeof(int) ? __Nbu__Converter.TryWrapGeneric(__nbu__field6, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id7 => __Nbu__Converter.TryConvertGenericToStruct(__nbu__field5, out value),
+            __Nbu__Tag.__Nbu__tag_id8 => global::System.Nullable.GetUnderlyingType(typeof(T1?)) == typeof(int) ? __Nbu__Converter.TryWrapGenericNullable(__nbu__field6, out value) : __Nbu__Converter.NoConversion(out value),
             __Nbu__Tag.__Nbu__tag_id9 => __Nbu__Converter.NoConversion(out value),
-            __Nbu__Tag.__Nbu__tag_id10 => global::System.Nullable.GetUnderlyingType(typeof(T1?)) == typeof(double) ? __Nbu__Converter.TryWrapGeneric(__nbu__field7, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id10 => global::System.Nullable.GetUnderlyingType(typeof(T1?)) == typeof(double) ? __Nbu__Converter.TryWrapGenericNullable(__nbu__field7, out value) : __Nbu__Converter.NoConversion(out value),
             _ => __Nbu__Converter.NoConversion(out value)
         };
     }
@@ -151,11 +151,11 @@ readonly partial struct MyUnion<T1, T2, T3, T4, T5> : global::System.Runtime.Com
         return __nbu__tag switch
         {
             __Nbu__Tag.__Nbu__tag_id1 => typeof(T3) == typeof(T1) ? __Nbu__Converter.SameType(__nbu__field1, out value) : __Nbu__Converter.NoConversion(out value),
-            __Nbu__Tag.__Nbu__tag_id2 => typeof(T3) == global::System.Nullable.GetUnderlyingType(typeof(T1?)) ? __Nbu__Converter.TryUnwrapGeneric(__nbu__field2, out value) : __Nbu__Converter.NoConversion(out value),
-            __Nbu__Tag.__Nbu__tag_id4 => typeof(T4).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field4, out value) : typeof(T4) == typeof(T3) ? __Nbu__Converter.SameType(__nbu__field4, out value) : typeof(T4) == typeof(T3?) ? __Nbu__Converter.TryUnwrapGeneric(__nbu__field4, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id2 => typeof(T3) == global::System.Nullable.GetUnderlyingType(typeof(T1?)) ? __Nbu__Converter.TryUnwrapGenericNullable(__nbu__field2, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id4 => __Nbu__Converter.TryConvertGenericToStruct(__nbu__field4, out value),
             __Nbu__Tag.__Nbu__tag_id5 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
             __Nbu__Tag.__Nbu__tag_id6 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
-            __Nbu__Tag.__Nbu__tag_id7 => typeof(T5).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field5, out value) : typeof(T5) == typeof(T3) ? __Nbu__Converter.SameType(__nbu__field5, out value) : typeof(T5) == typeof(T3?) ? __Nbu__Converter.TryUnwrapGeneric(__nbu__field5, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id7 => __Nbu__Converter.TryConvertGenericToStruct(__nbu__field5, out value),
             __Nbu__Tag.__Nbu__tag_id8 => typeof(T3) == typeof(int) ? __Nbu__Converter.SameType(__nbu__field6, out value) : __Nbu__Converter.NoConversion(out value),
             __Nbu__Tag.__Nbu__tag_id9 => __Nbu__Converter.NoConversion(out value),
             __Nbu__Tag.__Nbu__tag_id10 => typeof(T3) == typeof(double) ? __Nbu__Converter.SameType(__nbu__field7, out value) : __Nbu__Converter.NoConversion(out value),
@@ -172,15 +172,15 @@ readonly partial struct MyUnion<T1, T2, T3, T4, T5> : global::System.Runtime.Com
 
         return __nbu__tag switch
         {
-            __Nbu__Tag.__Nbu__tag_id1 => typeof(T4).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field1, out value) : typeof(T4) == typeof(T1) ? __Nbu__Converter.SameType(__nbu__field1, out value) : typeof(T4) == typeof(T1?) ? __Nbu__Converter.TryWrapStructToGeneric(__nbu__field1, out value) : __Nbu__Converter.NoConversion(out value),
-            __Nbu__Tag.__Nbu__tag_id2 => typeof(T4).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field2, out value) : typeof(T4) == typeof(T1?) ? __Nbu__Converter.SameType(__nbu__field2, out value) : typeof(T4) == typeof(T1) ? __Nbu__Converter.TryUnwrapStructToGeneric(__nbu__field2, out value) : __Nbu__Converter.NoConversion(out value),
-            __Nbu__Tag.__Nbu__tag_id3 => typeof(T4).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field3, out value) : typeof(T4) == typeof(T3) ? __Nbu__Converter.SameType(__nbu__field3, out value) : typeof(T4) == typeof(T3?) ? __Nbu__Converter.TryWrapStructToGeneric(__nbu__field3, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id1 => __Nbu__Converter.TryConvertStructToGeneric(__nbu__field1, out value),
+            __Nbu__Tag.__Nbu__tag_id2 => __Nbu__Converter.TryConvertStructToGeneric(__nbu__field2, out value),
+            __Nbu__Tag.__Nbu__tag_id3 => __Nbu__Converter.TryConvertStructToGeneric(__nbu__field3, out value),
             __Nbu__Tag.__Nbu__tag_id5 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
             __Nbu__Tag.__Nbu__tag_id6 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
             __Nbu__Tag.__Nbu__tag_id7 => __Nbu__Converter.TryConvertUnknownGeneric(__nbu__field5, out value),
-            __Nbu__Tag.__Nbu__tag_id8 => typeof(T4).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field6, out value) : typeof(T4) == typeof(int) ? __Nbu__Converter.SameType(__nbu__field6, out value) : typeof(T4) == typeof(int?) ? __Nbu__Converter.TryWrapStructToGeneric(__nbu__field6, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id8 => __Nbu__Converter.TryConvertStructToGeneric(__nbu__field6, out value),
             __Nbu__Tag.__Nbu__tag_id9 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
-            __Nbu__Tag.__Nbu__tag_id10 => typeof(T4).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field7, out value) : typeof(T4) == typeof(double) ? __Nbu__Converter.SameType(__nbu__field7, out value) : typeof(T4) == typeof(double?) ? __Nbu__Converter.TryWrapStructToGeneric(__nbu__field7, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id10 => __Nbu__Converter.TryConvertStructToGeneric(__nbu__field7, out value),
             _ => __Nbu__Converter.NoConversion(out value)
         };
     }
@@ -238,15 +238,15 @@ readonly partial struct MyUnion<T1, T2, T3, T4, T5> : global::System.Runtime.Com
 
         return __nbu__tag switch
         {
-            __Nbu__Tag.__Nbu__tag_id1 => typeof(T5).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field1, out value) : typeof(T5) == typeof(T1) ? __Nbu__Converter.SameType(__nbu__field1, out value) : typeof(T5) == typeof(T1?) ? __Nbu__Converter.TryWrapStructToGeneric(__nbu__field1, out value) : __Nbu__Converter.NoConversion(out value),
-            __Nbu__Tag.__Nbu__tag_id2 => typeof(T5).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field2, out value) : typeof(T5) == typeof(T1?) ? __Nbu__Converter.SameType(__nbu__field2, out value) : typeof(T5) == typeof(T1) ? __Nbu__Converter.TryUnwrapStructToGeneric(__nbu__field2, out value) : __Nbu__Converter.NoConversion(out value),
-            __Nbu__Tag.__Nbu__tag_id3 => typeof(T5).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field3, out value) : typeof(T5) == typeof(T3) ? __Nbu__Converter.SameType(__nbu__field3, out value) : typeof(T5) == typeof(T3?) ? __Nbu__Converter.TryWrapStructToGeneric(__nbu__field3, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id1 => __Nbu__Converter.TryConvertStructToGeneric(__nbu__field1, out value),
+            __Nbu__Tag.__Nbu__tag_id2 => __Nbu__Converter.TryConvertStructToGeneric(__nbu__field2, out value),
+            __Nbu__Tag.__Nbu__tag_id3 => __Nbu__Converter.TryConvertStructToGeneric(__nbu__field3, out value),
             __Nbu__Tag.__Nbu__tag_id4 => __Nbu__Converter.TryConvertUnknownGeneric(__nbu__field4, out value),
             __Nbu__Tag.__Nbu__tag_id5 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
             __Nbu__Tag.__Nbu__tag_id6 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
-            __Nbu__Tag.__Nbu__tag_id8 => typeof(T5).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field6, out value) : typeof(T5) == typeof(int) ? __Nbu__Converter.SameType(__nbu__field6, out value) : typeof(T5) == typeof(int?) ? __Nbu__Converter.TryWrapStructToGeneric(__nbu__field6, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id8 => __Nbu__Converter.TryConvertStructToGeneric(__nbu__field6, out value),
             __Nbu__Tag.__Nbu__tag_id9 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
-            __Nbu__Tag.__Nbu__tag_id10 => typeof(T5).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field7, out value) : typeof(T5) == typeof(double) ? __Nbu__Converter.SameType(__nbu__field7, out value) : typeof(T5) == typeof(double?) ? __Nbu__Converter.TryWrapStructToGeneric(__nbu__field7, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id10 => __Nbu__Converter.TryConvertStructToGeneric(__nbu__field7, out value),
             _ => __Nbu__Converter.NoConversion(out value)
         };
     }
@@ -261,12 +261,12 @@ readonly partial struct MyUnion<T1, T2, T3, T4, T5> : global::System.Runtime.Com
         return __nbu__tag switch
         {
             __Nbu__Tag.__Nbu__tag_id1 => typeof(int) == typeof(T1) ? __Nbu__Converter.SameType(__nbu__field1, out value) : __Nbu__Converter.NoConversion(out value),
-            __Nbu__Tag.__Nbu__tag_id2 => typeof(int) == global::System.Nullable.GetUnderlyingType(typeof(T1?)) ? __Nbu__Converter.TryUnwrapGeneric(__nbu__field2, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id2 => typeof(int) == global::System.Nullable.GetUnderlyingType(typeof(T1?)) ? __Nbu__Converter.TryUnwrapGenericNullable(__nbu__field2, out value) : __Nbu__Converter.NoConversion(out value),
             __Nbu__Tag.__Nbu__tag_id3 => typeof(int) == typeof(T3) ? __Nbu__Converter.SameType(__nbu__field3, out value) : __Nbu__Converter.NoConversion(out value),
-            __Nbu__Tag.__Nbu__tag_id4 => typeof(T4).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field4, out value) : typeof(T4) == typeof(int) ? __Nbu__Converter.SameType(__nbu__field4, out value) : typeof(T4) == typeof(int?) ? __Nbu__Converter.TryUnwrapGeneric(__nbu__field4, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id4 => __Nbu__Converter.TryConvertGenericToStruct(__nbu__field4, out value),
             __Nbu__Tag.__Nbu__tag_id5 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
             __Nbu__Tag.__Nbu__tag_id6 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
-            __Nbu__Tag.__Nbu__tag_id7 => typeof(T5).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field5, out value) : typeof(T5) == typeof(int) ? __Nbu__Converter.SameType(__nbu__field5, out value) : typeof(T5) == typeof(int?) ? __Nbu__Converter.TryUnwrapGeneric(__nbu__field5, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id7 => __Nbu__Converter.TryConvertGenericToStruct(__nbu__field5, out value),
             __Nbu__Tag.__Nbu__tag_id9 => __Nbu__Converter.NoConversion(out value),
             __Nbu__Tag.__Nbu__tag_id10 => __Nbu__Converter.NoConversion(out value),
             _ => __Nbu__Converter.NoConversion(out value)
@@ -305,12 +305,12 @@ readonly partial struct MyUnion<T1, T2, T3, T4, T5> : global::System.Runtime.Com
         return __nbu__tag switch
         {
             __Nbu__Tag.__Nbu__tag_id1 => typeof(double) == typeof(T1) ? __Nbu__Converter.SameType(__nbu__field1, out value) : __Nbu__Converter.NoConversion(out value),
-            __Nbu__Tag.__Nbu__tag_id2 => typeof(double) == global::System.Nullable.GetUnderlyingType(typeof(T1?)) ? __Nbu__Converter.TryUnwrapGeneric(__nbu__field2, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id2 => typeof(double) == global::System.Nullable.GetUnderlyingType(typeof(T1?)) ? __Nbu__Converter.TryUnwrapGenericNullable(__nbu__field2, out value) : __Nbu__Converter.NoConversion(out value),
             __Nbu__Tag.__Nbu__tag_id3 => typeof(double) == typeof(T3) ? __Nbu__Converter.SameType(__nbu__field3, out value) : __Nbu__Converter.NoConversion(out value),
-            __Nbu__Tag.__Nbu__tag_id4 => typeof(T4).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field4, out value) : typeof(T4) == typeof(double) ? __Nbu__Converter.SameType(__nbu__field4, out value) : typeof(T4) == typeof(double?) ? __Nbu__Converter.TryUnwrapGeneric(__nbu__field4, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id4 => __Nbu__Converter.TryConvertGenericToStruct(__nbu__field4, out value),
             __Nbu__Tag.__Nbu__tag_id5 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
             __Nbu__Tag.__Nbu__tag_id6 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
-            __Nbu__Tag.__Nbu__tag_id7 => typeof(T5).IsInterface ? __Nbu__Converter.TryBoxedConversion(__nbu__field5, out value) : typeof(T5) == typeof(double) ? __Nbu__Converter.SameType(__nbu__field5, out value) : typeof(T5) == typeof(double?) ? __Nbu__Converter.TryUnwrapGeneric(__nbu__field5, out value) : __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id7 => __Nbu__Converter.TryConvertGenericToStruct(__nbu__field5, out value),
             __Nbu__Tag.__Nbu__tag_id8 => __Nbu__Converter.NoConversion(out value),
             __Nbu__Tag.__Nbu__tag_id9 => __Nbu__Converter.NoConversion(out value),
             _ => __Nbu__Converter.NoConversion(out value)
@@ -338,6 +338,74 @@ file static class __Nbu__Converter
 {
     public static bool TryConvertUnknownGeneric<TIn, TOut>(TIn value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output) =>
         GenericConverter<TIn, TOut>.Convert(value, out output);
+    public static bool TryConvertGenericToStruct<TIn, TOut>(TIn value, out TOut output) where TOut : struct =>
+        GenericToStructConverter<TIn, TOut>.Convert(value, out output);
+    public static bool TryConvertGenericToStruct<TIn, TOut>(TIn value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output) where TOut : struct =>
+        GenericToStructConverter<TIn, TOut>.Convert(value, out output);
+    public static bool TryConvertStructToGeneric<TIn, TOut>(TIn value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output) where TIn : struct =>
+        StructToGenericConverter<TIn, TOut>.Convert(value, out output);
+    public static bool TryConvertStructToGeneric<TIn, TOut>(TIn? value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output) where TIn : struct =>
+        StructToGenericConverter<TIn, TOut>.Convert(value, out output);
+    private static class GenericToStructConverter<TIn, TOut> where TOut : struct
+    {
+        public static bool Convert(TIn value, out TOut output)
+        {
+            if (typeof(TIn) == typeof(TOut))
+                return SameType(value, out output);
+
+            if (!typeof(TIn).IsValueType && typeof(TIn).IsInterface)
+                return TryBoxedConversion(value, out output);
+
+            if (global::System.Nullable.GetUnderlyingType(typeof(TIn)) == typeof(TOut))
+                return TryUnwrapGenericNullable(value, out output);
+
+            return NoConversion(out output);
+        }
+        public static bool Convert(TIn value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output)
+        {
+            if (typeof(TIn) == typeof(TOut))
+                return SameType(value, out output);
+
+            if (!typeof(TIn).IsValueType && typeof(TIn).IsInterface)
+                return TryBoxedConversion(value, out output);
+
+            if (global::System.Nullable.GetUnderlyingType(typeof(TOut)) == typeof(TIn))
+                return TryWrapGenericNullable(value, out output);
+
+            return NoConversion(out output);
+        }
+    }
+
+    private static class StructToGenericConverter<TIn, TOut> where TIn : struct
+    {
+        public static bool Convert(TIn value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output)
+        {
+            if (typeof(TIn) == typeof(TOut))
+                return SameType(value, out output);
+
+            if (!typeof(TIn).IsValueType && typeof(TIn).IsInterface)
+                return TryBoxedConversion(value, out output);
+
+            if (global::System.Nullable.GetUnderlyingType(typeof(TOut)) == typeof(TIn))
+                return GenericToStructWrapper(value, out output);
+
+            return NoConversion(out output);
+        }
+        public static bool Convert(TIn? value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output)
+        {
+            if (typeof(TIn) == typeof(TOut))
+                return SameType(value, out output);
+
+            if (!typeof(TIn).IsValueType && typeof(TIn).IsInterface)
+                return TryBoxedConversion(value, out output);
+
+            if (global::System.Nullable.GetUnderlyingType(typeof(TIn)) == typeof(TOut))
+                return GenericToStructUnwrapper(value, out output);
+
+            return NoConversion(out output);
+        }
+    }
+
     private static class GenericConverter<TIn, TOut>
     {
         private delegate bool ConvertHandler(TIn value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output);
@@ -354,13 +422,13 @@ file static class __Nbu__Converter
 
             if (global::System.Nullable.GetUnderlyingType(typeof(TIn)) == typeof(TOut))
                 return typeof(__Nbu__Converter)
-                    .GetMethod(nameof(TryUnwrap), global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Static)!
+                    .GetMethod(nameof(TryUnwrapNullable), global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Static)!
                     .MakeGenericMethod(typeof(TOut))
                     .CreateDelegate<ConvertHandler>();
 
             if (global::System.Nullable.GetUnderlyingType(typeof(TOut)) == typeof(TIn))
                 return typeof(__Nbu__Converter)
-                    .GetMethod(nameof(TryWrap), global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Static)!
+                    .GetMethod(nameof(TryWrapNullable), global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Static)!
                     .MakeGenericMethod(typeof(TIn))
                     .CreateDelegate<ConvertHandler>();
 
@@ -368,7 +436,7 @@ file static class __Nbu__Converter
         }
     }
 
-    internal static bool TryUnwrap<T>(T? value, out T output) where T : struct
+    internal static bool TryUnwrapNullable<T>(T? value, out T output) where T : struct
     {
         if (value.HasValue)
         {
@@ -378,12 +446,12 @@ file static class __Nbu__Converter
         output = default;
         return false;
     }
-    internal static bool TryWrap<T>(T value, out T? output) where T : struct
+    internal static bool TryWrapNullable<T>(T value, out T? output) where T : struct
     {
         output = value;
         return true;
     }
-    internal static bool TryUnwrapGeneric<T1, T2>(T1 value, out T2 output) where T2 : struct
+    internal static bool TryUnwrapGenericNullable<T1, T2>(T1 value, out T2 output) where T2 : struct
     {
         T2? tmp = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2?>(ref value);
         if (tmp.HasValue)
@@ -394,7 +462,7 @@ file static class __Nbu__Converter
         output = default;
         return false;
     }
-    internal static bool TryWrapGeneric<T1, T2>(T1 value, out T2? output) where T2 : struct
+    internal static bool TryWrapGenericNullable<T1, T2>(T1 value, out T2? output) where T2 : struct
     {
         T2 tmp = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref value);
         output = tmp;
@@ -416,13 +484,18 @@ file static class __Nbu__Converter
         output = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref value);
         return output is not null;
     }
-    internal static bool TryWrapStructToGeneric<T1, T2>(T1 value, out T2 output) where T1 : struct
+    internal static bool NoConversion<T>([global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T? output)
+    {
+        output = default;
+        return false;
+    }
+    private static bool GenericToStructWrapper<T1, T2>(T1 value, out T2 output) where T1 : struct
     {
         T1? tmp = value;
         output = global::System.Runtime.CompilerServices.Unsafe.As<T1?, T2>(ref tmp);
         return true;
     }
-    internal static bool TryUnwrapStructToGeneric<T1, T2>(T1? value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T2? output) where T1 : struct
+    private static bool GenericToStructUnwrapper<T1, T2>(T1? value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T2? output) where T1 : struct
     {
         if (value.HasValue)
         {
@@ -431,11 +504,6 @@ file static class __Nbu__Converter
             return true;
         }
 
-        output = default;
-        return false;
-    }
-    internal static bool NoConversion<T>([global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T? output)
-    {
         output = default;
         return false;
     }

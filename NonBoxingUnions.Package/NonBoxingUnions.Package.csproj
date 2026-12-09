@@ -14,7 +14,7 @@
 
   <PropertyGroup>
     <PackageId>NonBoxingUnions.Generator</PackageId>
-    <Version>3.1.0-preview.3</Version>
+    <Version>3.1.0-preview.2</Version>
     <Authors>Nathan Davis</Authors>
     <Description>A source generator for creating non-boxing unions</Description>
     <Copyright>Copyright © 2026 Nathan Davis</Copyright>

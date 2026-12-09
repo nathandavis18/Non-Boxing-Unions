@@ -31,13 +31,12 @@ internal static class GeneratorHelpers
 			internal sealed class {{Constants.AttributeName}}(params global::System.Type[] _) : global::System.Attribute
 			{
 			    /// <summary>
-			    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-			    /// enclosed in a generic type, and is also not itself a generic type.
+			    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
 			    /// Defaults to <see langword="false"/>.
 			    /// </summary>
 			    /// <remarks>
-			    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-			    /// Use wisely, and only when absolutely necessary.
+			    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+			    /// Consider benchmarking performance before disabling.
 			    /// </remarks>
 			    [global::System.ComponentModel.DefaultValue(false)]
 			    public bool {{Constants.EnableStructPacking}} { get; init; } = false;
@@ -75,13 +74,12 @@ internal static class GeneratorHelpers
 				internal sealed class {{Constants.AttributeName}}<{{typeParams}}> : global::System.Attribute
 				{
 				    /// <summary>
-				    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-				    /// enclosed in a generic type, and is also not itself a generic type.
+				    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
 				    /// Defaults to <see langword="false"/>.
 				    /// </summary>
 				    /// <remarks>
-				    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-				    /// Use wisely, and only when absolutely necessary.
+				    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+				    /// Consider benchmarking performance before disabling.
 				    /// </remarks>
 				    [global::System.ComponentModel.DefaultValue(false)]
 				    public bool {{Constants.EnableStructPacking}} { get; init; } = false;

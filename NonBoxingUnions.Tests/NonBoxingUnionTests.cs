@@ -331,10 +331,10 @@ public partial class NonBoxingUnionTests
 	[NonBoxingUnion(typeof(int), typeof(float), typeof(double))]
 	private partial struct ParamsUnion;
 
-	[NonBoxingUnion<int, byte, char, short, sbyte, ushort>(EnableStructPacking = true)]
+	[NonBoxingUnion<int, byte, char, short, sbyte, ushort>]
 	private partial struct PackingTest;
 
-	[NonBoxingUnion<int, byte, char, short, sbyte, ushort, string, List<int>, char[]>(EnableStructPacking = true)]
+	[NonBoxingUnion<int, byte, char, short, sbyte, ushort, string, List<int>, char[]>]
 	private partial struct PackingWithReferenceTypeTest;
 
 	[NonBoxingUnion<int, ITest1, ITest2, Test>]

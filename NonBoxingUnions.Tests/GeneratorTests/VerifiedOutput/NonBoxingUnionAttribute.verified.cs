@@ -14,16 +14,15 @@ namespace NonBoxingUnions;
 internal sealed class NonBoxingUnionAttribute(params global::System.Type[] _) : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -48,16 +47,15 @@ internal sealed class NonBoxingUnionAttribute(params global::System.Type[] _) : 
 internal sealed class NonBoxingUnionAttribute<T1> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -81,16 +79,15 @@ internal sealed class NonBoxingUnionAttribute<T1> : global::System.Attribute
 internal sealed class NonBoxingUnionAttribute<T1, T2> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -114,16 +111,15 @@ internal sealed class NonBoxingUnionAttribute<T1, T2> : global::System.Attribute
 internal sealed class NonBoxingUnionAttribute<T1, T2, T3> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -147,16 +143,15 @@ internal sealed class NonBoxingUnionAttribute<T1, T2, T3> : global::System.Attri
 internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -180,16 +175,15 @@ internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4> : global::System.A
 internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -213,16 +207,15 @@ internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5> : global::Syst
 internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -246,16 +239,15 @@ internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6> : global::
 internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -279,16 +271,15 @@ internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7> : glob
 internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -312,16 +303,15 @@ internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8> : 
 internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8, T9> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -345,16 +335,15 @@ internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8, T9
 internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -378,16 +367,15 @@ internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8, T9
 internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -411,16 +399,15 @@ internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8, T9
 internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -444,16 +431,15 @@ internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8, T9
 internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -477,16 +463,15 @@ internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8, T9
 internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -510,16 +495,15 @@ internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8, T9
 internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
@@ -543,16 +527,15 @@ internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8, T9
 internal sealed class NonBoxingUnionAttribute<T1, T2, T3, T4, T5, T6, T7, T8, T9, T10, T11, T12, T13, T14, T15, T16> : global::System.Attribute
 {
     /// <summary>
-    /// When <see langword="true"/>, allows this union to pack unmanaged types. Only packs value types when this union is not
-    /// enclosed in a generic type, and is also not itself a generic type.
+    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
     /// Defaults to <see langword="false"/>.
     /// </summary>
     /// <remarks>
-    /// Packing the value types can bring this union's memory footprint down, but it will do so at the cost of speed.
-    /// Use wisely, and only when absolutely necessary.
+    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
+    /// Consider benchmarking performance before disabling.
     /// </remarks>
     [global::System.ComponentModel.DefaultValue(false)]
-    public bool EnableStructPacking { get; init; } = false;
+    public bool DisableStructPacking { get; init; } = false;
 
     /// <summary>
     /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
