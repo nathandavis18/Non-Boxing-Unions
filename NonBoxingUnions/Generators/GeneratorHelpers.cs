@@ -31,12 +31,12 @@ internal static class GeneratorHelpers
 			internal sealed class {{Constants.AttributeName}}(params global::System.Type[] _) : global::System.Attribute
 			{
 			    /// <summary>
-			    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
+			    /// When <see langword="true"/>, allows this union to pack unmanaged types.
 			    /// Defaults to <see langword="false"/>.
 			    /// </summary>
 			    /// <remarks>
-			    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
-			    /// Consider benchmarking performance before disabling.
+			    /// Enabling this flag may reduce union size at the cost of speed.
+			    /// If this union is generic, or is enclosed in a generic type, setting this value to <see langword="true"/> will do nothing.
 			    /// </remarks>
 			    [global::System.ComponentModel.DefaultValue(false)]
 			    public bool {{Constants.EnableStructPacking}} { get; init; } = false;
@@ -74,12 +74,12 @@ internal static class GeneratorHelpers
 				internal sealed class {{Constants.AttributeName}}<{{typeParams}}> : global::System.Attribute
 				{
 				    /// <summary>
-				    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
+				    /// When <see langword="true"/>, allows this union to pack unmanaged types.
 				    /// Defaults to <see langword="false"/>.
 				    /// </summary>
 				    /// <remarks>
-				    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
-				    /// Consider benchmarking performance before disabling.
+				    /// Enabling this flag may reduce union size at the cost of speed.
+				    /// If this union is generic, or is enclosed in a generic type, setting this value to <see langword="true"/> will do nothing.
 				    /// </remarks>
 				    [global::System.ComponentModel.DefaultValue(false)]
 				    public bool {{Constants.EnableStructPacking}} { get; init; } = false;

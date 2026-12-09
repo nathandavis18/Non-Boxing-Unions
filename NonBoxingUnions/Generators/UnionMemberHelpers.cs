@@ -34,7 +34,7 @@ internal static class UnionMemberHelpers
 
 		if (model.Parameters.Any(t => t.TypeInfo.Type is FieldType.Unmanaged))
 			cb.AppendLine($"private readonly {PackedStructIdentifier} {PackableFieldIdentifier};");
-		
+
 		foreach (FieldInfo field in model.Parameters.Where(t => t.TypeInfo.Type is FieldType.Struct or FieldType.Generic or FieldType.GenericStruct))
 		{
 			string? nullabilityMarker = field.TypeInfo.Type is FieldType.Generic ? "?" : null;
@@ -119,7 +119,7 @@ internal static class UnionMemberHelpers
 		}
 		cb.AppendLine(";");
 	}
-		
+
 
 	internal static void AppendTryGetValues(CodeBuilder cb, TypeModel model)
 	{
@@ -134,7 +134,7 @@ internal static class UnionMemberHelpers
 					string fieldName = field.TypeInfo.Type.IsReference ? $"{Constants.RefTypeFieldIdentifier} as {field.TypeInfo.RawFullyQualifiedName}" : GetFieldName(field);
 					cb.AppendLine($"value = {fieldName};");
 					string returnStatement = field.NullabilityInfo.IsNullable ? "value is not null" : "true";
-					cb.AppendLine($"return {returnStatement};");				
+					cb.AppendLine($"return {returnStatement};");
 				}
 				cb.AppendLine();
 
@@ -186,7 +186,13 @@ internal static class UnionMemberHelpers
 		const string convertHandler = "ConvertHandler";
 		const string reader = "Reader";
 		const string createReader = "CreateReader";
+		const string isSameType = "IsSameType";
+		const string isSameNullableType = "IsSameNullableType";
+		const string isInterface = "IsInterface";
+		const string isInNullableOfOut = "IsInNullableOfOut";
+		const string isOutNullableOfIn = "IsOutNullableOfIn";
 		const string unsafeAs = "global::System.Runtime.CompilerServices.Unsafe.As";
+		const string aggressiveInline = "[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]";
 
 		const string flags = "global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Static";
 
@@ -196,105 +202,134 @@ internal static class UnionMemberHelpers
 			{
 				cb.AppendLine(
 					$"""
-				public static bool {GenericConvertMethod}<TIn, TOut>(TIn value, {NotNullAttribute}out TOut? output) =>
-				    {unconstrainedSubType}<TIn, TOut>.{convertMethod}(value, out output);
-				""");
+					{aggressiveInline}
+					public static bool {GenericConvertMethod}<TIn, TOut>(TIn value, {NotNullAttribute}out TOut? output) =>
+					    {unconstrainedSubType}<TIn, TOut>.{convertMethod}(value, out output);
+					""");
 			}
 			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic) >= 1 && fields.Count(f => f.TypeInfo.Type.HasValueTypeConstraint) >= 1)
 			{
+				cb.AppendLine();
 				cb.AppendLine(
 					$"""
-				public static bool {GenericToStructConvertMethod}<TIn, TOut>(TIn value, out TOut output) where TOut : struct =>
-				    {genericToStructSubType}<TIn, TOut>.{convertMethod}(value, out output);
-				""");
+					{aggressiveInline}
+					public static bool {GenericToStructConvertMethod}<TIn, TOut>(TIn value, out TOut output) where TOut : struct =>
+					    {genericToStructSubType}<TIn, TOut>.{convertMethod}(value, out output);
+					""");
+				cb.AppendLine();
 				cb.AppendLine(
 					$"""
-				public static bool {GenericToStructConvertMethod}<TIn, TOut>(TIn value, {NotNullAttribute}out TOut? output) where TOut : struct =>
-				    {genericToStructSubType}<TIn, TOut>.{convertMethod}(value, out output);
-				""");
+					{aggressiveInline}
+					public static bool {GenericToStructConvertMethod}<TIn, TOut>(TIn value, {NotNullAttribute}out TOut? output) where TOut : struct =>
+					    {genericToStructSubType}<TIn, TOut>.{convertMethod}(value, out output);
+					""");
+				cb.AppendLine();
 				cb.AppendLine(
 					$"""
-				public static bool {StructToGenericConvertMethod}<TIn, TOut>(TIn value, {NotNullAttribute}out TOut? output) where TIn : struct =>
-				    {structToGenericSubType}<TIn, TOut>.{convertMethod}(value, out output);
-				""");
+					{aggressiveInline}
+					public static bool {StructToGenericConvertMethod}<TIn, TOut>(TIn value, {NotNullAttribute}out TOut? output) where TIn : struct =>
+					    {structToGenericSubType}<TIn, TOut>.{convertMethod}(value, out output);
+					""");
+				cb.AppendLine();
 				cb.AppendLine(
 					$"""
-				public static bool {StructToGenericConvertMethod}<TIn, TOut>(TIn? value, {NotNullAttribute}out TOut? output) where TIn : struct =>
-				    {structToGenericSubType}<TIn, TOut>.{convertMethod}(value, out output);
-				""");
+					{aggressiveInline}
+					public static bool {StructToGenericConvertMethod}<TIn, TOut>(TIn? value, {NotNullAttribute}out TOut? output) where TIn : struct =>
+					    {structToGenericSubType}<TIn, TOut>.{convertMethod}(value, out output);
+					""");
 
 				using (cb.WriteBlock($"private static class {genericToStructSubType}<TIn, TOut> where TOut : struct"))
 				{
+					cb.AppendLine($"private static readonly bool {isSameType} = typeof(TIn) == typeof(TOut);");
+					cb.AppendLine($"private static readonly bool {isSameNullableType} = typeof(TIn) == typeof(TOut?);");
+					cb.AppendLine($"private static readonly bool {isInterface} = typeof(TIn).IsInterface;");
+					cb.AppendLine($"private static readonly bool {isInNullableOfOut} = {isSameNullableType};");
+					cb.AppendLine($"private static readonly bool {isOutNullableOfIn} = {isSameType};");
+					cb.AppendLine();
+
+					cb.AppendLine(aggressiveInline);
 					using (cb.WriteBlock($"public static bool {convertMethod}(TIn value, out TOut output)"))
 					{
 						cb.AppendLine(
 							$"""
-						if (typeof(TIn) == typeof(TOut))
-						    return {ConverterSameType}(value, out output);
+							if ({isSameType})
+							    return {ConverterSameType}(value, out output);
 
-						if (!typeof(TIn).IsValueType && typeof(TIn).IsInterface)
-						    return {ConverterBoxed}(value, out output);
+							if ({isInterface})
+							    return {ConverterBoxed}(value, out output);
 
-						if (global::System.Nullable.GetUnderlyingType(typeof(TIn)) == typeof(TOut))
-						    return {ConverterUnwrapGeneric}(value, out output);
+							if ({isInNullableOfOut})
+							    return {ConverterUnwrapGeneric}(value, out output);
 
-						return {ConverterNoConversion}(out output);
-						""");
+							return {ConverterNoConversion}(out output);
+							""");
 					}
 
+					cb.AppendLine();
+					cb.AppendLine(aggressiveInline);
 					using (cb.WriteBlock($"public static bool {convertMethod}(TIn value, {NotNullAttribute}out TOut? output)"))
 					{
 						cb.AppendLine(
 							$"""
-						if (typeof(TIn) == typeof(TOut))
-						    return {ConverterSameType}(value, out output);
+							if ({isSameNullableType})
+							    return {ConverterSameType}(value, out output);
 
-						if (!typeof(TIn).IsValueType && typeof(TIn).IsInterface)
-						    return {ConverterBoxed}(value, out output);
+							if ({isInterface})
+							    return {ConverterBoxed}(value, out output);
 
-						if (global::System.Nullable.GetUnderlyingType(typeof(TOut)) == typeof(TIn))
-						    return {ConverterWrapGeneric}(value, out output);
+							if ({isOutNullableOfIn})
+							    return {ConverterWrapGeneric}(value, out output);
 
-						return {ConverterNoConversion}(out output);
-						""");
+							return {ConverterNoConversion}(out output);
+							""");
 					}
 				}
 				cb.AppendLine();
 
 				using (cb.WriteBlock($"private static class {structToGenericSubType}<TIn, TOut> where TIn : struct"))
 				{
+					cb.AppendLine($"private static readonly bool {isSameType} = typeof(TIn) == typeof(TOut);");
+					cb.AppendLine($"private static readonly bool {isSameNullableType} = typeof(TIn?) == typeof(TOut);");
+					cb.AppendLine($"private static readonly bool {isInterface} = typeof(TOut).IsInterface;");
+					cb.AppendLine($"private static readonly bool {isInNullableOfOut} = {isSameType};");
+					cb.AppendLine($"private static readonly bool {isOutNullableOfIn} = {isSameNullableType};");
+					cb.AppendLine();
+
+					cb.AppendLine(aggressiveInline);
 					using (cb.WriteBlock($"public static bool {convertMethod}(TIn value, {NotNullAttribute}out TOut? output)"))
 					{
 						cb.AppendLine(
 							$"""
-						if (typeof(TIn) == typeof(TOut))
-						    return {ConverterSameType}(value, out output);
+							if ({isSameType})
+							    return {ConverterSameType}(value, out output);
 
-						if (!typeof(TIn).IsValueType && typeof(TIn).IsInterface)
-						    return {ConverterBoxed}(value, out output);
+							if ({isInterface})
+							    return {ConverterBoxed}(value, out output);
 
-						if (global::System.Nullable.GetUnderlyingType(typeof(TOut)) == typeof(TIn))
-						    return {wrapGeneric}(value, out output);
+							if ({isOutNullableOfIn})
+							    return {wrapGeneric}(value, out output);
 
-						return {ConverterNoConversion}(out output);
-						""");
+							return {ConverterNoConversion}(out output);
+							""");
 					}
 
+					cb.AppendLine();
+					cb.AppendLine(aggressiveInline);
 					using (cb.WriteBlock($"public static bool {convertMethod}(TIn? value, {NotNullAttribute}out TOut? output)"))
 					{
 						cb.AppendLine(
 							$"""
-						if (typeof(TIn) == typeof(TOut))
-						    return {ConverterSameType}(value, out output);
+							if ({isSameNullableType})
+							    return {ConverterSameType}(value, out output);
 
-						if (!typeof(TIn).IsValueType && typeof(TIn).IsInterface)
-						    return {ConverterBoxed}(value, out output);
+							if ({isInterface})
+							    return {ConverterBoxed}(value, out output);
 
-						if (global::System.Nullable.GetUnderlyingType(typeof(TIn)) == typeof(TOut))
-						    return {unwrapGeneric}(value, out output);
+							if ({isInNullableOfOut})
+							    return {unwrapGeneric}(value, out output);
 
-						return {ConverterNoConversion}(out output);
-						""");
+							return {ConverterNoConversion}(out output);
+							""");
 					}
 				}
 				cb.AppendLine();
@@ -306,41 +341,46 @@ internal static class UnionMemberHelpers
 				{
 					cb.AppendLine($"private delegate bool {convertHandler}(TIn value, {NotNullAttribute}out TOut? output);");
 					cb.AppendLine($"private static readonly {convertHandler} {reader} = {createReader}();");
+					cb.AppendLine();
+
+					cb.AppendLine(aggressiveInline);
 					cb.AppendLine(
 						$"""
-					public static bool {convertMethod}(TIn value, {NotNullAttribute}out TOut? output) =>
-					    {reader}(value, out output);
-					""");
+						public static bool {convertMethod}(TIn value, {NotNullAttribute}out TOut? output) =>
+						    {reader}(value, out output);
+						""");
 
 					using (cb.WriteBlock($"private static {convertHandler} {createReader}()"))
 					{
 						cb.AppendLine(
 							$"""
-						if (typeof(TIn) == typeof(TOut))
-						    return {ConverterSameType};
+							if (typeof(TIn) == typeof(TOut))
+							    return {ConverterSameType};
 
-						if (!typeof(TOut).IsValueType || !typeof(TIn).IsValueType)
-						    return {ConverterBoxed};
+							if (!typeof(TOut).IsValueType || !typeof(TIn).IsValueType)
+							    return {ConverterBoxed};
 
-						if (global::System.Nullable.GetUnderlyingType(typeof(TIn)) == typeof(TOut))
-						    return typeof({ConverterHelper})
-						        .GetMethod(nameof({ConverterUnwrap}), {flags})!
-						        .MakeGenericMethod(typeof(TOut))
-						        .CreateDelegate<{convertHandler}>();
+							if (global::System.Nullable.GetUnderlyingType(typeof(TIn)) == typeof(TOut))
+							    return typeof({ConverterHelper})
+							        .GetMethod(nameof({ConverterUnwrap}), {flags})!
+							        .MakeGenericMethod(typeof(TOut))
+							        .CreateDelegate<{convertHandler}>();
 
-						if (global::System.Nullable.GetUnderlyingType(typeof(TOut)) == typeof(TIn))
-						    return typeof({ConverterHelper})
-						        .GetMethod(nameof({ConverterWrap}), {flags})!
-						        .MakeGenericMethod(typeof(TIn))
-						        .CreateDelegate<{convertHandler}>();
+							if (global::System.Nullable.GetUnderlyingType(typeof(TOut)) == typeof(TIn))
+							    return typeof({ConverterHelper})
+							        .GetMethod(nameof({ConverterWrap}), {flags})!
+							        .MakeGenericMethod(typeof(TIn))
+							        .CreateDelegate<{convertHandler}>();
 
-						return {ConverterNoConversion};
-						""");
+							return {ConverterNoConversion};
+							""");
 					}
 				}
 				cb.AppendLine();
 			}
 
+			cb.AppendLine();
+			cb.AppendLine(aggressiveInline);
 			using (cb.WriteBlock($"internal static bool {ConverterUnwrap}<T>(T? value, out T output) where T : struct"))
 			{
 				using (cb.WriteBlock("if (value.HasValue)"))
@@ -353,12 +393,16 @@ internal static class UnionMemberHelpers
 				cb.AppendLine("return false;");
 			}
 
+			cb.AppendLine();
+			cb.AppendLine(aggressiveInline);
 			using (cb.WriteBlock($"internal static bool {ConverterWrap}<T>(T value, out T? output) where T : struct"))
 			{
 				cb.AppendLine("output = value;");
 				cb.AppendLine("return true;");
 			}
 
+			cb.AppendLine();
+			cb.AppendLine(aggressiveInline);
 			using (cb.WriteBlock($"internal static bool {ConverterUnwrapGeneric}<T1, T2>(T1 value, out T2 output) where T2 : struct"))
 			{
 				cb.AppendLine($"T2? tmp = {unsafeAs}<T1, T2?>(ref value);");
@@ -372,6 +416,8 @@ internal static class UnionMemberHelpers
 				cb.AppendLine("return false;");
 			}
 
+			cb.AppendLine();
+			cb.AppendLine(aggressiveInline);
 			using (cb.WriteBlock($"internal static bool {ConverterWrapGeneric}<T1, T2>(T1 value, out T2? output) where T2 : struct"))
 			{
 				cb.AppendLine($"T2 tmp = {unsafeAs}<T1, T2>(ref value);");
@@ -379,6 +425,8 @@ internal static class UnionMemberHelpers
 				cb.AppendLine("return true;");
 			}
 
+			cb.AppendLine();
+			cb.AppendLine(aggressiveInline);
 			using (cb.WriteBlock($"internal static bool {ConverterBoxed}<T1, T2>(T1 value, {NotNullAttribute}out T2? output)"))
 			{
 				using (cb.WriteBlock("if (value is T2 t)"))
@@ -391,18 +439,24 @@ internal static class UnionMemberHelpers
 				cb.AppendLine("return false;");
 			}
 
+			cb.AppendLine();
+			cb.AppendLine(aggressiveInline);
 			using (cb.WriteBlock($"internal static bool {ConverterSameType}<T1, T2>(T1 value, {NotNullAttribute}out T2? output)"))
 			{
 				cb.AppendLine($"output = {unsafeAs}<T1, T2>(ref value);");
 				cb.AppendLine("return output is not null;");
 			}
 
+			cb.AppendLine();
+			cb.AppendLine(aggressiveInline);
 			using (cb.WriteBlock($"internal static bool {ConverterNoConversion}<T>({NotNullAttribute}out T? output)"))
 			{
 				cb.AppendLine("output = default;");
 				cb.AppendLine("return false;");
 			}
 
+			cb.AppendLine();
+			cb.AppendLine(aggressiveInline);
 			using (cb.WriteBlock($"private static bool {wrapGeneric}<T1, T2>(T1 value, out T2 output) where T1 : struct"))
 			{
 				cb.AppendLine("T1? tmp = value;");
@@ -410,6 +464,8 @@ internal static class UnionMemberHelpers
 				cb.AppendLine("return true;");
 			}
 
+			cb.AppendLine();
+			cb.AppendLine(aggressiveInline);
 			using (cb.WriteBlock($"private static bool {unwrapGeneric}<T1, T2>(T1? value, {NotNullAttribute}out T2? output) where T1 : struct"))
 			{
 				using (cb.WriteBlock("if (value.HasValue)"))
@@ -423,6 +479,8 @@ internal static class UnionMemberHelpers
 				cb.AppendLine("return false;");
 			}
 
+			cb.AppendLine();
+			cb.AppendLine(aggressiveInline);
 			using (cb.WriteBlock($"private static bool {ConverterNoConversion}<T1, T2>(T1 _, {NotNullAttribute}out T2? output)"))
 			{
 				cb.AppendLine("output = default;");
@@ -478,9 +536,11 @@ internal static class UnionMemberHelpers
 						else if (currentField.NullabilityInfo.IsNullable == field.NullabilityInfo.IsNullable)
 							cb.AppendLine($"typeof({currentField.TypeInfo.FullyQualifiedName}) == typeof({field.TypeInfo.FullyQualifiedName}) ? {ConverterHelper}.{ConverterSameType}({GetFieldName(field)}, out value) : {ConverterHelper}.{ConverterNoConversion}(out value),");
 						else if (currentField.NullabilityInfo.IsNullable)
-							cb.AppendLine($"global::System.Nullable.GetUnderlyingType(typeof({currentField.TypeInfo.FullyQualifiedName})) == typeof({field.TypeInfo.FullyQualifiedName}) ? {ConverterHelper}.{ConverterWrapGeneric}({GetFieldName(field)}, out value) : {ConverterHelper}.{ConverterNoConversion}(out value),");
+							cb.AppendLine($"typeof({currentField.NullabilityInfo.UnderlyingType!.Value.RawFullyQualifiedName}) == typeof({field.TypeInfo.FullyQualifiedName}) ? {ConverterHelper}.{ConverterWrapGeneric}({GetFieldName(field)}, out value) : {ConverterHelper}.{ConverterNoConversion}(out value),");
+						else if (field.NullabilityInfo.IsNullable)
+							cb.AppendLine($"typeof({currentField.TypeInfo.FullyQualifiedName}) == typeof({field.NullabilityInfo.UnderlyingType!.Value.RawFullyQualifiedName}) ? {ConverterHelper}.{ConverterUnwrapGeneric}({GetFieldName(field)}, out value) : {ConverterHelper}.{ConverterNoConversion}(out value),");
 						else
-							cb.AppendLine($"typeof({currentField.TypeInfo.FullyQualifiedName}) == global::System.Nullable.GetUnderlyingType(typeof({field.TypeInfo.FullyQualifiedName})) ? {ConverterHelper}.{ConverterUnwrapGeneric}({GetFieldName(field)}, out value) : {ConverterHelper}.{ConverterNoConversion}(out value),");
+							cb.AppendLine($"{ConverterHelper}.{ConverterNoConversion}(out value),");
 					}
 					else if (field.TypeInfo.Type.HasValueTypeConstraint)
 					{
