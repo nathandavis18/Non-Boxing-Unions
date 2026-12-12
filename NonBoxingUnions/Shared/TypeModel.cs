@@ -1,14 +1,15 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
+using System;
 
 namespace NonBoxingUnions.Shared;
 
 internal readonly record struct ContainingType(string Name, string FullName, FieldType Type, bool IsRecord, bool IsPartial, EquatableLocation Location);
 
-internal readonly record struct TypeInfo(string FullyQualifiedName, string RawFullyQualifiedName, string MinimallyQualifiedName, FieldType Type, bool IsUserDefined, bool IsSealed, bool IsRefStruct, bool HasUnboundGeneric, bool IsVoid)
+internal readonly record struct TypeInfo(string FullyQualifiedName, string RawFullyQualifiedName, string MinimallyQualifiedName, FieldType Type, bool IsUserDefined, bool IsSealed, InvalidTypes InvalidTypes)
 {
 	public bool Equals(TypeInfo other) =>
-		FullyQualifiedName == other.FullyQualifiedName && RawFullyQualifiedName == other.RawFullyQualifiedName && Type == other.Type && IsSealed == other.IsSealed && IsRefStruct == other.IsRefStruct && HasUnboundGeneric == other.HasUnboundGeneric;
+		FullyQualifiedName == other.FullyQualifiedName && RawFullyQualifiedName == other.RawFullyQualifiedName && Type == other.Type && IsSealed == other.IsSealed && InvalidTypes == other.InvalidTypes;
 	public override int GetHashCode() => FullyQualifiedName.GetHashCode() ^ RawFullyQualifiedName.GetHashCode() ^ Type.GetHashCode() ^ IsSealed.GetHashCode();
 }
 
@@ -43,6 +44,16 @@ internal readonly record struct TypeModel(
 	bool EnableStrictValueTypeMatching,
 	bool HasMultipleAttributes);
 
+[Flags]
+internal enum InvalidTypes
+{
+	None = 0,
+	RefStruct = 1 << 0,
+	UnboundGeneric = 1 << 1,
+	Void = 1 << 2,
+	Null = 1 << 3
+}
+
 internal enum FieldType
 {
 	Unmanaged,
@@ -51,7 +62,8 @@ internal enum FieldType
 	GenericStruct,
 	GenericReference,
 	Class,
-	Interface
+	Interface,
+	Unknown
 }
 
 internal static class TypeExtensions

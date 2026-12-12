@@ -311,6 +311,79 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 		await VerifyAnalyzer(testCode);
 	}
 
+	[Test]
+	public async Task AnalyzerMarksUnionWithInvalidTypeNull()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			{|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:[NonBoxingUnion(null)]
+			public partial struct MyUnion;|}
+			""";
+
+		await VerifyAnalyzer(testCode);
+	}
+
+	[Test]
+	public async Task AnalyzerMarksUnionWithInvalidTypeRefStruct()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			{|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:[NonBoxingUnion(typeof(System.Span<int>))]
+			public partial struct MyUnion;|}
+			""";
+
+		await VerifyAnalyzer(testCode);
+	}
+
+	[Test]
+	public async Task AnalyzerMarksUnionWithInvalidTypeRefStructAsGeneric()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			{|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:[NonBoxingUnion<int>]
+			public partial struct MyUnion<T> where T : allows ref struct
+			{
+			    public partial MyUnion(T value);
+			};|}
+			""";
+
+		await VerifyAnalyzer(testCode);
+	}
+
+	[Test]
+	public async Task AnalyzerMarksUnionWithInvalidTypeUnboundGeneric()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			{|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:[NonBoxingUnion(typeof(System.Collections.Generic.List<>))]
+			public partial struct MyUnion;|}
+			""";
+
+		await VerifyAnalyzer(testCode);
+	}
+
+	[Test]
+	public async Task AnalyzerMarksUnionWithInvalidTypeVoid()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			{|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:[NonBoxingUnion(typeof(void))]
+			public partial struct MyUnion;|}
+			""";
+
+		await VerifyAnalyzer(testCode);
+	}
+
 	private static async Task VerifyCodeFixProvider<TProvider>(string testCode, string fixedCode) where TProvider : CodeFixProvider, new()
 	{
 		NonBoxingUnionCodeFixProviderTest<TProvider> test = new()

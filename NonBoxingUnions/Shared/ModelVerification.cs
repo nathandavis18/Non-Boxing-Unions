@@ -20,28 +20,37 @@ internal static class ModelVerification
 				MessageFormatArguments: [source.Name]));
 		}
 
-		foreach (var field in source.Parameters)
+		foreach (var field in source.Parameters.Where(f => f.TypeInfo.InvalidTypes is not InvalidTypes.None))
 		{
-			if (field.TypeInfo.HasUnboundGeneric)
+			if (field.TypeInfo.InvalidTypes.HasFlag(InvalidTypes.Null))
 			{
 				tmpDiagnostics.Add(new DiagnosticData(
 					NonBoxingUnionDiagnostics.UnionInvalidType,
 					reportLocation,
-					MessageFormatArguments: [$"Unbounded generic type '{field.TypeInfo.MinimallyQualifiedName}' is invalid and cannot be used with NonBoxingUnion"]));
+					MessageFormatArguments: [$"Cannot use 'null' as a union type"]));
+				continue;
 			}
-			if (field.TypeInfo.IsRefStruct)
+			if (field.TypeInfo.InvalidTypes.HasFlag(InvalidTypes.UnboundGeneric))
 			{
 				tmpDiagnostics.Add(new DiagnosticData(
 					NonBoxingUnionDiagnostics.UnionInvalidType,
 					reportLocation,
-					MessageFormatArguments: [$"'{field.TypeInfo.MinimallyQualifiedName}' disallows boxing and cannot be used in a union type"]));
+					MessageFormatArguments: [$"Cannot use unbounded generic '{field.TypeInfo.MinimallyQualifiedName}' as a union type"]));
 			}
-			if (field.TypeInfo.IsVoid)
+			if (field.TypeInfo.InvalidTypes.HasFlag(InvalidTypes.RefStruct))
+			{
+				string? additionalInfo = field.TypeInfo.Type is FieldType.Generic or FieldType.GenericReference or FieldType.GenericStruct ? "potential " : null;
+				tmpDiagnostics.Add(new DiagnosticData(
+					NonBoxingUnionDiagnostics.UnionInvalidType,
+					reportLocation,
+					MessageFormatArguments: [$"Cannot use {additionalInfo}ref struct '{field.TypeInfo.MinimallyQualifiedName}' as a union type"]));
+			}
+			if (field.TypeInfo.InvalidTypes.HasFlag(InvalidTypes.Void))
 			{
 				tmpDiagnostics.Add(new DiagnosticData(
 					NonBoxingUnionDiagnostics.UnionInvalidType,
 					reportLocation,
-					MessageFormatArguments: [$"'{field.TypeInfo.MinimallyQualifiedName}' is an invalid type"]));
+					MessageFormatArguments: [$"Cannot use '{field.TypeInfo.MinimallyQualifiedName}' as a union type"]));
 			}
 		}
 
