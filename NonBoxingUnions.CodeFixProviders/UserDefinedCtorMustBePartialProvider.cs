@@ -48,10 +48,12 @@ internal sealed class UserDefinedCtorMustBePartialProvider : CodeFixProvider
 		if (constructor.Modifiers.Any(SyntaxKind.PartialKeyword) && constructor.Body is null && constructor.ExpressionBody is null)
 			return Task.FromResult(document);
 
-		root = root.ReplaceNode(constructor, constructor.AddModifiers(SyntaxFactory.Token(SyntaxKind.PartialKeyword))
-			.WithBody(null)
-			.WithExpressionBody(null)
-			.WithSemicolonToken(SyntaxFactory.Token(SyntaxKind.SemicolonToken)));
+		ConstructorDeclarationSyntax modifiedCtor = constructor.Modifiers.Any(SyntaxKind.PartialKeyword) ? constructor :
+			constructor.AddModifiers(SyntaxFactory.Token(SyntaxKind.PartialKeyword));
+
+		root = root.ReplaceNode(constructor, modifiedCtor.WithBody(null)
+														 .WithExpressionBody(null)
+														 .WithSemicolonToken(SyntaxFactory.Token(SyntaxKind.SemicolonToken)));
 		return Task.FromResult(document.WithSyntaxRoot(root));
 	}
 }
