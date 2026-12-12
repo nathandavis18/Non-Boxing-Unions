@@ -2,7 +2,6 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System.Collections.Generic;
-using System.Collections.Immutable;
 using System.Linq;
 
 namespace NonBoxingUnions.Shared;
@@ -11,6 +10,12 @@ internal static class Helpers
 {
 	private static readonly SymbolDisplayFormat Format =
 		SymbolDisplayFormat.FullyQualifiedFormat.AddMiscellaneousOptions(SymbolDisplayMiscellaneousOptions.IncludeNullableReferenceTypeModifier);
+
+	private static readonly SymbolDisplayFormat EscapedNameOnlyFormat = new(
+		globalNamespaceStyle: SymbolDisplayGlobalNamespaceStyle.Omitted,
+		typeQualificationStyle: SymbolDisplayTypeQualificationStyle.NameOnly,
+		genericsOptions: SymbolDisplayGenericsOptions.None,
+		miscellaneousOptions: SymbolDisplayMiscellaneousOptions.EscapeKeywordIdentifiers);
 
 	private static readonly SymbolDisplayFormat AttributeNameFormat = new(
 		typeQualificationStyle: SymbolDisplayTypeQualificationStyle.NameAndContainingTypesAndNamespaces,
@@ -66,7 +71,7 @@ internal static class Helpers
 			userFieldsInfo.Add(parameter.Type);
 
 			userCtors.Add(new ConstructorParameter(
-				parameter.Name,
+				parameter.ToDisplayString(EscapedNameOnlyFormat),
 				parameter.Type.ToDisplayString(Format),
 				parameter.RefKind,
 				parameter.IsParams));
@@ -86,7 +91,7 @@ internal static class Helpers
 		IEnumerable<FieldInfo> combinedFields = [.. userFields, .. otherFields];
 
 		return new TypeModel(
-			typeSymbol.Name,
+			typeSymbol.ToDisplayString(EscapedNameOnlyFormat),
 			typeNamespace,
 			typeSymbol.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
 			containingTypes.ToEquatableArray(),

@@ -113,6 +113,18 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 		});
 	}
 
-	private static string GetFileHintName(TypeModel source) =>
-		$"{GeneratorHelpers.GetModelFullyQualifiedName(source)}.g.cs";
+	private static string GetFileHintName(TypeModel source)
+	{
+		StringBuilder sb = new();
+
+		if (!string.IsNullOrEmpty(source.Namespace))
+			sb.Append($"{source.Namespace}.");
+
+		foreach (ContainingType type in source.ContainingTypes)
+			sb.Append($"{type.FullName.Replace('<', '{').Replace('>', '}').Replace("@", "_at_")}.");
+
+		sb.Append(source.FullName.Replace('<', '{').Replace('>', '}').Replace("@", "_at_"));
+
+		return $"{sb}.g.cs";
+	}
 }

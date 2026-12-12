@@ -100,19 +100,4 @@ internal static class GeneratorHelpers
 
 		ctx.AddSource($"{Constants.AttributeName}.g.cs", SourceText.From(cb.ToString(), Encoding.UTF8));
 	}
-
-	internal static string GetModelFullyQualifiedName(TypeModel source)
-	{
-		StringBuilder sb = new();
-
-		if (!string.IsNullOrEmpty(source.Namespace))
-			sb.Append($"{source.Namespace}.");
-
-		foreach (ContainingType type in source.ContainingTypes)
-			sb.Append($"{type.FullName.Replace('<', '{').Replace('>', '}')}.");
-
-		sb.Append(source.FullName.Replace('<', '{').Replace('>', '}'));
-
-		return sb.ToString();
-	}
 }
