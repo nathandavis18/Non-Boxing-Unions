@@ -39,12 +39,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\NonBoxingUnions.CodeFixProviders\NonBoxingUnions.CodeFixProviders.csproj" 
-                      OutputItem="Analyzer"
-                      ReferenceOutputAssembly="True"/>
-    <ProjectReference Include="..\NonBoxingUnions\NonBoxingUnions.csproj" 
-                      OutputItem="Analyzer"
-                      ReferenceOutputAssembly="True"/>
+    <ProjectReference Include="..\NonBoxingUnions\NonBoxingUnions.csproj" OutputItem="Analyzer" ReferenceOutputAssembly="True" />
   </ItemGroup>
 
   <Target Name="_AddAnalyzersToOutput">

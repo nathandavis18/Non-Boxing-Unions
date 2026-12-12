@@ -1,8 +1,6 @@
-﻿using Microsoft.CodeAnalysis.CodeFixes;
-using Microsoft.CodeAnalysis.CSharp.Testing;
+﻿using Microsoft.CodeAnalysis.CSharp.Testing;
 using Microsoft.CodeAnalysis.Testing;
 using NonBoxingUnions.Analyzers;
-using NonBoxingUnions.CodeFixProviders;
 using NonBoxingUnions.Generators;
 using NonBoxingUnions.Shared;
 using NUnit.Framework;
@@ -17,21 +15,13 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 	{
 		string testCode =
 			$$"""
-			  namespace NonBoxingUnions.Tests;
-
-			  {|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:[NonBoxingUnion<int, double, float, string, int>]
-			  public partial struct MyUnion;|}
-			  """;
-
-		const string fixedCode =
-			"""
 			namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int, double, float, string>]
-			public partial struct MyUnion;
+			{|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:[NonBoxingUnion<int, double, float, string, int>]
+			public partial struct MyUnion;|}
 			""";
 
-		await VerifyCodeFixProvider<DuplicateUnionTypeProvider>(testCode, fixedCode);
+		await VerifyAnalyzer(testCode);
 	}
 
 	[Test]
@@ -39,21 +29,13 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 	{
 		string testCode =
 			$$"""
-			  namespace NonBoxingUnions.Tests;
-
-			  {|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:[NonBoxingUnion(typeof(int), typeof(double), typeof(float), typeof(double))]
-			  public partial struct MyUnion;|}
-			  """;
-
-		const string fixedCode =
-			"""
 			namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion(typeof(int), typeof(double), typeof(float))]
-			public partial struct MyUnion;
+			{|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:[NonBoxingUnion(typeof(int), typeof(double), typeof(float), typeof(double))]
+			public partial struct MyUnion;|}
 			""";
 
-		await VerifyCodeFixProvider<DuplicateUnionTypeProvider>(testCode, fixedCode);
+		await VerifyAnalyzer(testCode);
 	}
 
 	[Test]
@@ -61,11 +43,11 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 	{
 		string testCode =
 			$$"""
-			  namespace NonBoxingUnions.Tests;
+			namespace NonBoxingUnions.Tests;
 
-			  {|{{NonBoxingUnionDiagnostics.UnionMustDeclareTypeRule.Id}}:[NonBoxingUnion]
-			  public partial struct MyUnion;|}
-			  """;
+			{|{{NonBoxingUnionDiagnostics.UnionMustDeclareTypeRule.Id}}:[NonBoxingUnion]
+			public partial struct MyUnion;|}
+			""";
 
 		await VerifyAnalyzer(testCode);
 	}
@@ -75,21 +57,13 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 	{
 		string testCode =
 			$$"""
-			  namespace NonBoxingUnions.Tests;
-
-			  {|{{NonBoxingUnionDiagnostics.UnionMustBePartialRule.Id}}:[NonBoxingUnion<int, char>]
-			  public struct MyUnion;|}
-			  """;
-
-		const string fixedCode =
-			"""
 			namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int, char>]
-			public partial struct MyUnion;
+			{|{{NonBoxingUnionDiagnostics.UnionMustBePartialRule.Id}}:[NonBoxingUnion<int, char>]
+			public struct MyUnion;|}
 			""";
 
-		await VerifyCodeFixProvider<MissingPartialKeywordProvider>(testCode, fixedCode);
+		await VerifyAnalyzer(testCode);
 	}
 
 	[Test]
@@ -97,33 +71,19 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 	{
 		string testCode =
 			$$"""
-			  namespace NonBoxingUnions.Tests;
-
-			  class OuterDummy
-			  {
-			      class InnerDummy
-			      {
-			          {|{{NonBoxingUnionDiagnostics.AllEnclosingTypesMustBePartialRule.Id}}:[NonBoxingUnion<int, char>]
-			          public partial struct MyUnion;|}
-			      }
-			  }
-			  """;
-
-		const string fixedCode =
-			"""
 			namespace NonBoxingUnions.Tests;
 
-			partial class OuterDummy
+			class OuterDummy
 			{
-			    partial class InnerDummy
+			    class InnerDummy
 			    {
-			        [NonBoxingUnion<int, char>]
-			        public partial struct MyUnion;
+			        {|{{NonBoxingUnionDiagnostics.AllEnclosingTypesMustBePartialRule.Id}}:[NonBoxingUnion<int, char>]
+			        public partial struct MyUnion;|}
 			    }
 			}
 			""";
 
-		await VerifyCodeFixProvider<AllEnclosingTypesMustBePartialProvider>(testCode, fixedCode);
+		await VerifyAnalyzer(testCode);
 	}
 
 	[Test]
@@ -131,21 +91,13 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 	{
 		string testCode =
 			$$"""
-			  namespace NonBoxingUnions.Tests;
-
-			  [NonBoxingUnion<int, char>({|{{NonBoxingUnionDiagnostics.RedundantDefaultRule.Id}}:{{Constants.EnableStructPacking}} = false|})]
-			  public partial struct MyUnion;
-			  """;
-
-		const string fixedCode =
-			"""
 			namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int, char>]
+			[NonBoxingUnion<int, char>({|{{NonBoxingUnionDiagnostics.RedundantDefaultRule.Id}}:{{Constants.EnableStructPacking}} = false|})]
 			public partial struct MyUnion;
 			""";
 
-		await VerifyCodeFixProvider<RemoveRedundantAttributeArgumentProvider>(testCode, fixedCode);
+		await VerifyAnalyzer(testCode);
 	}
 
 	[Test]
@@ -198,20 +150,7 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 			}
 			""";
 
-		const string fixedCode =
-			"""
-			namespace NonBoxingUnions.Tests;
-
-			[NonBoxingUnion<int, char>]
-			public partial struct MyUnion<T, T2> where T : struct
-			{
-			    public partial MyUnion(T value);
-			    public partial MyUnion(T? value);
-			    public partial MyUnion(in T2 value);
-			}
-			""";
-
-		await VerifyCodeFixProvider<UserDefinedCtorMustBePublicProvider>(testCode, fixedCode);
+		await VerifyAnalyzer(testCode);
 	}
 
 	[Test]
@@ -228,18 +167,7 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 			}
 			""";
 
-		const string fixedCode =
-			"""
-			namespace NonBoxingUnions.Tests;
-
-			[NonBoxingUnion<int, char>]
-			public partial struct MyUnion<T> where T : struct
-			{
-			    public partial MyUnion(T value);
-			}
-			""";
-
-		await VerifyCodeFixProvider<UserDefinedCtorMustBePartialProvider>(testCode, fixedCode);
+		await VerifyAnalyzer(testCode);
 	}
 
 	[Test]
@@ -253,15 +181,7 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 			public partial record struct MyUnion;|}
 			""";
 
-		const string fixedCode =
-			"""
-			namespace NonBoxingUnions.Tests;
-
-			[NonBoxingUnion<int, char>]
-			public partial struct MyUnion;
-			""";
-
-		await VerifyCodeFixProvider<UnionMustNotBeRecordProvider>(testCode, fixedCode);
+		await VerifyAnalyzer(testCode);
 	}
 
 	[Test]
@@ -280,20 +200,7 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 			}
 			""";
 
-		const string fixedCode =
-			"""
-			namespace NonBoxingUnions.Tests;
-
-			[NonBoxingUnion<int, char>]
-			public partial struct MyUnion<T1, T2, T3>
-			{
-			    public partial MyUnion(in T1 value);
-			    public partial MyUnion(in T2 value);
-			    public partial MyUnion(in T3 value);
-			}
-			""";
-
-		await VerifyCodeFixProvider<UserDefinedCtorRefTypeProvider>(testCode, fixedCode);
+		await VerifyAnalyzer(testCode);
 	}
 
 	[Test]
@@ -384,21 +291,6 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 		await VerifyAnalyzer(testCode);
 	}
 
-	private static async Task VerifyCodeFixProvider<TProvider>(string testCode, string fixedCode) where TProvider : CodeFixProvider, new()
-	{
-		NonBoxingUnionCodeFixProviderTest<TProvider> test = new()
-		{
-			TestCode = testCode,
-			FixedCode = fixedCode,
-			ReferenceAssemblies = Net110,
-			MarkupOptions = MarkupOptions.UseFirstDescriptor,
-			CompilerDiagnostics = CompilerDiagnostics.None
-		};
-		test.TestBehaviors |= TestBehaviors.SkipGeneratedSourcesCheck;
-
-		await test.RunAsync();
-	}
-
 	private static async Task VerifyAnalyzer(string testCode)
 	{
 		NonBoxingUnionAnalyzerTest test = new()
@@ -415,11 +307,6 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 		"net11.0",
 		new PackageIdentity("Microsoft.NETCore.App.Ref", "11.0.0"),
 		Path.Combine("ref", "net11.0"));
-
-	private sealed class NonBoxingUnionCodeFixProviderTest<TProvider> : CSharpCodeFixTest<NonBoxingUnionAttributeAnalyzer, TProvider, DefaultVerifier> where TProvider : CodeFixProvider, new()
-	{
-		protected override IEnumerable<System.Type> GetSourceGenerators() => [typeof(NonBoxingUnionGenerator)];
-	}
 
 	private sealed class NonBoxingUnionAnalyzerTest() : CSharpAnalyzerTest<NonBoxingUnionAttributeAnalyzer, DefaultVerifier>
 	{
