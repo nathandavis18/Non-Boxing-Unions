@@ -20,6 +20,31 @@ internal static class ModelVerification
 				MessageFormatArguments: [source.Name]));
 		}
 
+		foreach (var field in source.Parameters)
+		{
+			if (field.TypeInfo.HasUnboundGeneric)
+			{
+				tmpDiagnostics.Add(new DiagnosticData(
+					NonBoxingUnionDiagnostics.UnionInvalidType,
+					reportLocation,
+					MessageFormatArguments: [$"Unbounded generic type '{field.TypeInfo.MinimallyQualifiedName}' is invalid and cannot be used with NonBoxingUnion"]));
+			}
+			if (field.TypeInfo.IsRefStruct)
+			{
+				tmpDiagnostics.Add(new DiagnosticData(
+					NonBoxingUnionDiagnostics.UnionInvalidType,
+					reportLocation,
+					MessageFormatArguments: [$"'{field.TypeInfo.MinimallyQualifiedName}' disallows boxing and cannot be used in a union type"]));
+			}
+			if (field.TypeInfo.IsVoid)
+			{
+				tmpDiagnostics.Add(new DiagnosticData(
+					NonBoxingUnionDiagnostics.UnionInvalidType,
+					reportLocation,
+					MessageFormatArguments: [$"'{field.TypeInfo.MinimallyQualifiedName}' is an invalid type"]));
+			}
+		}
+
 		if (source.HasMultipleAttributes)
 		{
 			tmpDiagnostics.Add(new DiagnosticData(

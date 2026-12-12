@@ -92,6 +92,14 @@ internal static class NonBoxingUnionDiagnostics
 		defaultSeverity: DiagnosticSeverity.Error,
 		isEnabledByDefault: true);
 
+	internal static readonly DiagnosticDescriptor UnionInvalidType = new(
+		id: "NBU012",
+		title: "Invalid Union Type",
+		messageFormat: "{0}",
+		category: "NonBoxingUnion",
+		defaultSeverity: DiagnosticSeverity.Error,
+		isEnabledByDefault: true);
+
 	internal static readonly DiagnosticDescriptor UserDefinedCtorShouldOnlyContainGenericType = new(
 		id: "NBU050",
 		title: "Non Generic Type in User Defined Constructor",

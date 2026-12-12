@@ -137,9 +137,13 @@ internal static class Helpers
 		return new TypeInfo(
 			typeSymbol.ToDisplayString(Format),
 			typeSymbol.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(Format),
+			typeSymbol.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
 			type,
 			isUserDefined,
-			typeSymbol.IsSealed);
+			typeSymbol.IsSealed,
+			typeSymbol.IsRefLikeType || typeSymbol is ITypeParameterSymbol { AllowsRefLikeType: true },
+			typeSymbol is INamedTypeSymbol { IsUnboundGenericType: true },
+			typeSymbol.SpecialType is SpecialType.System_Void);
 	}
 
 	private static FieldInfo GetFieldInfo(ITypeSymbol typeSymbol, Compilation? compilation, bool isUserDefined, bool enableStructPacking, HashSet<string> existingNames, ref int fieldCount, ref int enumCount, bool extractNullable = true)
