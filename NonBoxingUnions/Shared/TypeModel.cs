@@ -4,7 +4,7 @@ using System;
 
 namespace NonBoxingUnions.Shared;
 
-internal readonly record struct ContainingType(string Name, string FullName, FieldType Type, bool IsRecord, bool IsPartial, EquatableLocation Location);
+internal readonly record struct ContainingType(string Name, string FullName, FieldType Type, TypeDeclarationQualifiers Qualifiers, EquatableLocation Location);
 
 internal readonly record struct TypeInfo(string FullyQualifiedName, string RawFullyQualifiedName, string MinimallyQualifiedName, FieldType Type, bool IsSealed, UserDefinedConstructor? UserDefined, InvalidTypes InvalidTypes, EquatableLocation Location)
 {
@@ -37,9 +37,7 @@ internal readonly record struct TypeModel(
 	EquatableArray<ContainingType> ContainingTypes,
 	EquatableArray<DuplicateType> DuplicateTypes,
 	EquatableArray<FieldInfo> Parameters,
-	bool IsPartial,
-	bool IsRecord,
-	bool IsRefStruct,
+	TypeDeclarationQualifiers Qualifiers,
 	bool EnableStrictValueTypeMatching,
 	bool HasMultipleAttributes,
 	EquatableLocation Location);
@@ -52,6 +50,16 @@ internal enum InvalidTypes
 	UnboundGeneric = 1 << 1,
 	Void = 1 << 2,
 	Null = 1 << 3
+}
+
+[Flags]
+internal enum TypeDeclarationQualifiers
+{
+	None = 0,
+	Partial = 1 << 0,
+	Record = 1 << 1,
+	RefStruct = 1 << 2,
+	FileLocal = 1 << 3
 }
 
 internal enum FieldType

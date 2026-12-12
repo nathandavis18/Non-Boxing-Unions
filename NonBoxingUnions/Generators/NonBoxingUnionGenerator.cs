@@ -54,7 +54,7 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 			CodeBuilder cb = new(source.Namespace);
 			foreach (ContainingType type in source.ContainingTypes)
 			{
-				string parentKind = (type.Type, type.IsRecord) switch
+				string parentKind = (type.Type, type.Qualifiers.HasFlag(TypeDeclarationQualifiers.Record)) switch
 				{
 					(FieldType.Interface, _) => "interface",
 					(FieldType.Class, true) => "record",

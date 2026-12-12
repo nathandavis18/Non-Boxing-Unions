@@ -20,18 +20,18 @@ internal static class NonBoxingUnionDiagnostics
 		defaultSeverity: DiagnosticSeverity.Error,
 		isEnabledByDefault: true);
 
-	internal static readonly DiagnosticDescriptor UnionMustBePartialRule = new(
+	internal static readonly DiagnosticDescriptor UnionDeclarationIsInvalid = new(
 		id: "NBU003",
 		title: "Invalid Struct Declaration",
-		messageFormat: "NonBoxingUnion '{0}' must be declared as `partial`",
+		messageFormat: "NonBoxingUnion '{0}' must {1}",
 		category: "NonBoxingUnion",
 		defaultSeverity: DiagnosticSeverity.Error,
 		isEnabledByDefault: true);
 
-	internal static readonly DiagnosticDescriptor AllEnclosingTypesMustBePartialRule = new(
+	internal static readonly DiagnosticDescriptor EnclosingTypeIsInvalid = new(
 		id: "NBU004",
 		title: "Invalid Enclosing Type Declaration",
-		messageFormat: "The enclosing types of NonBoxingUnion '{0}' must be declared as partial: {1}",
+		messageFormat: "The enclosing type of NonBoxingUnion '{0}' must {1}",
 		category: "NonBoxingUnion",
 		defaultSeverity: DiagnosticSeverity.Error,
 		isEnabledByDefault: true);
@@ -60,14 +60,6 @@ internal static class NonBoxingUnionDiagnostics
 		defaultSeverity: DiagnosticSeverity.Error,
 		isEnabledByDefault: true);
 
-	internal static readonly DiagnosticDescriptor UnionMustNotBeRecordType = new(
-		id: "NBU008",
-		title: "Union Must Not Be A Record",
-		messageFormat: "NonBoxingUnion '{0}' must not be declared as a record",
-		category: "NonBoxingUnion",
-		defaultSeverity: DiagnosticSeverity.Error,
-		isEnabledByDefault: true);
-
 	internal static readonly DiagnosticDescriptor UserDefinedCtorRefTypeCanOnlyBeIn = new(
 		id: "NBU009",
 		title: "Invalid Union Constructor Parameter Ref Type",
@@ -84,16 +76,8 @@ internal static class NonBoxingUnionDiagnostics
 		defaultSeverity: DiagnosticSeverity.Error,
 		isEnabledByDefault: true);
 
-	internal static readonly DiagnosticDescriptor UnionCannotBeRefStruct = new(
-		id: "NBU011",
-		title: "NonBoxingUnion Must Not Be A Ref Struct",
-		messageFormat: "NonBoxingUnion '{0}' must not have the 'ref' qualifier",
-		category: "NonBoxingUnion",
-		defaultSeverity: DiagnosticSeverity.Error,
-		isEnabledByDefault: true);
-
 	internal static readonly DiagnosticDescriptor UnionInvalidType = new(
-		id: "NBU012",
+		id: "NBU011",
 		title: "Invalid Union Type",
 		messageFormat: "{0}",
 		category: "NonBoxingUnion",

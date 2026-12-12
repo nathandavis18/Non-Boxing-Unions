@@ -12,14 +12,6 @@ internal static class ModelVerification
 	{
 		List<DiagnosticData> tmpDiagnostics = [];
 
-		if (source.IsRefStruct)
-		{
-			tmpDiagnostics.Add(new DiagnosticData(
-				NonBoxingUnionDiagnostics.UnionCannotBeRefStruct,
-				source.Location.ToLocation(),
-				source.Name));
-		}
-
 		foreach (var field in source.Parameters.Where(f => f.TypeInfo.InvalidTypes is not InvalidTypes.None))
 		{
 			if (field.TypeInfo.InvalidTypes.HasFlag(InvalidTypes.Null))
@@ -54,6 +46,34 @@ internal static class ModelVerification
 			}
 		}
 
+		foreach (DuplicateType duplicate in source.DuplicateTypes)
+		{
+			tmpDiagnostics.Add(new DiagnosticData(
+				NonBoxingUnionDiagnostics.DuplicateUnionTypeRule,
+				duplicate.Location.ToLocation(),
+				source.Name));
+		}
+
+		foreach (ContainingType containingType in source.ContainingTypes)
+		{
+			if (!containingType.Qualifiers.HasFlag(TypeDeclarationQualifiers.Partial))
+			{
+				tmpDiagnostics.Add(new DiagnosticData(
+					NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid,
+					containingType.Location.ToLocation(),
+					source.Name,
+					"be declared as partial"));
+			}
+			if (containingType.Qualifiers.HasFlag(TypeDeclarationQualifiers.FileLocal))
+			{
+				tmpDiagnostics.Add(new DiagnosticData(
+					NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid,
+					containingType.Location.ToLocation(),
+					source.Name,
+					"not be file local"));
+			}
+		}
+
 		if (source.HasMultipleAttributes)
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
@@ -70,37 +90,40 @@ internal static class ModelVerification
 				source.Name));
 		}
 
-		foreach (DuplicateType duplicate in source.DuplicateTypes)
+		if (source.Qualifiers.HasFlag(TypeDeclarationQualifiers.RefStruct))
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
-				NonBoxingUnionDiagnostics.DuplicateUnionTypeRule,
-				duplicate.Location.ToLocation(),
-				source.Name));
-		}
-
-		if (!source.IsPartial)
-		{
-			tmpDiagnostics.Add(new DiagnosticData(
-				NonBoxingUnionDiagnostics.UnionMustBePartialRule,
-				source.Location.ToLocation(),
-				source.Name));
-		}
-
-		if (source.ContainingTypes.Any(t => !t.IsPartial))
-		{
-			tmpDiagnostics.Add(new DiagnosticData(
-				NonBoxingUnionDiagnostics.AllEnclosingTypesMustBePartialRule,
+				NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid,
 				source.Location.ToLocation(),
 				source.Name,
-				string.Join(",", source.ContainingTypes.Where(t => !t.IsPartial).Select(t => t.Name))));
+				"not be a 'ref struct'"));
 		}
 
-		if (source.IsRecord)
+		if (!source.Qualifiers.HasFlag(TypeDeclarationQualifiers.Partial))
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
-				NonBoxingUnionDiagnostics.UnionMustNotBeRecordType,
+				NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid,
 				source.Location.ToLocation(),
-				source.Name));
+				source.Name,
+				"be declared as 'partial'"));
+		}
+
+		if (source.Qualifiers.HasFlag(TypeDeclarationQualifiers.Record))
+		{
+			tmpDiagnostics.Add(new DiagnosticData(
+				NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid,
+				source.Location.ToLocation(),
+				source.Name,
+				"not be a 'record'"));
+		}
+
+		if (source.Qualifiers.HasFlag(TypeDeclarationQualifiers.FileLocal))
+		{
+			tmpDiagnostics.Add(new DiagnosticData(
+				NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid,
+				source.Location.ToLocation(),
+				source.Name,
+				"not be file local"));
 		}
 
 		diagnostics = tmpDiagnostics;

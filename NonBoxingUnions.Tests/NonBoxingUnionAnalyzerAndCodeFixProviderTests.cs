@@ -59,7 +59,7 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 			$$"""
 			namespace NonBoxingUnions.Tests;
 
-			{|{{NonBoxingUnionDiagnostics.UnionMustBePartialRule.Id}}:[NonBoxingUnion<int, char>]
+			{|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:[NonBoxingUnion<int, char>]
 			public struct MyUnion;|}
 			""";
 
@@ -77,7 +77,7 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 			{
 			    class InnerDummy
 			    {
-			        {|{{NonBoxingUnionDiagnostics.AllEnclosingTypesMustBePartialRule.Id}}:[NonBoxingUnion<int, char>]
+			        {|{{NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid.Id}}:[NonBoxingUnion<int, char>]
 			        public partial struct MyUnion;|}
 			    }
 			}
@@ -177,8 +177,36 @@ public class NonBoxingUnionAnalyzerAndCodeFixProviderTests
 			$$"""
 			namespace NonBoxingUnions.Tests;
 
-			{|{{NonBoxingUnionDiagnostics.UnionMustNotBeRecordType.Id}}:[NonBoxingUnion<int, char>]
+			{|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:[NonBoxingUnion<int, char>]
 			public partial record struct MyUnion;|}
+			""";
+
+		await VerifyAnalyzer(testCode);
+	}
+
+	[Test]
+	public async Task AnalyzerMarksUnionsDeclaredAsRefStruct()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			{|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:[NonBoxingUnion<int, char>]
+			public partial ref struct MyUnion;|}
+			""";
+
+		await VerifyAnalyzer(testCode);
+	}
+
+	[Test]
+	public async Task AnalyzerMarksUnionsDeclaredAsFileLocal()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			{|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:[NonBoxingUnion<int, char>]
+			file partial struct MyUnion;|}
 			""";
 
 		await VerifyAnalyzer(testCode);

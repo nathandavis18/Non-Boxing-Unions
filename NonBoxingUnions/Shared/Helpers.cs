@@ -45,12 +45,17 @@ internal static class Helpers
 		INamedTypeSymbol? current = typeSymbol.ContainingType;
 		while (current is not null)
 		{
+			TypeDeclarationQualifiers containingQualifiers = current.IsRecord ? TypeDeclarationQualifiers.Record : TypeDeclarationQualifiers.None;
+			if (IsSymbolPartial(current))
+				containingQualifiers |= TypeDeclarationQualifiers.Partial;
+			if (current.IsFileLocal)
+				containingQualifiers |= TypeDeclarationQualifiers.FileLocal;
+
 			containingTypes.Push(new ContainingType(
 				current.Name,
 				current.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
 				current.IsValueType ? FieldType.Struct : current.TypeKind is TypeKind.Interface ? FieldType.Interface : FieldType.Class,
-				current.IsRecord,
-				IsSymbolPartial(current),
+				containingQualifiers,
 				new EquatableLocation(current.Locations.FirstOrDefault() ?? Location.None)));
 
 			current = current.ContainingType;
@@ -93,6 +98,14 @@ internal static class Helpers
 
 		IEnumerable<FieldInfo> combinedFields = [.. userFields, .. otherFields];
 
+		TypeDeclarationQualifiers qualifiers = IsSymbolPartial(typeSymbol) ? TypeDeclarationQualifiers.Partial : TypeDeclarationQualifiers.None;
+		if (typeSymbol.IsRecord)
+			qualifiers |= TypeDeclarationQualifiers.Record;
+		if (typeSymbol.IsRefLikeType)
+			qualifiers |= TypeDeclarationQualifiers.RefStruct;
+		if (typeSymbol.IsFileLocal)
+			qualifiers |= TypeDeclarationQualifiers.FileLocal;
+
 		return new TypeModel(
 			typeSymbol.ToDisplayString(EscapedNameOnlyFormat),
 			typeNamespace,
@@ -100,9 +113,7 @@ internal static class Helpers
 			containingTypes.ToEquatableArray(),
 			duplicateTypes.ToEquatableArray(),
 			combinedFields.ToEquatableArray(),
-			IsSymbolPartial(typeSymbol),
-			typeSymbol.IsRecord,
-			typeSymbol.IsRefLikeType,
+			qualifiers,
 			enableStrictValueTypeMatching,
 			typeSymbol.GetAttributes().Count(a => a.AttributeClass?.ToDisplayString(AttributeNameFormat) == $"{Constants.AttributeNamespace}.{Constants.AttributeName}") > 1,
 			new EquatableLocation(typeSymbol.Locations.FirstOrDefault() ?? Location.None));
