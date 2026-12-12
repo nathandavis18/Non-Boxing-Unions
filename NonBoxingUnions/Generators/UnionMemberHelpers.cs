@@ -206,10 +206,10 @@ internal static class UnionMemberHelpers
 					public static bool {GenericConvertMethod}<TIn, TOut>(TIn value, {NotNullAttribute}out TOut? output) =>
 					    {unconstrainedSubType}<TIn, TOut>.{convertMethod}(value, out output);
 					""");
+				cb.AppendLine();
 			}
 			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic) >= 1 && fields.Count(f => f.TypeInfo.Type.HasValueTypeConstraint) >= 1)
 			{
-				cb.AppendLine();
 				cb.AppendLine(
 					$"""
 					{aggressiveInline}
@@ -238,6 +238,7 @@ internal static class UnionMemberHelpers
 					    {structToGenericSubType}<TIn, TOut>.{convertMethod}(value, out output);
 					""");
 
+				cb.AppendLine();
 				using (cb.WriteBlock($"private static class {genericToStructSubType}<TIn, TOut> where TOut : struct"))
 				{
 					cb.AppendLine($"private static readonly bool {isSameType} = typeof(TIn) == typeof(TOut);");
@@ -379,7 +380,6 @@ internal static class UnionMemberHelpers
 				cb.AppendLine();
 			}
 
-			cb.AppendLine();
 			cb.AppendLine(aggressiveInline);
 			using (cb.WriteBlock($"internal static bool {ConverterUnwrap}<T>(T? value, out T output) where T : struct"))
 			{
@@ -401,28 +401,31 @@ internal static class UnionMemberHelpers
 				cb.AppendLine("return true;");
 			}
 
-			cb.AppendLine();
-			cb.AppendLine(aggressiveInline);
-			using (cb.WriteBlock($"internal static bool {ConverterUnwrapGeneric}<T1, T2>(T1 value, out T2 output) where T2 : struct"))
+			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic) >= 1 && fields.Count(f => f.TypeInfo.Type.HasValueTypeConstraint) >= 1)
 			{
-				cb.AppendLine($"T2? tmp = {unsafeAs}<T1, T2?>(ref value);");
-				using (cb.WriteBlock("if (tmp.HasValue)"))
+				cb.AppendLine();
+				cb.AppendLine(aggressiveInline);
+				using (cb.WriteBlock($"internal static bool {ConverterUnwrapGeneric}<T1, T2>(T1 value, out T2 output) where T2 : struct"))
 				{
-					cb.AppendLine("output = tmp.Value;");
-					cb.AppendLine("return true;");
+					cb.AppendLine($"T2? tmp = {unsafeAs}<T1, T2?>(ref value);");
+					using (cb.WriteBlock("if (tmp.HasValue)"))
+					{
+						cb.AppendLine("output = tmp.Value;");
+						cb.AppendLine("return true;");
+					}
+
+					cb.AppendLine("output = default;");
+					cb.AppendLine("return false;");
 				}
 
-				cb.AppendLine("output = default;");
-				cb.AppendLine("return false;");
-			}
-
-			cb.AppendLine();
-			cb.AppendLine(aggressiveInline);
-			using (cb.WriteBlock($"internal static bool {ConverterWrapGeneric}<T1, T2>(T1 value, out T2? output) where T2 : struct"))
-			{
-				cb.AppendLine($"T2 tmp = {unsafeAs}<T1, T2>(ref value);");
-				cb.AppendLine("output = tmp;");
-				cb.AppendLine("return true;");
+				cb.AppendLine();
+				cb.AppendLine(aggressiveInline);
+				using (cb.WriteBlock($"internal static bool {ConverterWrapGeneric}<T1, T2>(T1 value, out T2? output) where T2 : struct"))
+				{
+					cb.AppendLine($"T2 tmp = {unsafeAs}<T1, T2>(ref value);");
+					cb.AppendLine("output = tmp;");
+					cb.AppendLine("return true;");
+				}
 			}
 
 			cb.AppendLine();
@@ -455,36 +458,42 @@ internal static class UnionMemberHelpers
 				cb.AppendLine("return false;");
 			}
 
-			cb.AppendLine();
-			cb.AppendLine(aggressiveInline);
-			using (cb.WriteBlock($"private static bool {wrapGeneric}<T1, T2>(T1 value, out T2 output) where T1 : struct"))
+			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic) >= 1 && fields.Count(f => f.TypeInfo.Type.HasValueTypeConstraint) >= 1)
 			{
-				cb.AppendLine("T1? tmp = value;");
-				cb.AppendLine($"output = {unsafeAs}<T1?, T2>(ref tmp);");
-				cb.AppendLine("return true;");
-			}
-
-			cb.AppendLine();
-			cb.AppendLine(aggressiveInline);
-			using (cb.WriteBlock($"private static bool {unwrapGeneric}<T1, T2>(T1? value, {NotNullAttribute}out T2? output) where T1 : struct"))
-			{
-				using (cb.WriteBlock("if (value.HasValue)"))
+				cb.AppendLine();
+				cb.AppendLine(aggressiveInline);
+				using (cb.WriteBlock($"private static bool {wrapGeneric}<T1, T2>(T1 value, out T2 output) where T1 : struct"))
 				{
-					cb.AppendLine("T1 tmp = value.Value;");
-					cb.AppendLine($"output = {unsafeAs}<T1, T2>(ref tmp)!;");
+					cb.AppendLine("T1? tmp = value;");
+					cb.AppendLine($"output = {unsafeAs}<T1?, T2>(ref tmp);");
 					cb.AppendLine("return true;");
 				}
+
 				cb.AppendLine();
-				cb.AppendLine("output = default;");
-				cb.AppendLine("return false;");
+				cb.AppendLine(aggressiveInline);
+				using (cb.WriteBlock($"private static bool {unwrapGeneric}<T1, T2>(T1? value, {NotNullAttribute}out T2? output) where T1 : struct"))
+				{
+					using (cb.WriteBlock("if (value.HasValue)"))
+					{
+						cb.AppendLine("T1 tmp = value.Value;");
+						cb.AppendLine($"output = {unsafeAs}<T1, T2>(ref tmp)!;");
+						cb.AppendLine("return true;");
+					}
+					cb.AppendLine();
+					cb.AppendLine("output = default;");
+					cb.AppendLine("return false;");
+				}
 			}
 
-			cb.AppendLine();
-			cb.AppendLine(aggressiveInline);
-			using (cb.WriteBlock($"private static bool {ConverterNoConversion}<T1, T2>(T1 _, {NotNullAttribute}out T2? output)"))
+			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic) >= 2)
 			{
-				cb.AppendLine("output = default;");
-				cb.AppendLine("return false;");
+				cb.AppendLine();
+				cb.AppendLine(aggressiveInline);
+				using (cb.WriteBlock($"private static bool {ConverterNoConversion}<T1, T2>(T1 _, {NotNullAttribute}out T2? output)"))
+				{
+					cb.AppendLine("output = default;");
+					cb.AppendLine("return false;");
+				}
 			}
 		}
 	}

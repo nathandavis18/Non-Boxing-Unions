@@ -100,7 +100,7 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				cb.AppendLine("}");
 			}
 
-			if (!source.EnableStrictValueTypeMatching && source.Parameters.Any(p => p.TypeInfo.Type.RequiresDiscriminatedField))
+			if (!source.EnableStrictValueTypeMatching)
 			{
 				cb.AppendLine();
 				cb.AppendGeneratedCodeAttribute();
