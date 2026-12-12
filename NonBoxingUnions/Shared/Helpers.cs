@@ -245,7 +245,10 @@ internal static class Helpers
 			return attributeData.ConstructorArguments[0].Values.Select(t => (t.IsNull ? null : (ITypeSymbol)t.Value!, argument.GetLocation()));
 		}
 
-		GenericNameSyntax genericName = attributeSyntax.Name.DescendantNodesAndSelf().OfType<GenericNameSyntax>().First();
+		GenericNameSyntax? genericName = attributeSyntax.Name.DescendantNodesAndSelf().OfType<GenericNameSyntax>().FirstOrDefault();
+		if (genericName is null)
+			return attributeData.AttributeClass!.TypeArguments.Select(t => ((ITypeSymbol?)t, attributeSyntax.GetLocation()));
+
 		return attributeData.AttributeClass!.TypeArguments
 			.Zip(genericName.TypeArgumentList.Arguments, (argument, generic) => ((ITypeSymbol?)argument, generic.GetLocation()));
 	}
