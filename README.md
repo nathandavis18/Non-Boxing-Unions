@@ -80,13 +80,21 @@ Note that if you declare a non boxing union as an enclosed type, the enclosing t
 
 # Benchmark Data
 
-This is some quick benchmark data, showcasing the difference between my union (methods marked with CustomUnionXXX) vs the built in union (methods marked with BuiltInUnion).
-This benchmark was calculated using unions with `int`, `double`, `float`, and `decimal`. For the generic unions, `decimal` was the generic parameter instead of being explicitly marked.
-You can see that my union is around 2.5x faster when all types are known to be value types or `EnableStrictTypeCheck` is enabled. Even with an unconstrained generic, my union still performs slightly better than the built in union in terms of speed.
-I am still working to optimize the unconstrained generic path, and while it won't get as low as when all types are known to be value types, I am hoping I can close that gap and extend the gap with the built in `union` types.
+These benchmarks were done with BenchmarkDotNet. While the specific performance will vary based on your hardware, this gives the general idea of how this union compares to the built in `union` type. These benchmarks were done using `int`, `double`, `float`, and `decimal` as the types. The generic unions took in `decimal`, or `float` and `decimal` for the double unconstrained generic unions.
 
-<img width="1880" height="397" alt="Screenshot 2026-12-08 004229" src="https://github.com/user-attachments/assets/c85cdbb8-f00b-423c-adc7-06bfdb38ac1c" />
+As you will see from these benchmarks, these `NonBoxingUnion`'s are about 2x as fast in hot loops compared to the built in `union` when working strictly with value types and up to 1 unconstrained generic field.
+Increasing the number of unconstrained generic types prevents certain optimizations from being done when handling those types, as I have to rely on reflection to ensure no boxing conversion happens.
+Despite this, a double unconstrained `NonBoxingUnion` still outperforms the built in `union` type when working with value types in hot loops.
 
+* `CreateAndReturnBuiltInUnion` - The built in `union` type
+* `CreateAndReturnCustomUnion` - A standard `NonBoxingUnion`
+* `CreateAndReturnCustomGenericUnionConstrainedToStruct` - A generic `NonBoxingUnion`, where `T` is constrained to `struct`
+* `CreateAndReturnCustomGenericUnion` - A generic `NonBoxingUnion`, where `T` is unconstrained
+* `CreateAndReturnCustomGenericUnionStrict` - A generic `NonBoxingUnion` with `EnableStrictTypeCheck = true`
+* `CreateAndReturnCustomGenericUnionDoubleUnconstrained` - A generic `NonBoxingUnion` with 2 unconstrained types `T1` and `T2`
+* `CreateAndReturnCustomGenericUnionDoubleUnconstrainedStrict` - A generic `NonBoxingUnion` with 2 unconstrained types `T1` and `T2` with `EnableStrictTypeCheck = true`
+
+<img width="1763" height="511" alt="image" src="https://github.com/user-attachments/assets/95be90f5-d111-4e13-b862-f035c6b499a3" />
 
 # Known Issues
 
