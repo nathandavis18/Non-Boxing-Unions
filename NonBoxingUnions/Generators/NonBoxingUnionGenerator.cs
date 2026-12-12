@@ -48,7 +48,7 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 	{
 		context.RegisterSourceOutput(declarations, static (spc, source) =>
 		{
-			if (!ModelVerification.IsModelValid(source, out _, Location.None))
+			if (!ModelVerification.IsModelValid(source, out _))
 				return;
 
 			CodeBuilder cb = new(source.Namespace);

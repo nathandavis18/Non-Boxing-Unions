@@ -46,25 +46,24 @@ internal static class UnionMemberHelpers
 
 	internal static void AppendConstructors(CodeBuilder cb, TypeModel model)
 	{
-		for (int i = 0; i < model.Constructors.Length; ++i)
+		foreach (FieldInfo field in model.Parameters.Where(p => p.TypeInfo.UserDefined is not null))
 		{
-			ConstructorParameter parameter = model.Constructors[i];
-			if (parameter.RefKind is not RefKind.In and not RefKind.None)
+			UserDefinedConstructor userDefined = field.TypeInfo.UserDefined!.Value;
+			if (userDefined.RefKind is not RefKind.In and not RefKind.None)
 				continue;
 
-			FieldInfo field = model.Parameters[i];
-
-			string? prefix = parameter.RefKind is RefKind.In ? "in " : parameter.IsParams ? "params " : null;
-			using (cb.WriteBlock($"public partial {model.Name}({prefix}{parameter.FullyQualifiedName} {parameter.Name})"))
+			string? prefix = userDefined.RefKind is RefKind.In ? "in " : userDefined.IsParams ? "params " : null;
+			using (cb.WriteBlock($"public partial {model.Name}({prefix}{field.TypeInfo.FullyQualifiedName} {userDefined.ParameterName})"))
 			{
 				cb.AppendLine($"{TagFieldIdentifier} = {TagEnumIdentifier}.{field.EnumIdentifier};");
 				if (field.TypeInfo.Type is FieldType.Unmanaged)
-					cb.AppendLine($"{PackableFieldIdentifier} = new {PackedStructIdentifier}({parameter.Name});");
+					cb.AppendLine($"{PackableFieldIdentifier} = new {PackedStructIdentifier}({userDefined.ParameterName});");
 				else
-					cb.AppendLine($"{GetFieldName(field)} = {parameter.Name};");
+					cb.AppendLine($"{GetFieldName(field)} = {userDefined.ParameterName};");
 			}
 		}
-		foreach (FieldInfo field in model.Parameters.Where(p => !p.TypeInfo.IsUserDefined))
+
+		foreach (FieldInfo field in model.Parameters.Where(p => p.TypeInfo.UserDefined is null))
 		{
 			using (cb.WriteBlock($"public {model.Name}({field.TypeInfo.FullyQualifiedName} value)"))
 			{

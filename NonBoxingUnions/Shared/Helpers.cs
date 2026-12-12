@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System.Collections.Generic;
+using System.Collections.Immutable;
 using System.Linq;
 
 namespace NonBoxingUnions.Shared;
@@ -55,8 +56,7 @@ internal static class Helpers
 			current = current.ContainingType;
 		}
 
-		List<ITypeSymbol> userFieldsInfo = [];
-		List<ConstructorParameter> userCtors = [];
+		List<(ITypeSymbol type, UserDefinedConstructor ctor, Location location)> userFieldsInfo = [];
 		foreach (IMethodSymbol constructor in typeSymbol.InstanceConstructors)
 		{
 			if (constructor.DeclaringSyntaxReferences.Any(r => r.SyntaxTree.FilePath.EndsWith(".g.cs")) || constructor.Parameters.Length != 1)
@@ -68,13 +68,16 @@ internal static class Helpers
 					parameter.Type.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
 					new EquatableLocation(constructor.Locations.FirstOrDefault(l => l.IsInSource) ?? Location.None)));
 
-			userFieldsInfo.Add(parameter.Type);
+			Location? location = null;
+			if (parameter.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() is ParameterSyntax paramSyntax)
+				location = paramSyntax.Type?.GetLocation();
+			if (location is null)
+				location = parameter.Locations.FirstOrDefault();
 
-			userCtors.Add(new ConstructorParameter(
+			userFieldsInfo.Add((parameter.Type, new UserDefinedConstructor(
 				parameter.ToDisplayString(EscapedNameOnlyFormat),
-				parameter.Type.ToDisplayString(Format),
 				parameter.RefKind,
-				parameter.IsParams));
+				parameter.IsParams), location ?? Location.None));
 		}
 
 		enableStructPacking &= !ContainsOpenTypeParameter(typeSymbol);
@@ -83,10 +86,10 @@ internal static class Helpers
 		int enumCount = 1;
 
 		IEnumerable<FieldInfo> userFields = userFieldsInfo.Select(f => 
-			GetFieldInfo(f, compilation, true, enableStructPacking, existingNames, ref fieldCount, ref enumCount));
+			GetFieldInfo(f.type, compilation, f.ctor, f.location, enableStructPacking, existingNames, ref fieldCount, ref enumCount));
 
 		IEnumerable<FieldInfo> otherFields = types.Select(f =>
-			GetFieldInfo(f.Item1, compilation, false, enableStructPacking, existingNames, ref fieldCount, ref enumCount));
+			GetFieldInfo(f.Item1, compilation, null, f.Item2, enableStructPacking, existingNames, ref fieldCount, ref enumCount));
 
 		IEnumerable<FieldInfo> combinedFields = [.. userFields, .. otherFields];
 
@@ -97,12 +100,12 @@ internal static class Helpers
 			containingTypes.ToEquatableArray(),
 			duplicateTypes.ToEquatableArray(),
 			combinedFields.ToEquatableArray(),
-			userCtors.ToEquatableArray(),
 			IsSymbolPartial(typeSymbol),
 			typeSymbol.IsRecord,
 			typeSymbol.IsRefLikeType,
 			enableStrictValueTypeMatching,
-			typeSymbol.GetAttributes().Count(a => a.AttributeClass?.ToDisplayString(AttributeNameFormat) == $"{Constants.AttributeNamespace}.{Constants.AttributeName}") > 1);
+			typeSymbol.GetAttributes().Count(a => a.AttributeClass?.ToDisplayString(AttributeNameFormat) == $"{Constants.AttributeNamespace}.{Constants.AttributeName}") > 1,
+			new EquatableLocation(typeSymbol.Locations.FirstOrDefault() ?? Location.None));
 	}
 
 	internal static bool ContainsOpenTypeParameter(ITypeSymbol type)
@@ -131,7 +134,7 @@ internal static class Helpers
 		return false;
 	}
 
-	private static TypeInfo GetTypeInfo(ITypeSymbol? typeSymbol, bool isUserDefined, bool enableStructPacking)
+	private static TypeInfo GetTypeInfo(ITypeSymbol? typeSymbol, UserDefinedConstructor? userDefined, bool enableStructPacking, Location location)
 	{
 		FieldType type = typeSymbol is null ? FieldType.Unknown : GetFieldType(typeSymbol, enableStructPacking);
 		InvalidTypes invalidTypes = typeSymbol is null ? InvalidTypes.Null : InvalidTypes.None;
@@ -147,18 +150,19 @@ internal static class Helpers
 			typeSymbol?.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(Format) ?? "",
 			typeSymbol?.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat) ?? "",
 			type,
-			isUserDefined,
 			typeSymbol?.IsSealed ?? false,
-			invalidTypes);
+			userDefined,
+			invalidTypes,
+			new EquatableLocation(location));
 	}
 
-	private static FieldInfo GetFieldInfo(ITypeSymbol? typeSymbol, Compilation? compilation, bool isUserDefined, bool enableStructPacking, HashSet<string> existingNames, ref int fieldCount, ref int enumCount, bool extractNullable = true)
+	private static FieldInfo GetFieldInfo(ITypeSymbol? typeSymbol, Compilation? compilation, UserDefinedConstructor? userDefined, Location location, bool enableStructPacking, HashSet<string> existingNames, ref int fieldCount, ref int enumCount, bool extractNullable = true)
 	{
-		TypeInfo typeInfo = GetTypeInfo(typeSymbol, isUserDefined, enableStructPacking);
+		TypeInfo typeInfo = GetTypeInfo(typeSymbol, userDefined, enableStructPacking, location);
 		bool canTypeBeNull = CanTypeBeNull(typeSymbol);
 		TypeNullabilityInfo nullabilityInfo = new(canTypeBeNull,
 			canTypeBeNull && typeSymbol?.IsValueType is true ?
-			GetTypeInfo(((INamedTypeSymbol)typeSymbol).TypeArguments[0], isUserDefined, enableStructPacking)
+			GetTypeInfo(((INamedTypeSymbol)typeSymbol).TypeArguments[0], userDefined, enableStructPacking, Location.None)
 			: null);
 
 		List<TypeInfo> assignableTo = [];
@@ -167,18 +171,18 @@ internal static class Helpers
 			if (extractNullable && typeInfo.Type.HasValueTypeConstraint && typeSymbol?.OriginalDefinition is { SpecialType: not SpecialType.System_Nullable_T })
 			{
 				INamedTypeSymbol nullableDef = compilation.GetSpecialType(SpecialType.System_Nullable_T);
-				assignableTo.Add(GetTypeInfo(nullableDef.Construct(typeSymbol), isUserDefined, enableStructPacking));
+				assignableTo.Add(GetTypeInfo(nullableDef.Construct(typeSymbol), null, enableStructPacking, Location.None));
 			}
 			else if (typeSymbol?.OriginalDefinition.SpecialType is SpecialType.System_Nullable_T)
 			{
 				ITypeSymbol underlyingType = ((INamedTypeSymbol)typeSymbol).TypeArguments[0];
 				int tmp = 0;
-				assignableTo.AddRange(GetFieldInfo(underlyingType, compilation, isUserDefined, enableStructPacking, existingNames, ref tmp, ref tmp, false).AssignableTo);
+				assignableTo.AddRange(GetFieldInfo(underlyingType, compilation, null, Location.None, enableStructPacking, existingNames, ref tmp, ref tmp, false).AssignableTo);
 			}
 			foreach (ITypeSymbol @interface in typeSymbol?.AllInterfaces ?? [])
-				assignableTo.Add(GetTypeInfo(@interface, isUserDefined, enableStructPacking));
+				assignableTo.Add(GetTypeInfo(@interface, null, enableStructPacking, Location.None));
 			for (ITypeSymbol? current = typeSymbol?.BaseType; current is not null; current = current.BaseType)
-				assignableTo.Add(GetTypeInfo(current, isUserDefined, enableStructPacking));
+				assignableTo.Add(GetTypeInfo(current, null, enableStructPacking, Location.None));
 		}
 
 		return new FieldInfo(
@@ -221,28 +225,32 @@ internal static class Helpers
 			if (attributeData.ConstructorArguments[0].IsNull)
 				return [(null, attributeSyntax.GetLocation())];
 
-			if (attributeSyntax.ArgumentList?.Arguments.FirstOrDefault() is not { } argument)
+			if (attributeSyntax.ArgumentList is not { Arguments.Count: > 0 } argList)
 				return [];
 
-			TypeOfExpressionSyntax[] typeOfExpressions =
-				argument.Expression switch
+			// Exclude property assignments like `SomeProp = typeof(...)`
+			ImmutableArray<AttributeArgumentSyntax> ctorArgs = argList.Arguments.Where(a => a.NameEquals is null).ToImmutableArray();
+			if (ctorArgs.Length == 0)
+				return [];
+
+			ExpressionSyntax[] typeOfExpressions =
+				ctorArgs[0].Expression switch
 				{
-					ArrayCreationExpressionSyntax array =>
-						[.. array.Initializer?.Expressions.OfType<TypeOfExpressionSyntax>() ?? []],
-
-					ImplicitArrayCreationExpressionSyntax array =>
-						[.. array.Initializer.Expressions.OfType<TypeOfExpressionSyntax>()],
-
-					_ => [.. attributeSyntax.ArgumentList!.Arguments
-								.SelectMany(a => a.DescendantNodesAndSelf())
-								.OfType<TypeOfExpressionSyntax>()]
+					ArrayCreationExpressionSyntax array => [.. array.Initializer?.Expressions ?? []],
+					ImplicitArrayCreationExpressionSyntax array => [.. array.Initializer.Expressions],
+					CollectionExpressionSyntax array => [.. array.Elements.OfType<ExpressionElementSyntax>().Select(e => e.Expression)],
+					_ => [.. ctorArgs.Select(a => a.Expression)]
 				};
 
-			if (attributeData.ConstructorArguments[0].Values.Length == typeOfExpressions.Length)
-				return attributeData.ConstructorArguments[0].Values.Where(kvp => kvp.Value is ITypeSymbol)
-					.Zip(typeOfExpressions, (ctor, @typeof) => (ctor.IsNull ? null : (ITypeSymbol)ctor.Value!, @typeof.GetLocation()));
+			List<(ITypeSymbol?, Location)> valuesToReturn = [];
+			for (int i = 0; i < attributeData.ConstructorArguments[0].Values.Length; ++i)
+			{
+				ExpressionSyntax expression = typeOfExpressions[i];
+				TypedConstant arg = attributeData.ConstructorArguments[0].Values[i];
+				valuesToReturn.Add((arg.IsNull ? null : (ITypeSymbol)arg.Value!, expression.GetLocation()));
+			}
 
-			return attributeData.ConstructorArguments[0].Values.Select(t => (t.IsNull ? null : (ITypeSymbol)t.Value!, argument.GetLocation()));
+			return valuesToReturn;
 		}
 
 		GenericNameSyntax? genericName = attributeSyntax.Name.DescendantNodesAndSelf().OfType<GenericNameSyntax>().FirstOrDefault();

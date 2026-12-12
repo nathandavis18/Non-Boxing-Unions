@@ -6,7 +6,7 @@ namespace NonBoxingUnions.Shared;
 
 internal readonly record struct ContainingType(string Name, string FullName, FieldType Type, bool IsRecord, bool IsPartial, EquatableLocation Location);
 
-internal readonly record struct TypeInfo(string FullyQualifiedName, string RawFullyQualifiedName, string MinimallyQualifiedName, FieldType Type, bool IsUserDefined, bool IsSealed, InvalidTypes InvalidTypes)
+internal readonly record struct TypeInfo(string FullyQualifiedName, string RawFullyQualifiedName, string MinimallyQualifiedName, FieldType Type, bool IsSealed, UserDefinedConstructor? UserDefined, InvalidTypes InvalidTypes, EquatableLocation Location)
 {
 	public bool Equals(TypeInfo other) =>
 		FullyQualifiedName == other.FullyQualifiedName && RawFullyQualifiedName == other.RawFullyQualifiedName && Type == other.Type && IsSealed == other.IsSealed && InvalidTypes == other.InvalidTypes;
@@ -17,7 +17,7 @@ internal readonly record struct TypeNullabilityInfo(bool IsNullable, TypeInfo? U
 
 internal readonly record struct FieldInfo(string FieldName, string EnumIdentifier, TypeInfo TypeInfo, TypeNullabilityInfo NullabilityInfo, EquatableArray<TypeInfo> AssignableTo);
 
-internal readonly record struct ConstructorParameter(string Name, string FullyQualifiedName, RefKind RefKind, bool IsParams);
+internal readonly record struct UserDefinedConstructor(string ParameterName, RefKind RefKind, bool IsParams);
 
 internal readonly record struct EquatableLocation(string FilePath, TextSpan Source, LinePositionSpan Position)
 {
@@ -37,12 +37,12 @@ internal readonly record struct TypeModel(
 	EquatableArray<ContainingType> ContainingTypes,
 	EquatableArray<DuplicateType> DuplicateTypes,
 	EquatableArray<FieldInfo> Parameters,
-	EquatableArray<ConstructorParameter> Constructors,
 	bool IsPartial,
 	bool IsRecord,
 	bool IsRefStruct,
 	bool EnableStrictValueTypeMatching,
-	bool HasMultipleAttributes);
+	bool HasMultipleAttributes,
+	EquatableLocation Location);
 
 [Flags]
 internal enum InvalidTypes

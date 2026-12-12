@@ -4,11 +4,11 @@ using System.Linq;
 
 namespace NonBoxingUnions.Shared;
 
-internal readonly record struct DiagnosticData(DiagnosticDescriptor Descriptor, Location Location, IEnumerable<Location>? AdditionalLocations = null, params string[] MessageFormatArguments);
+internal readonly record struct DiagnosticData(DiagnosticDescriptor Descriptor, Location Location, params string[] MessageFormatArguments);
 
 internal static class ModelVerification
 {
-	internal static bool IsModelValid(TypeModel source, out IReadOnlyList<DiagnosticData> diagnostics, Location reportLocation)
+	internal static bool IsModelValid(TypeModel source, out IReadOnlyList<DiagnosticData> diagnostics)
 	{
 		List<DiagnosticData> tmpDiagnostics = [];
 
@@ -16,8 +16,8 @@ internal static class ModelVerification
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.UnionCannotBeRefStruct,
-				reportLocation,
-				MessageFormatArguments: [source.Name]));
+				source.Location.ToLocation(),
+				source.Name));
 		}
 
 		foreach (var field in source.Parameters.Where(f => f.TypeInfo.InvalidTypes is not InvalidTypes.None))
@@ -26,31 +26,31 @@ internal static class ModelVerification
 			{
 				tmpDiagnostics.Add(new DiagnosticData(
 					NonBoxingUnionDiagnostics.UnionInvalidType,
-					reportLocation,
-					MessageFormatArguments: [$"Cannot use 'null' as a union type"]));
+					field.TypeInfo.Location.ToLocation(),
+					$"Cannot use 'null' as a union type"));
 				continue;
 			}
 			if (field.TypeInfo.InvalidTypes.HasFlag(InvalidTypes.UnboundGeneric))
 			{
 				tmpDiagnostics.Add(new DiagnosticData(
 					NonBoxingUnionDiagnostics.UnionInvalidType,
-					reportLocation,
-					MessageFormatArguments: [$"Cannot use unbounded generic '{field.TypeInfo.MinimallyQualifiedName}' as a union type"]));
+					field.TypeInfo.Location.ToLocation(),
+					$"Cannot use unbounded generic '{field.TypeInfo.MinimallyQualifiedName}' as a union type"));
 			}
 			if (field.TypeInfo.InvalidTypes.HasFlag(InvalidTypes.RefStruct))
 			{
 				string? additionalInfo = field.TypeInfo.Type is FieldType.Generic or FieldType.GenericReference or FieldType.GenericStruct ? "potential " : null;
 				tmpDiagnostics.Add(new DiagnosticData(
 					NonBoxingUnionDiagnostics.UnionInvalidType,
-					reportLocation,
-					MessageFormatArguments: [$"Cannot use {additionalInfo}ref struct '{field.TypeInfo.MinimallyQualifiedName}' as a union type"]));
+					field.TypeInfo.Location.ToLocation(),
+					$"Cannot use {additionalInfo}ref struct '{field.TypeInfo.MinimallyQualifiedName}' as a union type"));
 			}
 			if (field.TypeInfo.InvalidTypes.HasFlag(InvalidTypes.Void))
 			{
 				tmpDiagnostics.Add(new DiagnosticData(
 					NonBoxingUnionDiagnostics.UnionInvalidType,
-					reportLocation,
-					MessageFormatArguments: [$"Cannot use '{field.TypeInfo.MinimallyQualifiedName}' as a union type"]));
+					field.TypeInfo.Location.ToLocation(),
+					$"Cannot use '{field.TypeInfo.MinimallyQualifiedName}' as a union type"));
 			}
 		}
 
@@ -58,24 +58,23 @@ internal static class ModelVerification
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.MultipleAttributesNotAllowed,
-				reportLocation,
-				MessageFormatArguments: [source.Name]));
+				source.Location.ToLocation(),
+				source.Name));
 		}
 
 		if (source.Parameters.IsDefaultOrEmpty)
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.UnionMustDeclareTypeRule,
-				reportLocation,
-				MessageFormatArguments: [source.Name]));
+				source.Location.ToLocation(),
+				source.Name));
 		}
 
-		if (source.DuplicateTypes.Length > 0)
+		foreach (DuplicateType duplicate in source.DuplicateTypes)
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.DuplicateUnionTypeRule,
-				reportLocation,
-				source.DuplicateTypes.Select(t => t.Location.ToLocation()),
+				duplicate.Location.ToLocation(),
 				source.Name));
 		}
 
@@ -83,16 +82,15 @@ internal static class ModelVerification
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.UnionMustBePartialRule,
-				reportLocation,
-				MessageFormatArguments: [source.Name]));
+				source.Location.ToLocation(),
+				source.Name));
 		}
 
 		if (source.ContainingTypes.Any(t => !t.IsPartial))
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.AllEnclosingTypesMustBePartialRule,
-				reportLocation,
-				source.ContainingTypes.Where(t => !t.IsPartial).Select(t => t.Location.ToLocation()),
+				source.Location.ToLocation(),
 				source.Name,
 				string.Join(",", source.ContainingTypes.Where(t => !t.IsPartial).Select(t => t.Name))));
 		}
@@ -101,8 +99,8 @@ internal static class ModelVerification
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.UnionMustNotBeRecordType,
-				reportLocation,
-				MessageFormatArguments: source.Name));
+				source.Location.ToLocation(),
+				source.Name));
 		}
 
 		diagnostics = tmpDiagnostics;
