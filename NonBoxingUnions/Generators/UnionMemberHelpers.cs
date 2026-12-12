@@ -188,7 +188,7 @@ internal static class UnionMemberHelpers
 		const string createReader = "CreateReader";
 		const string isSameType = "IsSameType";
 		const string isSameNullableType = "IsSameNullableType";
-		const string isInterface = "IsInterface";
+		const string isAssignable = "IsAssignable";
 		const string isInNullableOfOut = "IsInNullableOfOut";
 		const string isOutNullableOfIn = "IsOutNullableOfIn";
 		const string unsafeAs = "global::System.Runtime.CompilerServices.Unsafe.As";
@@ -243,7 +243,7 @@ internal static class UnionMemberHelpers
 				{
 					cb.AppendLine($"private static readonly bool {isSameType} = typeof(TIn) == typeof(TOut);");
 					cb.AppendLine($"private static readonly bool {isSameNullableType} = typeof(TIn) == typeof(TOut?);");
-					cb.AppendLine($"private static readonly bool {isInterface} = typeof(TIn).IsInterface;");
+					cb.AppendLine($"private static readonly bool {isAssignable} = typeof(TIn).IsInterface || typeof(TIn) == typeof(ValueType) || typeof(TIn) == typeof(object) || (typeof(TOut).IsEnum && typeof(TIn) == typeof(global::System.Enum));");
 					cb.AppendLine($"private static readonly bool {isInNullableOfOut} = {isSameNullableType};");
 					cb.AppendLine($"private static readonly bool {isOutNullableOfIn} = {isSameType};");
 					cb.AppendLine();
@@ -256,7 +256,7 @@ internal static class UnionMemberHelpers
 							if ({isSameType})
 							    return {ConverterSameType}(value, out output);
 
-							if ({isInterface})
+							if ({isAssignable})
 							    return {ConverterBoxed}(value, out output);
 
 							if ({isInNullableOfOut})
@@ -275,7 +275,7 @@ internal static class UnionMemberHelpers
 							if ({isSameNullableType})
 							    return {ConverterSameType}(value, out output);
 
-							if ({isInterface})
+							if ({isAssignable})
 							    return {ConverterBoxed}(value, out output);
 
 							if ({isOutNullableOfIn})
@@ -291,7 +291,7 @@ internal static class UnionMemberHelpers
 				{
 					cb.AppendLine($"private static readonly bool {isSameType} = typeof(TIn) == typeof(TOut);");
 					cb.AppendLine($"private static readonly bool {isSameNullableType} = typeof(TIn?) == typeof(TOut);");
-					cb.AppendLine($"private static readonly bool {isInterface} = typeof(TOut).IsInterface;");
+					cb.AppendLine($"private static readonly bool {isAssignable} = typeof(TOut).IsInterface || typeof(TOut) == typeof(ValueType) || typeof(TOut) == typeof(object) || (typeof(TIn).IsEnum && typeof(TOut) == typeof(global::System.Enum));");
 					cb.AppendLine($"private static readonly bool {isInNullableOfOut} = {isSameType};");
 					cb.AppendLine($"private static readonly bool {isOutNullableOfIn} = {isSameNullableType};");
 					cb.AppendLine();
@@ -304,7 +304,7 @@ internal static class UnionMemberHelpers
 							if ({isSameType})
 							    return {ConverterSameType}(value, out output);
 
-							if ({isInterface})
+							if ({isAssignable})
 							    return {ConverterBoxed}(value, out output);
 
 							if ({isOutNullableOfIn})
@@ -323,7 +323,7 @@ internal static class UnionMemberHelpers
 							if ({isSameNullableType})
 							    return {ConverterSameType}(value, out output);
 
-							if ({isInterface})
+							if ({isAssignable})
 							    return {ConverterBoxed}(value, out output);
 
 							if ({isInNullableOfOut})
