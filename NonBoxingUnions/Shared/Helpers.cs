@@ -179,6 +179,8 @@ internal static class Helpers
 			return false;
 		if (symbol is INamedTypeSymbol { IsFileLocal: true })
 			return true;
+		if (symbol is IArrayTypeSymbol array)
+			return IsTypeFileLocal(array.ElementType);
 		if (symbol.ContainingType is ITypeSymbol containing)
 			return IsTypeFileLocal(containing);
 		if (symbol is INamedTypeSymbol named)
@@ -315,18 +317,8 @@ internal static class Helpers
 			return FieldType.Generic;
 		}
 
-		if (symbol is INamedTypeSymbol named)
-		{
-			bool isValueType = named.IsValueType;
-			while (named is not null)
-			{
-				isValueType &= named.IsValueType;
-				if (named.TypeArguments.Any(t => t is ITypeParameterSymbol))
-					return isValueType ? FieldType.GenericStruct : FieldType.GenericReference;
-
-				named = named.ContainingType;
-			}
-		}
+		if (symbol is not null && ContainsOpenTypeParameter(symbol))
+			return symbol.IsValueType ? FieldType.GenericStruct : FieldType.GenericReference;
 
 		if (symbol is IArrayTypeSymbol array && array.ElementType is ITypeParameterSymbol)
 			return FieldType.GenericReference;

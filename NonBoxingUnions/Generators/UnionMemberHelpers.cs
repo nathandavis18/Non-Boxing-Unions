@@ -515,7 +515,7 @@ internal static class UnionMemberHelpers
 							cb.AppendLine($"{ConverterHelper}.{ConverterWrap}({GetFieldName(field)}, out value),");
 						else if (currentField.TypeInfo.AreTypesEqual(field.NullabilityInfo.UnderlyingType))
 							cb.AppendLine($"{ConverterHelper}.{ConverterUnwrap}({GetFieldName(field)}, out value),");
-						else if (field.AssignableTo.Any(t => t.AreTypesEqual(currentField.TypeInfo)) || currentField.AssignableTo.Any(t => t.AreTypesEqual(field.TypeInfo)))
+						else if (field.AssignableTo.Any(t => t.AreTypesEqual(currentField.TypeInfo)) || currentField.AssignableTo.Any(t => t.AreTypesEqual(field.TypeInfo)) || field.TypeInfo.Type is FieldType.Interface || currentField.TypeInfo.Type is FieldType.Interface)
 							cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
 						else
 							cb.AppendLine($"{ConverterHelper}.{ConverterNoConversion}(out value),");

@@ -186,7 +186,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
             __Nbu__Tag.__Nbu__tag_id2 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
             __Nbu__Tag.__Nbu__tag_id3 => __Nbu__Converter.TryBoxedConversion(__nbu__field2, out value),
             __Nbu__Tag.__Nbu__tag_id4 => __Nbu__Converter.TryBoxedConversion(__nbu__field3, out value),
-            __Nbu__Tag.__Nbu__tag_id5 => __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id5 => __Nbu__Converter.TryBoxedConversion(__nbu__field4, out value),
             __Nbu__Tag.__Nbu__tag_id7 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
             _ => __Nbu__Converter.NoConversion(out value)
         };
@@ -205,7 +205,7 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
             __Nbu__Tag.__Nbu__tag_id2 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
             __Nbu__Tag.__Nbu__tag_id3 => __Nbu__Converter.TryBoxedConversion(__nbu__field2, out value),
             __Nbu__Tag.__Nbu__tag_id4 => __Nbu__Converter.TryBoxedConversion(__nbu__field3, out value),
-            __Nbu__Tag.__Nbu__tag_id5 => __Nbu__Converter.NoConversion(out value),
+            __Nbu__Tag.__Nbu__tag_id5 => __Nbu__Converter.TryBoxedConversion(__nbu__field4, out value),
             __Nbu__Tag.__Nbu__tag_id6 => __Nbu__Converter.TryBoxedConversion(__nbu__refTypeField, out value),
             _ => __Nbu__Converter.NoConversion(out value)
         };
