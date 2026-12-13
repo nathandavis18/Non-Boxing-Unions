@@ -70,7 +70,13 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 			}
 
 			cb.AppendLine("#pragma warning disable CS0693");
-			cb.AppendLine("#pragma warning disable IL2091");
+			cb.AppendLine("#pragma warning disable CS0162");
+			cb.AppendLine("#pragma warning disable CS0219");
+			cb.AppendLine("#pragma warning disable CS0414");
+			cb.AppendLine("#pragma warning disable CS0649");
+			cb.AppendLine("#pragma warning disable CS1591");
+			cb.AppendLine("#pragma warning disable CS8618");
+
 			cb.AppendUnionAttribute();
 			cb.AppendGeneratedCodeAttribute();
 			using (cb.WriteBlock($"readonly partial struct {source.FullName} : global::System.Runtime.CompilerServices.IUnion"))
@@ -106,8 +112,13 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 				cb.AppendGeneratedCodeAttribute();
 				UnionMemberHelpers.WriteValueConverter(cb, source.Parameters.AsImmutableArray());
 			}
+			cb.AppendLine("#pragma warning restore CS8618");
+			cb.AppendLine("#pragma warning restore CS1591");
+			cb.AppendLine("#pragma warning restore CS0649");
+			cb.AppendLine("#pragma warning restore CS0414");
+			cb.AppendLine("#pragma warning restore CS0219");
+			cb.AppendLine("#pragma warning restore CS0162");
 			cb.AppendLine("#pragma warning restore CS0693");
-			cb.AppendLine("#pragma warning restore IL2091");
 
 			spc.AddSource($"{GetFileHintName(source)}", SourceText.From(cb.ToString(), Encoding.UTF8));
 		});
