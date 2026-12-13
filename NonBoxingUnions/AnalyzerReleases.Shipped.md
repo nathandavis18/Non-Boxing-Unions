@@ -1,4 +1,18 @@
-﻿## Release 3.0.0
+﻿## Release 4.0.0
+
+### New Rules
+
+Rule ID |    Category    | Severity |        Notes
+--------|----------------|----------|------------------------
+NBU011  | NonBoxingUnion |  Error   | Union Has Invalid Type
+
+### Removed Rules
+
+Rule ID |    Category    | Severity |        Notes
+--------|----------------|----------|------------------------
+NBU008  | NonBoxingUnion |  Error   | Unions Must Not Be Records
+
+## Release 3.0.0
 
 ### New Rules
 
