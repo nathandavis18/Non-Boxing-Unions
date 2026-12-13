@@ -207,7 +207,7 @@ internal static class UnionMemberHelpers
 					""");
 				cb.AppendLine();
 			}
-			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic) >= 1 && fields.Count(f => f.TypeInfo.Type.HasValueTypeConstraint) >= 1)
+			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic or FieldType.GenericStruct) >= 1 && fields.Count(f => f.TypeInfo.Type.HasValueTypeConstraint) >= 1)
 			{
 				cb.AppendLine(
 					$"""
@@ -400,7 +400,7 @@ internal static class UnionMemberHelpers
 				cb.AppendLine("return true;");
 			}
 
-			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic) >= 1 && fields.Count(f => f.TypeInfo.Type.HasValueTypeConstraint) >= 1)
+			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic or FieldType.GenericStruct) >= 1 && fields.Count(f => f.TypeInfo.Type.HasValueTypeConstraint) >= 1)
 			{
 				cb.AppendLine();
 				cb.AppendLine(aggressiveInline);
@@ -457,7 +457,7 @@ internal static class UnionMemberHelpers
 				cb.AppendLine("return false;");
 			}
 
-			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic) >= 1 && fields.Count(f => f.TypeInfo.Type.HasValueTypeConstraint) >= 1)
+			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic or FieldType.GenericStruct) >= 1 && fields.Count(f => f.TypeInfo.Type.HasValueTypeConstraint) >= 1)
 			{
 				cb.AppendLine();
 				cb.AppendLine(aggressiveInline);
@@ -511,11 +511,11 @@ internal static class UnionMemberHelpers
 				{
 					if (field.TypeInfo.Type.HasValueTypeConstraint)
 					{
-						if (currentField.NullabilityInfo.UnderlyingType == field.TypeInfo)
+						if (currentField.NullabilityInfo.UnderlyingType?.AreTypesEqual(field.TypeInfo) ?? false)
 							cb.AppendLine($"{ConverterHelper}.{ConverterWrap}({GetFieldName(field)}, out value),");
-						else if (currentField.TypeInfo == field.NullabilityInfo.UnderlyingType)
+						else if (currentField.TypeInfo.AreTypesEqual(field.NullabilityInfo.UnderlyingType))
 							cb.AppendLine($"{ConverterHelper}.{ConverterUnwrap}({GetFieldName(field)}, out value),");
-						else if (field.AssignableTo.Any(t => t == currentField.TypeInfo) || currentField.AssignableTo.Any(t => t == field.TypeInfo))
+						else if (field.AssignableTo.Any(t => t.AreTypesEqual(currentField.TypeInfo)) || currentField.AssignableTo.Any(t => t.AreTypesEqual(field.TypeInfo)))
 							cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
 						else
 							cb.AppendLine($"{ConverterHelper}.{ConverterNoConversion}(out value),");
@@ -524,7 +524,7 @@ internal static class UnionMemberHelpers
 					{
 						if (currentField.TypeInfo.IsSealed || field.TypeInfo.IsSealed)
 						{
-							if (field.AssignableTo.Any(t => t == currentField.TypeInfo) || currentField.AssignableTo.Any(t => t == field.TypeInfo))
+							if (field.AssignableTo.Any(t => t.AreTypesEqual(currentField.TypeInfo)) || currentField.AssignableTo.Any(t => t.AreTypesEqual(field.TypeInfo)) || field.TypeInfo.Type is FieldType.Interface || currentField.TypeInfo.Type is FieldType.Interface)
 								cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
 							else
 								cb.AppendLine($"{ConverterHelper}.{ConverterNoConversion}(out value),");
@@ -537,9 +537,9 @@ internal static class UnionMemberHelpers
 				{
 					if (currentField.TypeInfo.Type.HasValueTypeConstraint && field.TypeInfo.Type.HasValueTypeConstraint)
 					{
-						if (currentField.NullabilityInfo.UnderlyingType == field.TypeInfo)
+						if (currentField.NullabilityInfo.UnderlyingType?.AreTypesEqual(field.TypeInfo) ?? false)
 							cb.AppendLine($"{ConverterHelper}.{ConverterWrap}({GetFieldName(field)}, out value),");
-						else if (currentField.TypeInfo == field.NullabilityInfo.UnderlyingType)
+						else if (currentField.TypeInfo.AreTypesEqual(field.NullabilityInfo.UnderlyingType))
 							cb.AppendLine($"{ConverterHelper}.{ConverterUnwrap}({GetFieldName(field)}, out value),");
 						else if (currentField.NullabilityInfo.IsNullable == field.NullabilityInfo.IsNullable)
 							cb.AppendLine($"typeof({currentField.TypeInfo.FullyQualifiedName}) == typeof({field.TypeInfo.FullyQualifiedName}) ? {ConverterHelper}.{ConverterSameType}({GetFieldName(field)}, out value) : {ConverterHelper}.{ConverterNoConversion}(out value),");
@@ -552,7 +552,7 @@ internal static class UnionMemberHelpers
 					}
 					else if (field.TypeInfo.Type.HasValueTypeConstraint)
 					{
-						if (currentField.TypeInfo.Type is FieldType.GenericReference || field.AssignableTo.Any(t => t == currentField.TypeInfo) || currentField.AssignableTo.Any(t => t == field.TypeInfo))
+						if (currentField.TypeInfo.Type is FieldType.GenericReference || field.AssignableTo.Any(t => t.AreTypesEqual(currentField.TypeInfo)) || currentField.AssignableTo.Any(t => t.AreTypesEqual(field.TypeInfo)))
 							cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
 						else if (currentField.TypeInfo.Type is FieldType.Generic)
 							cb.AppendLine($"{ConverterHelper}.{StructToGenericConvertMethod}({GetFieldName(field)}, out value),");
@@ -561,7 +561,7 @@ internal static class UnionMemberHelpers
 					}
 					else if (currentField.TypeInfo.Type.HasValueTypeConstraint)
 					{
-						if (field.TypeInfo.Type is FieldType.GenericReference || field.AssignableTo.Any(t => t == currentField.TypeInfo) || currentField.AssignableTo.Any(t => t == field.TypeInfo))
+						if (field.TypeInfo.Type is FieldType.GenericReference || field.AssignableTo.Any(t => t.AreTypesEqual(currentField.TypeInfo)) || currentField.AssignableTo.Any(t => t.AreTypesEqual(field.TypeInfo)))
 							cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
 						else if (field.TypeInfo.Type is FieldType.Generic)
 							cb.AppendLine($"{ConverterHelper}.{GenericToStructConvertMethod}({GetFieldName(field)}, out value),");

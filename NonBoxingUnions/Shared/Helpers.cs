@@ -81,7 +81,8 @@ internal static class Helpers
 			userFieldsInfo.Add((parameter.Type, new UserDefinedConstructor(
 				parameter.ToDisplayString(EscapedNameOnlyFormat),
 				parameter.RefKind,
-				parameter.IsParams), location ?? Location.None));
+				parameter.IsParams,
+				parameter.ScopedKind != ScopedKind.None && parameter.RefKind != RefKind.Out), location ?? Location.None));
 		}
 
 		enableStructPacking &= !ContainsOpenTypeParameter(typeSymbol);
@@ -154,16 +155,42 @@ internal static class Helpers
 			invalidTypes |= InvalidTypes.UnboundGeneric;
 		if (typeSymbol?.SpecialType is SpecialType.System_Void)
 			invalidTypes |= InvalidTypes.Void;
+		if (typeSymbol is not null && IsTypeFileLocal(typeSymbol))
+			invalidTypes |= InvalidTypes.FileLocal;
+		if (typeSymbol?.TypeKind is TypeKind.Pointer or TypeKind.FunctionPointer)
+			invalidTypes |= InvalidTypes.Pointer;
+		if (typeSymbol?.IsStatic is true)
+			invalidTypes |= InvalidTypes.Static;
 
 		return new TypeInfo(
 			typeSymbol?.ToDisplayString(Format) ?? "",
 			typeSymbol?.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(Format) ?? "",
 			typeSymbol?.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat) ?? "",
 			type,
-			typeSymbol?.IsSealed ?? false,
+			typeSymbol is not null && (typeSymbol.IsValueType || typeSymbol.IsSealed),
 			userDefined,
 			invalidTypes,
 			new EquatableLocation(location));
+	}
+
+	private static bool IsTypeFileLocal(ITypeSymbol symbol)
+	{
+		if (symbol is ITypeParameterSymbol)
+			return false;
+		if (symbol is INamedTypeSymbol { IsFileLocal: true })
+			return true;
+		if (symbol.ContainingType is ITypeSymbol containing)
+			return IsTypeFileLocal(containing);
+		if (symbol is INamedTypeSymbol named)
+		{
+			foreach (ITypeSymbol inner in named.TypeArguments)
+			{
+				if (IsTypeFileLocal(inner))
+					return true;
+			}
+		}
+
+		return false;
 	}
 
 	private static FieldInfo GetFieldInfo(ITypeSymbol? typeSymbol, Compilation? compilation, UserDefinedConstructor? userDefined, Location location, bool enableStructPacking, HashSet<string> existingNames, ref int fieldCount, ref int enumCount, bool extractNullable = true)
@@ -288,8 +315,18 @@ internal static class Helpers
 			return FieldType.Generic;
 		}
 
-		if (symbol is INamedTypeSymbol named && named.TypeArguments.Any(t => t is ITypeParameterSymbol))
-			return symbol.IsValueType ? FieldType.GenericStruct : FieldType.GenericReference;
+		if (symbol is INamedTypeSymbol named)
+		{
+			bool isValueType = named.IsValueType;
+			while (named is not null)
+			{
+				isValueType &= named.IsValueType;
+				if (named.TypeArguments.Any(t => t is ITypeParameterSymbol))
+					return isValueType ? FieldType.GenericStruct : FieldType.GenericReference;
+
+				named = named.ContainingType;
+			}
+		}
 
 		if (symbol is IArrayTypeSymbol array && array.ElementType is ITypeParameterSymbol)
 			return FieldType.GenericReference;

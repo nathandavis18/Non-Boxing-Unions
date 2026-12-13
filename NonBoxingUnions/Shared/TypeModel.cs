@@ -8,16 +8,14 @@ internal readonly record struct ContainingType(string Name, string FullName, Fie
 
 internal readonly record struct TypeInfo(string FullyQualifiedName, string RawFullyQualifiedName, string MinimallyQualifiedName, FieldType Type, bool IsSealed, UserDefinedConstructor? UserDefined, InvalidTypes InvalidTypes, EquatableLocation Location)
 {
-	public bool Equals(TypeInfo other) =>
-		FullyQualifiedName == other.FullyQualifiedName && RawFullyQualifiedName == other.RawFullyQualifiedName && Type == other.Type && IsSealed == other.IsSealed && InvalidTypes == other.InvalidTypes;
-	public override int GetHashCode() => FullyQualifiedName.GetHashCode() ^ RawFullyQualifiedName.GetHashCode() ^ Type.GetHashCode() ^ IsSealed.GetHashCode();
+	public bool AreTypesEqual(TypeInfo? other) => other.HasValue && RawFullyQualifiedName == other.Value.RawFullyQualifiedName;
 }
 
 internal readonly record struct TypeNullabilityInfo(bool IsNullable, TypeInfo? UnderlyingType);
 
 internal readonly record struct FieldInfo(string FieldName, string EnumIdentifier, TypeInfo TypeInfo, TypeNullabilityInfo NullabilityInfo, EquatableArray<TypeInfo> AssignableTo);
 
-internal readonly record struct UserDefinedConstructor(string ParameterName, RefKind RefKind, bool IsParams);
+internal readonly record struct UserDefinedConstructor(string ParameterName, RefKind RefKind, bool IsParams, bool IsScoped);
 
 internal readonly record struct EquatableLocation(string FilePath, TextSpan Source, LinePositionSpan Position)
 {
@@ -61,7 +59,10 @@ internal enum InvalidTypes
 	RefStruct = 1 << 0,
 	UnboundGeneric = 1 << 1,
 	Void = 1 << 2,
-	Null = 1 << 3
+	Null = 1 << 3,
+	FileLocal = 1 << 4,
+	Pointer = 1 << 5,
+	Static = 1 << 6
 }
 
 [Flags]

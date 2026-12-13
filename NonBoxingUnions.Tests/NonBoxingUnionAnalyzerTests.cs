@@ -342,6 +342,72 @@ public class NonBoxingUnionAnalyzerTests
 		await VerifyAnalyzer(testCode);
 	}
 
+	[Test]
+	public async Task AnalyzerMarksUnionWithInvalidTypeScoped()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			[NonBoxingUnion(typeof(int))]
+			public partial struct MyUnion<T>
+			{
+			    public partial MyUnion(scoped in {|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:T|} value);
+			}
+			""";
+
+		await VerifyAnalyzer(testCode);
+	}
+
+	[Test]
+	public async Task AnalyzerMarksUnionWithInvalidTypeFileLocal()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			[NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(Something)|})]
+			public partial struct MyUnion;
+
+			[NonBoxingUnion<{|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:Something|}>]
+			public partial struct MyUnion2;
+
+			file struct Something;
+			""";
+
+		await VerifyAnalyzer(testCode);
+	}
+
+	[Test]
+	public async Task AnalyzerMarksUnionWithInvalidTypePointer()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			[NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(int*)|})]
+			public partial struct MyUnion;
+			""";
+
+		await VerifyAnalyzer(testCode);
+	}
+
+	[Test]
+	public async Task AnalyzerMarksUnionWithInvalidTypeStatic()
+	{
+		string testCode =
+			$$"""
+			namespace NonBoxingUnions.Tests;
+
+			[NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(Something)|})]
+			public partial struct MyUnion;
+
+			static class Something;
+			""";
+
+		await VerifyAnalyzer(testCode);
+	}
+
 	private static async Task VerifyAnalyzer(string testCode)
 	{
 		NonBoxingUnionAnalyzerTest test = new()

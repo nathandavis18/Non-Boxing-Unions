@@ -12,7 +12,7 @@ internal static class ModelVerification
 	{
 		List<DiagnosticData> tmpDiagnostics = [];
 
-		foreach (FieldInfo field in source.Parameters.Where(f => f.TypeInfo.InvalidTypes is not InvalidTypes.None))
+		foreach (FieldInfo field in source.Parameters)
 		{
 			if (field.TypeInfo.InvalidTypes.HasFlag(InvalidTypes.Null))
 			{
@@ -43,6 +43,34 @@ internal static class ModelVerification
 					NonBoxingUnionDiagnostics.UnionInvalidType,
 					field.TypeInfo.Location.ToLocation(compilation),
 					$"Cannot use '{field.TypeInfo.MinimallyQualifiedName}' as a union type"));
+			}
+			if (field.TypeInfo.InvalidTypes.HasFlag(InvalidTypes.FileLocal))
+			{
+				tmpDiagnostics.Add(new DiagnosticData(
+					NonBoxingUnionDiagnostics.UnionInvalidType,
+					field.TypeInfo.Location.ToLocation(compilation),
+					$"Cannot use file-local type '{field.TypeInfo.MinimallyQualifiedName}' in a NonBoxingUnion"));
+			}
+			if (field.TypeInfo.InvalidTypes.HasFlag(InvalidTypes.Pointer))
+			{
+				tmpDiagnostics.Add(new DiagnosticData(
+					NonBoxingUnionDiagnostics.UnionInvalidType,
+					field.TypeInfo.Location.ToLocation(compilation),
+					$"Cannot use pointer type '{field.TypeInfo.MinimallyQualifiedName}' in a union"));
+			}
+			if (field.TypeInfo.InvalidTypes.HasFlag(InvalidTypes.Static))
+			{
+				tmpDiagnostics.Add(new DiagnosticData(
+					NonBoxingUnionDiagnostics.UnionInvalidType,
+					field.TypeInfo.Location.ToLocation(compilation),
+					$"Cannot use static type '{field.TypeInfo.MinimallyQualifiedName}' in a union"));
+			}
+			if (field.TypeInfo.UserDefined?.IsScoped is true)
+			{
+				tmpDiagnostics.Add(new DiagnosticData(
+					NonBoxingUnionDiagnostics.UnionInvalidType,
+					field.TypeInfo.Location.ToLocation(compilation),
+					$"Cannot use 'scoped' on a union type"));
 			}
 		}
 
