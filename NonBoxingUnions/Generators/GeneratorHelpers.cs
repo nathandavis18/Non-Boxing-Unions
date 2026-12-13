@@ -97,6 +97,6 @@ internal static class GeneratorHelpers
 				""");
 		}
 
-		ctx.AddSource($"{Constants.AttributeName}.g.cs", SourceText.From(cb.ToString(), Encoding.UTF8));
+		ctx.AddSource($"{Constants.AttributeNamespace}.{Constants.AttributeName}.g.cs", SourceText.From(cb.ToString(), Encoding.UTF8));
 	}
 }

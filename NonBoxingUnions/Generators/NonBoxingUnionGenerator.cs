@@ -128,12 +128,12 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
 		StringBuilder sb = new();
 
 		if (!string.IsNullOrEmpty(source.Namespace))
-			sb.Append($"{source.Namespace}.");
+			sb.Append($"{source.Namespace!.Replace("@", "{at}")}.");
 
 		foreach (ContainingType type in source.ContainingTypes)
-			sb.Append($"{type.FullName.Replace('<', '{').Replace('>', '}').Replace("@", "_at_")}.");
+			sb.Append($"{type.FullName.Replace('<', '{').Replace('>', '}').Replace("@", "{at}")}.");
 
-		sb.Append(source.FullName.Replace('<', '{').Replace('>', '}').Replace("@", "_at_"));
+		sb.Append(source.FullName.Replace('<', '{').Replace('>', '}').Replace("@", "{at}"));
 
 		return $"{sb}.g.cs";
 	}

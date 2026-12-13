@@ -168,7 +168,7 @@ internal class NonBoxingUnionGeneratorTests
 				GeneratedSources =
 				{
 					(typeof(NonBoxingUnionGenerator), "Microsoft.CodeAnalysis.EmbeddedAttribute.cs", SourceText.From(embeddedAttributeText, Encoding.UTF8)),
-					(typeof(NonBoxingUnionGenerator), "NonBoxingUnionAttribute.g.cs", SourceText.From(nonBoxingUnionAttributeText, Encoding.UTF8)),
+					(typeof(NonBoxingUnionGenerator), "NonBoxingUnions.NonBoxingUnionAttribute.g.cs", SourceText.From(nonBoxingUnionAttributeText, Encoding.UTF8)),
 					(typeof(NonBoxingUnionGenerator), $"NonBoxingUnions.Tests.GeneratorTests.{expectedHintName}.g.cs", SourceText.From(expectedOutput, Encoding.UTF8)),
 				}
 			},
