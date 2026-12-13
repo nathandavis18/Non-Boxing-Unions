@@ -14,7 +14,7 @@
 
   <PropertyGroup>
     <PackageId>NonBoxingUnions.Generator</PackageId>
-    <Version>3.1.0-preview.7</Version>
+    <Version>4.0.0</Version>
     <Authors>Nathan Davis</Authors>
     <Description>A source generator for creating non-boxing unions</Description>
     <Copyright>Copyright © 2026 Nathan Davis</Copyright>
@@ -24,10 +24,17 @@
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/nathandavis18/Non-Boxing-Unions</PackageProjectUrl>
     <PackageReleaseNotes>
-      - Improved performance when type checking against value types
-      - Added a new `EnableStrictTypeCheck` flag which, when enabled, requires exact type match for `TryGetValue` to succeed.
-        - This flag can improve performance even further when you don't need the behavior of non-disjoint type matching.
-      - No longer packs certain types like `decimal` which, while packable, greatly hurt performance due to loss of JIT optimizations.
+      - Greatly improved performance without boxing
+      - Removed the Code Fix Providers, as they weren't super useful and were also a little broken
+      - Enhanced analyzer location detection
+      - Prevent file-local unions and file-local enclosed types without crashing the generator
+      - Better type validation for the `params Type[]` constructor to reject types like `typeof(void)` and `null`
+      - Prevent ref-struct types from being used, since they strictly cannot be boxed
+        - Despite this being a Non Boxing Union, it is still required to have an `object Value` property, which means technically value types will be boxed if you call that property.
+      - Escaped type and parameter names no longer crash the union
+      - Struct/Generic converters properly check for assignability to `ValueType` and `object`
+      - Aliasing the attribute with pre-defined generic types no longer break the generator
+      - Unions with only reference types no longer break the generator (but why would you do this anyways)
     </PackageReleaseNotes>
 
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -46,7 +53,6 @@
     <Touch Files="$(IntermediateOutputPath)_._" AlwaysCreate="true" />
 
     <ItemGroup>
-      <TfmSpecificPackageFile Include="$(OutputPath)\NonBoxingUnions.CodeFixProviders.dll" PackagePath="analyzers/dotnet/cs" />
       <TfmSpecificPackageFile Include="$(OutputPath)\NonBoxingUnions.dll" PackagePath="analyzers/dotnet/cs" />
       <TfmSpecificPackageFile Include="$(IntermediateOutputPath)_._" PackagePath="lib/net11.0" />
     </ItemGroup>

@@ -12,7 +12,7 @@ internal static class ModelVerification
 	{
 		List<DiagnosticData> tmpDiagnostics = [];
 
-		foreach (var field in source.Parameters.Where(f => f.TypeInfo.InvalidTypes is not InvalidTypes.None))
+		foreach (FieldInfo field in source.Parameters.Where(f => f.TypeInfo.InvalidTypes is not InvalidTypes.None))
 		{
 			if (field.TypeInfo.InvalidTypes.HasFlag(InvalidTypes.Null))
 			{

@@ -133,7 +133,7 @@ internal static class Helpers
 		{
 			for (INamedTypeSymbol? current = namedType; current is not null; current = current.ContainingType)
 			{
-				foreach (var typeArg in current.TypeArguments)
+				foreach (ITypeSymbol typeArg in current.TypeArguments)
 				{
 					if (ContainsOpenTypeParameter(typeArg))
 						return true;
