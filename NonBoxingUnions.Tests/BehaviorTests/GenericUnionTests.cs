@@ -1,7 +1,7 @@
 ﻿using NUnit.Framework;
 using NUnit.Framework.Internal;
 
-namespace NonBoxingUnions.Tests;
+namespace NonBoxingUnions.Tests.BehaviorTests;
 
 [TestFixture]
 internal partial class GenericUnionTests

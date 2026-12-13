@@ -427,6 +427,6 @@ public class NonBoxingUnionAnalyzerTests
 
 	private sealed class NonBoxingUnionAnalyzerTest() : CSharpAnalyzerTest<NonBoxingUnionAttributeAnalyzer, DefaultVerifier>
 	{
-		protected override IEnumerable<System.Type> GetSourceGenerators() => [typeof(NonBoxingUnionGenerator)];
+		protected override IEnumerable<Type> GetSourceGenerators() => [typeof(NonBoxingUnionGenerator)];
 	}
 }

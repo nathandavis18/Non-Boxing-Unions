@@ -1,6 +1,6 @@
 ﻿using NUnit.Framework;
 
-namespace NonBoxingUnions.Tests;
+namespace NonBoxingUnions.Tests.BehaviorTests;
 
 [TestFixture]
 public partial class NonBoxingUnionTests
@@ -87,7 +87,7 @@ public partial class NonBoxingUnionTests
 
 		long bytesAfter = GC.GetAllocatedBytesForCurrentThread();
 
-		Assert.That(bytesAfter - bytesBefore, Is.EqualTo(0));
+		Assert.That(bytesAfter - bytesBefore, Is.Zero);
 	}
 
 	[NonBoxingUnion<int, double, float>]
