@@ -2,6 +2,7 @@
   <Folder Name="/Solution Items/">
     <File Path=".editorconfig" />
   </Folder>
+  <Project Path="NonBoxingUnions.Benchmarks/NonBoxingUnions.Benchmarks.csproj" Id="4f179ad7-3f28-47ed-983d-e0f8bde7d31e" />
   <Project Path="NonBoxingUnions.Package/NonBoxingUnions.Package.csproj" Id="faac0440-d0ac-4c10-9ecc-067f022e6fd0" />
   <Project Path="NonBoxingUnions.Tests/NonBoxingUnions.Tests.csproj" />
   <Project Path="NonBoxingUnions/NonBoxingUnions.csproj" />
