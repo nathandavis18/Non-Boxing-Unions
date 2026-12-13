@@ -7,26 +7,26 @@ namespace NonBoxingUnions.Generators;
 
 internal static class GeneratorHelpers
 {
-	internal static void RegisterPostInitializationOutput(IncrementalGeneratorPostInitializationContext ctx)
-	{
-		ctx.AddEmbeddedAttributeDefinition();
+    internal static void RegisterPostInitializationOutput(IncrementalGeneratorPostInitializationContext ctx)
+    {
+        ctx.AddEmbeddedAttributeDefinition();
 
-		CodeBuilder cb = new(Constants.AttributeNamespace);
+        CodeBuilder cb = new(Constants.AttributeNamespace);
 
-		cb.AppendLine("""
+        cb.AppendLine("""
 					  /// <summary>
 					  /// Represents a union with the types specified in this attribute's ctor.
 					  /// Can only be applied to structs, and will mark them as <see langword="readonly" />
 					  /// </summary>
 					  """);
 
-		// Disable the "Parameter '_' is unread" warning. I know it is unread, but I can read the types from the ctor data.
-		cb.AppendLine("#pragma warning disable CS9113");
-		cb.AppendEmbeddedAttribute();
-		cb.AppendGeneratedCodeAttribute();
-		cb.AppendAttributeUsageAttribute();
-		cb.AppendLine(
-			$$"""
+        // Disable the "Parameter '_' is unread" warning. I know it is unread, but I can read the types from the ctor data.
+        cb.AppendLine("#pragma warning disable CS9113");
+        cb.AppendEmbeddedAttribute();
+        cb.AppendGeneratedCodeAttribute();
+        cb.AppendAttributeUsageAttribute();
+        cb.AppendLine(
+            $$"""
 			internal sealed class {{Constants.AttributeName}}(params global::System.Type[] _) : global::System.Attribute
 			{
 			    /// <summary>
@@ -52,24 +52,24 @@ internal static class GeneratorHelpers
 			    public bool {{Constants.EnableStrictTypeCheck}} { get; init; } = false;
 			}
 			""");
-			
-		cb.AppendLine("#pragma warning restore CS9113");
 
-		for (int generic = 1; generic <= 16; generic++)
-		{
-			cb.AppendLine();
-			string typeParams = string.Join(", ", Enumerable.Range(1, generic).Select(i => $"T{i}"));
-			cb.AppendLine("""
+        cb.AppendLine("#pragma warning restore CS9113");
+
+        for (int generic = 1; generic <= 16; generic++)
+        {
+            cb.AppendLine();
+            string typeParams = string.Join(", ", Enumerable.Range(1, generic).Select(i => $"T{i}"));
+            cb.AppendLine("""
 						  /// <summary>
 						  /// Represents a union with the generic types specified on this attribute.
 						  /// Can only be applied to structs, and will mark them as <see langword="readonly" />
 						  /// </summary>
 						  """);
-			cb.AppendEmbeddedAttribute();
-			cb.AppendGeneratedCodeAttribute();
-			cb.AppendAttributeUsageAttribute();
-			cb.AppendLine(
-				$$"""
+            cb.AppendEmbeddedAttribute();
+            cb.AppendGeneratedCodeAttribute();
+            cb.AppendAttributeUsageAttribute();
+            cb.AppendLine(
+                $$"""
 				internal sealed class {{Constants.AttributeName}}<{{typeParams}}> : global::System.Attribute
 				{
 				    /// <summary>
@@ -95,7 +95,7 @@ internal static class GeneratorHelpers
 				    public bool {{Constants.EnableStrictTypeCheck}} { get; init; } = false;
 				}
 				""");
-		}
+        }
 
 		ctx.AddSource($"{Constants.AttributeNamespace}.{Constants.AttributeName}.g.cs", SourceText.From(cb.ToString(), Encoding.UTF8));
 	}

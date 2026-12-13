@@ -1,31 +1,20 @@
 # Remove the line below if you want to inherit .editorconfig settings from higher directories
 root = true
 
-# C# Project Files
-[*.{csproj,props}]
+
+[*.{csproj,props,yml}]
 indent_size = 2
 indent_style = space
 tab_width = 2
 
-# yml script files
-[*.yml]
-indent_size = 2
-indent_style = space
-tab_width = 2
-
-# C# files
 [*.cs]
 
-#### Core EditorConfig Options ####
-
-# Indentation and spacing
 indent_size = 4
-indent_style = tab
+indent_style = space
 tab_width = 4
 
 # New line preferences
-end_of_line = crlf
-insert_final_newline = false
+insert_final_newline = true
 
 #### .NET Code Actions ####
 

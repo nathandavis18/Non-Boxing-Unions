@@ -27,7 +27,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\NonBoxingUnions\NonBoxingUnions.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="True" />
+    <ProjectReference Include="..\NonBoxingUnions\NonBoxingUnions.csproj" OutputItemType="Analyzer" />
   </ItemGroup>
 
 </Project>

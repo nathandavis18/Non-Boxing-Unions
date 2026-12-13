@@ -15,11 +15,11 @@ namespace NonBoxingUnions.Tests.GeneratorTests;
 [TestFixture]
 internal class NonBoxingUnionGeneratorTests
 {
-	[Test]
-	public async Task GeneratesExpectedCode()
-	{
-		const string source =
-			"""
+    [Test]
+    public async Task GeneratesExpectedCode()
+    {
+        const string source =
+            """
 			namespace NonBoxingUnions.Tests.GeneratorTests;
 
 			#pragma warning disable CS0649
@@ -36,14 +36,14 @@ internal class NonBoxingUnionGeneratorTests
 			""";
 
 
-		await VerifyGenerator(source, "MyUnion");
-	}
+        await VerifyGenerator(source, "MyUnion");
+    }
 
-	[Test]
-	public async Task GenericTypedUnionGeneratesCorrectly()
-	{
-		const string source =
-			"""
+    [Test]
+    public async Task GenericTypedUnionGeneratesCorrectly()
+    {
+        const string source =
+            """
 			namespace NonBoxingUnions.Tests.GeneratorTests;
 
 			[NonBoxingUnion<int, string, double>]
@@ -63,44 +63,44 @@ internal class NonBoxingUnionGeneratorTests
 			}
 			""";
 
-		await VerifyGenerator(source, "MyUnion{T1, T2, T3, T4, T5}");
-	}
+        await VerifyGenerator(source, "MyUnion{T1, T2, T3, T4, T5}");
+    }
 
-	[Test]
-	public async Task EnableStructPackingMakesPacksUnmanagedTypes()
-	{
-		const string source =
-			$"""
+    [Test]
+    public async Task EnableStructPackingMakesPacksUnmanagedTypes()
+    {
+        const string source =
+            $"""
 			namespace NonBoxingUnions.Tests.GeneratorTests;
 
 			[NonBoxingUnion<int, string, double>({Constants.EnableStructPacking} = true)]
 			partial struct MyUnion;
 			""";
 
-		await VerifyGenerator(source, "MyUnion");
-	}
+        await VerifyGenerator(source, "MyUnion");
+    }
 
-	[Test]
-	public async Task EnableStrictTypeMatchingChangesTryGetValuePattern()
-	{
-		const string source =
-			$"""
+    [Test]
+    public async Task EnableStrictTypeMatchingChangesTryGetValuePattern()
+    {
+        const string source =
+            $"""
 			namespace NonBoxingUnions.Tests.GeneratorTests;
 
 			[NonBoxingUnion<int, string, double, System.IComparable, System.IFormattable>({Constants.EnableStrictTypeCheck} = true)]
 			partial struct MyUnion;
 			""";
 
-		await VerifyGenerator(source, "MyUnion");
-	}
+        await VerifyGenerator(source, "MyUnion");
+    }
 
-	[Test]
-	public async Task GeneratorUsesLargerTypeWhenUnionHasMoreThan255Types()
-	{
-		string dummyStructs = string.Join("\n", Enumerable.Range(1, 256).Select(i => $"public struct Dummy{i};"));
-		string typeParams = string.Join(", ", Enumerable.Range(1, 256).Select(i => $"typeof(Dummy{i})"));
-		string source =
-			$"""
+    [Test]
+    public async Task GeneratorUsesLargerTypeWhenUnionHasMoreThan255Types()
+    {
+        string dummyStructs = string.Join("\n", Enumerable.Range(1, 256).Select(i => $"public struct Dummy{i};"));
+        string typeParams = string.Join(", ", Enumerable.Range(1, 256).Select(i => $"typeof(Dummy{i})"));
+        string source =
+            $"""
 			namespace NonBoxingUnions.Tests.GeneratorTests;
 
 			[NonBoxingUnion({typeParams}, {Constants.EnableStrictTypeCheck} = true)]
@@ -109,56 +109,56 @@ internal class NonBoxingUnionGeneratorTests
 			{dummyStructs}
 			""";
 
-		await VerifyGenerator(source, "MyUnion");
-	}
+        await VerifyGenerator(source, "MyUnion");
+    }
 
-	[Test]
-	public void GeneratorPerformsIncrementalCaching()
-	{
-		const string source =
-			"""
+    [Test]
+    public void GeneratorPerformsIncrementalCaching()
+    {
+        const string source =
+            """
 			namespace NonBoxingUnions.Tests.GeneratorTests;
 
 			[NonBoxingUnion<int, string, double>]
 			public partial struct MyUnion;
 			""";
 
-		SyntaxTree syntaxTree = CSharpSyntaxTree.ParseText(source);
-		var references = AppDomain.CurrentDomain.GetAssemblies()
-			.Where(a => !a.IsDynamic && !string.IsNullOrWhiteSpace(a.Location))
-			.Select(a => MetadataReference.CreateFromFile(a.Location));
+        SyntaxTree syntaxTree = CSharpSyntaxTree.ParseText(source);
+        var references = AppDomain.CurrentDomain.GetAssemblies()
+            .Where(a => !a.IsDynamic && !string.IsNullOrWhiteSpace(a.Location))
+            .Select(a => MetadataReference.CreateFromFile(a.Location));
 
-		CSharpCompilation compilation = CSharpCompilation.Create(
-			assemblyName: "NonBoxingUnions.Tests",
-			syntaxTrees: [syntaxTree],
-			references: references,
-			options: new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
+        CSharpCompilation compilation = CSharpCompilation.Create(
+            assemblyName: "NonBoxingUnions.Tests",
+            syntaxTrees: [syntaxTree],
+            references: references,
+            options: new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary));
 
-		NonBoxingUnionGenerator generator = new();
-		GeneratorDriver driver = CSharpGeneratorDriver.Create([generator.AsSourceGenerator()], driverOptions: new GeneratorDriverOptions(default, trackIncrementalGeneratorSteps: true));
-		driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out _, out _);
+        NonBoxingUnionGenerator generator = new();
+        GeneratorDriver driver = CSharpGeneratorDriver.Create([generator.AsSourceGenerator()], driverOptions: new GeneratorDriverOptions(default, trackIncrementalGeneratorSteps: true));
+        driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out _, out _);
 
-		GeneratorDriverRunResult results = driver.GetRunResult();
+        GeneratorDriverRunResult results = driver.GetRunResult();
 
-		CSharpCompilation updatedCompilation = compilation.AddSyntaxTrees(CSharpSyntaxTree.ParseText("public class Dummy;"));
-		driver = driver.RunGeneratorsAndUpdateCompilation(updatedCompilation, out _, out _);
+        CSharpCompilation updatedCompilation = compilation.AddSyntaxTrees(CSharpSyntaxTree.ParseText("public class Dummy;"));
+        driver = driver.RunGeneratorsAndUpdateCompilation(updatedCompilation, out _, out _);
 
-		GeneratorDriverRunResult results2 = driver.GetRunResult();
+        GeneratorDriverRunResult results2 = driver.GetRunResult();
 
-		GeneratorRunResult result = results2.Results.Single();
-		IncrementalStepRunReason[] outputSteps = [.. result.TrackedOutputSteps.SelectMany(kvp => kvp.Value).SelectMany(step => step.Outputs.Select(o => o.Reason))];
+        GeneratorRunResult result = results2.Results.Single();
+        IncrementalStepRunReason[] outputSteps = [.. result.TrackedOutputSteps.SelectMany(kvp => kvp.Value).SelectMany(step => step.Outputs.Select(o => o.Reason))];
 
-		Assert.That(outputSteps, Is.Not.Empty);
-		foreach (IncrementalStepRunReason step in outputSteps)
-			Assert.That(step, Is.EqualTo(IncrementalStepRunReason.Cached).Or.EqualTo(IncrementalStepRunReason.Unchanged));
-	}
+        Assert.That(outputSteps, Is.Not.Empty);
+        foreach (IncrementalStepRunReason step in outputSteps)
+            Assert.That(step, Is.EqualTo(IncrementalStepRunReason.Cached).Or.EqualTo(IncrementalStepRunReason.Unchanged));
+    }
 
-	private static async Task VerifyGenerator(string testCode, string expectedHintName, [CallerMemberName] string fileExpectedOutput = "")
-	{
+    private static async Task VerifyGenerator(string testCode, string expectedHintName, [CallerMemberName] string fileExpectedOutput = "")
+    {
 
-		string embeddedAttributeText = (await File.ReadAllTextAsync("GeneratorTests/VerifiedOutput/EmbeddedAttribute.verified.cs")).ReplaceLineEndings("\r\n");
-		string nonBoxingUnionAttributeText = await File.ReadAllTextAsync("GeneratorTests/VerifiedOutput/NonBoxingUnionAttribute.verified.cs");
-		string expectedOutput = await File.ReadAllTextAsync($"GeneratorTests/VerifiedOutput/{fileExpectedOutput}.verified.cs");
+        string embeddedAttributeText = (await File.ReadAllTextAsync("GeneratorTests/VerifiedOutput/EmbeddedAttribute.verified.cs")).ReplaceLineEndings("\r\n");
+        string nonBoxingUnionAttributeText = await File.ReadAllTextAsync("GeneratorTests/VerifiedOutput/NonBoxingUnionAttribute.verified.cs");
+        string expectedOutput = await File.ReadAllTextAsync($"GeneratorTests/VerifiedOutput/{fileExpectedOutput}.verified.cs");
 
 		NonBoxingUnionGeneratorTest test = new()
 		{
@@ -175,16 +175,16 @@ internal class NonBoxingUnionGeneratorTests
 			ReferenceAssemblies = Net110,
 		};
 
-		await test.RunAsync();
-	}
+        await test.RunAsync();
+    }
 
-	private static readonly ReferenceAssemblies Net110 = new(
-		"net11.0",
-		new PackageIdentity("Microsoft.NETCore.App.Ref", "11.0.0"),
-		Path.Combine("ref", "net11.0"));
+    private static readonly ReferenceAssemblies Net110 = new(
+        "net11.0",
+        new PackageIdentity("Microsoft.NETCore.App.Ref", "11.0.0"),
+        Path.Combine("ref", "net11.0"));
 
-	private sealed class NonBoxingUnionGeneratorTest : CSharpSourceGeneratorTest<NonBoxingUnionAttributeAnalyzer, DefaultVerifier>
-	{
-		protected override IEnumerable<Type> GetSourceGenerators() => [typeof(NonBoxingUnionGenerator)];
-	}
+    private sealed class NonBoxingUnionGeneratorTest : CSharpSourceGeneratorTest<NonBoxingUnionAttributeAnalyzer, DefaultVerifier>
+    {
+        protected override IEnumerable<Type> GetSourceGenerators() => [typeof(NonBoxingUnionGenerator)];
+    }
 }
