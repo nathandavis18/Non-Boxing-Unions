@@ -1,3 +1,5 @@
 * text=auto
 
-*.verified.cs text eol=lf working-tree-endocing=UTF-8
+*.cs text working-tree-encoding=UTF-8
+*.csproj text working-tree-encoding=UTF-8
+*.props text working-tree-encoding=UTF-8
