@@ -61,9 +61,9 @@ Note that if you declare a non boxing union as an enclosed type, the enclosing t
 * **Does not box value types:** Utilizes the compiler calling `union.TryGetValue(out T value)` to retrieve value types without boxing 
 * **Incremental Generation:** Only re-generates the union when changes have been made
 * **No External Dependencies:** The only dependency is that your consuming project targets .NET 11+
-* **Compiler Errors for malformed attributes:** If your `[NonBoxingUnion]` attribute is malformed a compiler error will be generated tagging the malformed union.
-* **Discriminated Tag Backing Size Growth:** If your union uses more than 255 types that require a discriminated field the backing size of the underlying tag structure grows with it, up to `int`.
-* **Unmanaged Value Type Packing When Non-Generic:** If your union is not enclosed within a generic type and is not itself a generic type all packable value types can be packed by setting the `EnableStructPacking` option to `true`.
+* **Compiler Errors for malformed attributes:** If your `[NonBoxingUnion]` attribute is malformed a compiler error will be generated tagging the malformed union or enclosing type.
+* **Discriminated Tag Backing Size Growth:** If your union uses more than 255 types, the backing size of the underlying tag structure grows with it, up to `int`.
+* **Unmanaged Value Type Packing When Non-Generic:** If your union is not enclosed within a generic type, and is not itself a generic type, all packable value types can be packed by setting the `EnableStructPacking` option to `true`.
 	* This means if you have an `int`, `short`, `ushort`, `byte`, `sbyte`, and `char` the union will only be 8 bytes: 4 bytes for the int, 1 byte for a `byte`-sized tracking tag, and 3 bytes of padding.
 	* For performance reasons, this option is disabled by default. If memory size matters more than speed you can enable this feature.
 * **Supports Generic Types:** You can define constructors using generic types. Doing so will automatically fill out the union with a field for the generic type, depending on its generic constraints:
