@@ -160,20 +160,20 @@ internal class NonBoxingUnionGeneratorTests
         string nonBoxingUnionAttributeText = await File.ReadAllTextAsync("GeneratorTests/VerifiedOutput/NonBoxingUnionAttribute.verified.cs");
         string expectedOutput = await File.ReadAllTextAsync($"GeneratorTests/VerifiedOutput/{fileExpectedOutput}.verified.cs");
 
-		NonBoxingUnionGeneratorTest test = new()
-		{
-			TestState =
-			{
-				Sources = { testCode },
-				GeneratedSources =
-				{
-					(typeof(NonBoxingUnionGenerator), "Microsoft.CodeAnalysis.EmbeddedAttribute.cs", SourceText.From(embeddedAttributeText, Encoding.UTF8)),
-					(typeof(NonBoxingUnionGenerator), "NonBoxingUnions.NonBoxingUnionAttribute.g.cs", SourceText.From(nonBoxingUnionAttributeText, Encoding.UTF8)),
-					(typeof(NonBoxingUnionGenerator), $"NonBoxingUnions.Tests.GeneratorTests.{expectedHintName}.g.cs", SourceText.From(expectedOutput, Encoding.UTF8)),
-				}
-			},
-			ReferenceAssemblies = Net110,
-		};
+        NonBoxingUnionGeneratorTest test = new()
+        {
+            TestState =
+            {
+                Sources = { testCode },
+                GeneratedSources =
+                {
+                    (typeof(NonBoxingUnionGenerator), "Microsoft.CodeAnalysis.EmbeddedAttribute.cs", SourceText.From(embeddedAttributeText, Encoding.UTF8)),
+                    (typeof(NonBoxingUnionGenerator), "NonBoxingUnions.NonBoxingUnionAttribute.g.cs", SourceText.From(nonBoxingUnionAttributeText, Encoding.UTF8)),
+                    (typeof(NonBoxingUnionGenerator), $"NonBoxingUnions.Tests.GeneratorTests.{expectedHintName}.g.cs", SourceText.From(expectedOutput, Encoding.UTF8)),
+                }
+            },
+            ReferenceAssemblies = Net110,
+        };
 
         await test.RunAsync();
     }
