@@ -8,7 +8,7 @@ internal readonly record struct DiagnosticData(DiagnosticDescriptor Descriptor, 
 
 internal static class ModelVerification
 {
-	internal static bool IsModelValid(TypeModel source, out IReadOnlyList<DiagnosticData> diagnostics)
+	internal static bool IsModelValid(TypeModel source, Compilation? compilation, out IReadOnlyList<DiagnosticData> diagnostics)
 	{
 		List<DiagnosticData> tmpDiagnostics = [];
 
@@ -18,7 +18,7 @@ internal static class ModelVerification
 			{
 				tmpDiagnostics.Add(new DiagnosticData(
 					NonBoxingUnionDiagnostics.UnionInvalidType,
-					field.TypeInfo.Location.ToLocation(),
+					field.TypeInfo.Location.ToLocation(compilation),
 					$"Cannot use 'null' as a union type"));
 				continue;
 			}
@@ -26,7 +26,7 @@ internal static class ModelVerification
 			{
 				tmpDiagnostics.Add(new DiagnosticData(
 					NonBoxingUnionDiagnostics.UnionInvalidType,
-					field.TypeInfo.Location.ToLocation(),
+					field.TypeInfo.Location.ToLocation(compilation),
 					$"Cannot use unbounded generic '{field.TypeInfo.MinimallyQualifiedName}' as a union type"));
 			}
 			if (field.TypeInfo.InvalidTypes.HasFlag(InvalidTypes.RefStruct))
@@ -34,14 +34,14 @@ internal static class ModelVerification
 				string? additionalInfo = field.TypeInfo.Type is FieldType.Generic or FieldType.GenericReference or FieldType.GenericStruct ? "potential " : null;
 				tmpDiagnostics.Add(new DiagnosticData(
 					NonBoxingUnionDiagnostics.UnionInvalidType,
-					field.TypeInfo.Location.ToLocation(),
+					field.TypeInfo.Location.ToLocation(compilation),
 					$"Cannot use {additionalInfo}ref struct '{field.TypeInfo.MinimallyQualifiedName}' as a union type"));
 			}
 			if (field.TypeInfo.InvalidTypes.HasFlag(InvalidTypes.Void))
 			{
 				tmpDiagnostics.Add(new DiagnosticData(
 					NonBoxingUnionDiagnostics.UnionInvalidType,
-					field.TypeInfo.Location.ToLocation(),
+					field.TypeInfo.Location.ToLocation(compilation),
 					$"Cannot use '{field.TypeInfo.MinimallyQualifiedName}' as a union type"));
 			}
 		}
@@ -50,7 +50,7 @@ internal static class ModelVerification
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.DuplicateUnionTypeRule,
-				duplicate.Location.ToLocation(),
+				duplicate.Location.ToLocation(compilation),
 				source.Name));
 		}
 
@@ -60,7 +60,7 @@ internal static class ModelVerification
 			{
 				tmpDiagnostics.Add(new DiagnosticData(
 					NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid,
-					containingType.Location.ToLocation(),
+					containingType.Location.ToLocation(compilation),
 					source.Name,
 					"be declared as partial"));
 			}
@@ -68,7 +68,7 @@ internal static class ModelVerification
 			{
 				tmpDiagnostics.Add(new DiagnosticData(
 					NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid,
-					containingType.Location.ToLocation(),
+					containingType.Location.ToLocation(compilation),
 					source.Name,
 					"not be file local"));
 			}
@@ -78,7 +78,7 @@ internal static class ModelVerification
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.MultipleAttributesNotAllowed,
-				source.Location.ToLocation(),
+				source.Location.ToLocation(compilation),
 				source.Name));
 		}
 
@@ -86,7 +86,7 @@ internal static class ModelVerification
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.UnionMustDeclareTypeRule,
-				source.Location.ToLocation(),
+				source.Location.ToLocation(compilation),
 				source.Name));
 		}
 
@@ -94,7 +94,7 @@ internal static class ModelVerification
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid,
-				source.Location.ToLocation(),
+				source.Location.ToLocation(compilation),
 				source.Name,
 				"not be a 'ref struct'"));
 		}
@@ -103,7 +103,7 @@ internal static class ModelVerification
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid,
-				source.Location.ToLocation(),
+				source.Location.ToLocation(compilation),
 				source.Name,
 				"be declared as 'partial'"));
 		}
@@ -112,7 +112,7 @@ internal static class ModelVerification
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid,
-				source.Location.ToLocation(),
+				source.Location.ToLocation(compilation),
 				source.Name,
 				"not be a 'record'"));
 		}
@@ -121,7 +121,7 @@ internal static class ModelVerification
 		{
 			tmpDiagnostics.Add(new DiagnosticData(
 				NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid,
-				source.Location.ToLocation(),
+				source.Location.ToLocation(compilation),
 				source.Name,
 				"not be file local"));
 		}

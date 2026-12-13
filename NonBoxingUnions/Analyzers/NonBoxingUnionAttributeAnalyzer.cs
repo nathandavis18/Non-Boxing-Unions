@@ -87,7 +87,7 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 
 		TypeModel model = Helpers.GetTypeModelForUnion(attribute, type, null, false, false);
 		IEnumerable<IMethodSymbol> ctors = type.InstanceConstructors.Where(c => !c.IsImplicitlyDeclared && !c.DeclaringSyntaxReferences.Any(r => r.SyntaxTree.FilePath.EndsWith(".g.cs")));
-		bool hasDiagnostics = !ModelVerification.IsModelValid(model, out IReadOnlyList<DiagnosticData> diagnostics);
+		bool hasDiagnostics = !ModelVerification.IsModelValid(model, context.Compilation, out IReadOnlyList <DiagnosticData> diagnostics);
 		hasDiagnostics |= ModelVerification.HasConstructorDiagnositcData(model, ctors, ref diagnostics);
 		if (!hasDiagnostics)
 			return;

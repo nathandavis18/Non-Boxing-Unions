@@ -25,7 +25,19 @@ internal readonly record struct EquatableLocation(string FilePath, TextSpan Sour
 	: this(location.SourceTree?.FilePath ?? "", location.SourceSpan, location.GetLineSpan().Span)
 	{ }
 
-	public Location ToLocation() => Location.Create(FilePath, Source, Position);
+	public Location ToLocation(Compilation? compilation)
+	{
+		if (compilation is not null)
+		{
+			foreach (SyntaxTree tree in compilation.SyntaxTrees)
+			{
+				if (tree.FilePath == FilePath)
+					return Location.Create(tree, Source);
+			}
+		}
+		
+		return Location.Create(FilePath, Source, Position);
+	}
 }
 
 internal readonly record struct DuplicateType(string Name, EquatableLocation Location);
