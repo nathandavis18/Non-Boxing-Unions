@@ -1,8 +1,6 @@
 ﻿using Microsoft.CodeAnalysis;
 using NonBoxingUnions.Shared;
-using System;
 using System.Collections.Immutable;
-using System.Linq;
 
 namespace NonBoxingUnions.Generators;
 

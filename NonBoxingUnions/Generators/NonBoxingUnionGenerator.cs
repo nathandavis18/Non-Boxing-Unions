@@ -2,7 +2,6 @@
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.CodeAnalysis.Text;
 using NonBoxingUnions.Shared;
-using System.Linq;
 using System.Text;
 
 namespace NonBoxingUnions.Generators;
