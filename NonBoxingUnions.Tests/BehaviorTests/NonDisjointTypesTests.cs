@@ -151,7 +151,7 @@ internal partial class NonDisjointTypesTests
 		Assert.That(u2.TryGetValue(out ITest2? _), Is.False);
 		Assert.That(u2.TryGetValue(out Test? _), Is.False);
 
-		NonDisjointGenericUnion<Test1, T, ITest2, Test> u3 = (IReadOnlyList<T>)Array.Empty<T>();
+		NonDisjointGenericUnion<Test1, T, ITest2, Test> u3 = (IReadOnlyList<T>)[];
 
 		Assert.That(u3.TryGetValue(out ITest1? _), Is.False);
 		Assert.That(u3.TryGetValue(out IReadOnlyList<int>? _), Is.EqualTo(typeof(T) == typeof(int)));
