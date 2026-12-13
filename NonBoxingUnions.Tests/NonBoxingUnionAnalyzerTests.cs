@@ -10,67 +10,67 @@ namespace NonBoxingUnions.Tests;
 [TestFixture]
 public class NonBoxingUnionAnalyzerTests
 {
-	[Test]
-	public async Task AnalyzerMarksUnionsWithDuplicateTypes()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionsWithDuplicateTypes()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int, double, float, string, {|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:int|}>]
 			public partial struct MyUnion;
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionsWithDuplicateTypesUsingParams()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionsWithDuplicateTypesUsingParams()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion(typeof(int), typeof(double), typeof(float), {|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:typeof(double)|})]
 			public partial struct MyUnion;
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionsMissingType()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionsMissingType()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion]
 			public partial struct {|{{NonBoxingUnionDiagnostics.UnionMustDeclareTypeRule.Id}}:MyUnion|};
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionsMissingPartialModifier()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionsMissingPartialModifier()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int, char>]
 			public struct {|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:MyUnion|};
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionsWhoseEnclosingTypesAreMissingPartialModifier()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionsWhoseEnclosingTypesAreMissingPartialModifier()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			class {|{{NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid.Id}}:OuterDummy|}
@@ -83,28 +83,28 @@ public class NonBoxingUnionAnalyzerTests
 			}
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionThatDeclaresRedundantArgument()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionThatDeclaresRedundantArgument()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int, char>({|{{NonBoxingUnionDiagnostics.RedundantDefaultRule.Id}}:{{Constants.EnableStructPacking}} = false|})]
 			public partial struct MyUnion;
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionConstructorWithNonGenericType()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionConstructorWithNonGenericType()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int, char>]
@@ -114,14 +114,14 @@ public class NonBoxingUnionAnalyzerTests
 			}
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionConstructorWithMultipleTypes()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionConstructorWithMultipleTypes()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int, char>]
@@ -131,14 +131,14 @@ public class NonBoxingUnionAnalyzerTests
 			}
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionConstructorWithIncorrectAccessibilityModifier()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionConstructorWithIncorrectAccessibilityModifier()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int, char>]
@@ -150,14 +150,14 @@ public class NonBoxingUnionAnalyzerTests
 			}
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionConstructorMissingPartialModifier()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionConstructorMissingPartialModifier()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int, char>]
@@ -167,56 +167,56 @@ public class NonBoxingUnionAnalyzerTests
 			}
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionsDeclaredAsRecords()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionsDeclaredAsRecords()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int, char>]
 			public partial record struct {|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:MyUnion|};
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionsDeclaredAsRefStruct()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionsDeclaredAsRefStruct()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int, char>]
 			public partial ref struct {|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:MyUnion|};
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionsDeclaredAsFileLocal()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionsDeclaredAsFileLocal()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int, char>]
 			file partial struct {|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:MyUnion|};
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksEnclosingTypesDeclaredAsFileLocal()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksEnclosingTypesDeclaredAsFileLocal()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 			
 			file partial class {|{{NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid.Id}}:OuterDummy|}
@@ -229,14 +229,14 @@ public class NonBoxingUnionAnalyzerTests
 			}
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionConstructorsWithInvalidRefTypeParameter()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionConstructorsWithInvalidRefTypeParameter()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int, char>]
@@ -248,14 +248,14 @@ public class NonBoxingUnionAnalyzerTests
 			}
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionWithMultipleNonBoxingUnionAttributes()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionWithMultipleNonBoxingUnionAttributes()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int>]
@@ -263,14 +263,14 @@ public class NonBoxingUnionAnalyzerTests
 			public partial struct {|{{NonBoxingUnionDiagnostics.MultipleAttributesNotAllowed.Id}}:MyUnion|};
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionWithInvalidTypeNull()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionWithInvalidTypeNull()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[{|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:NonBoxingUnion(null)|}]
@@ -280,28 +280,28 @@ public class NonBoxingUnionAnalyzerTests
 			public partial struct MyUnion2;
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionWithInvalidTypeRefStruct()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionWithInvalidTypeRefStruct()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(System.Span<int>)|})]
 			public partial struct MyUnion;
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionWithInvalidTypeRefStructAsGeneric()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionWithInvalidTypeRefStructAsGeneric()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion<int>]
@@ -311,42 +311,42 @@ public class NonBoxingUnionAnalyzerTests
 			};
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionWithInvalidTypeUnboundGeneric()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionWithInvalidTypeUnboundGeneric()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(System.Collections.Generic.List<>)|})]
 			public partial struct MyUnion;
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionWithInvalidTypeVoid()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionWithInvalidTypeVoid()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(void)|})]
 			public partial struct MyUnion;
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionWithInvalidTypeScoped()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionWithInvalidTypeScoped()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion(typeof(int))]
@@ -356,14 +356,14 @@ public class NonBoxingUnionAnalyzerTests
 			}
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionWithInvalidTypeFileLocal()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionWithInvalidTypeFileLocal()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(Something)|})]
@@ -375,28 +375,28 @@ public class NonBoxingUnionAnalyzerTests
 			file struct Something;
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionWithInvalidTypePointer()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionWithInvalidTypePointer()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(int*)|})]
 			public partial struct MyUnion;
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	[Test]
-	public async Task AnalyzerMarksUnionWithInvalidTypeStatic()
-	{
-		string testCode =
-			$$"""
+    [Test]
+    public async Task AnalyzerMarksUnionWithInvalidTypeStatic()
+    {
+        string testCode =
+            $$"""
 			namespace NonBoxingUnions.Tests;
 
 			[NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(Something)|})]
@@ -405,28 +405,28 @@ public class NonBoxingUnionAnalyzerTests
 			static class Something;
 			""";
 
-		await VerifyAnalyzer(testCode);
-	}
+        await VerifyAnalyzer(testCode);
+    }
 
-	private static async Task VerifyAnalyzer(string testCode)
-	{
-		NonBoxingUnionAnalyzerTest test = new()
-		{
-			TestCode = testCode,
-			ReferenceAssemblies = Net110,
-			MarkupOptions = MarkupOptions.UseFirstDescriptor,
-			CompilerDiagnostics = CompilerDiagnostics.None
-		};
-		test.TestBehaviors |= TestBehaviors.SkipGeneratedSourcesCheck;
-		await test.RunAsync();
-	}
-	private static readonly ReferenceAssemblies Net110 = new(
-		"net11.0",
-		new PackageIdentity("Microsoft.NETCore.App.Ref", "11.0.0"),
-		Path.Combine("ref", "net11.0"));
+    private static async Task VerifyAnalyzer(string testCode)
+    {
+        NonBoxingUnionAnalyzerTest test = new()
+        {
+            TestCode = testCode,
+            ReferenceAssemblies = Net110,
+            MarkupOptions = MarkupOptions.UseFirstDescriptor,
+            CompilerDiagnostics = CompilerDiagnostics.None
+        };
+        test.TestBehaviors |= TestBehaviors.SkipGeneratedSourcesCheck;
+        await test.RunAsync();
+    }
+    private static readonly ReferenceAssemblies Net110 = new(
+        "net11.0",
+        new PackageIdentity("Microsoft.NETCore.App.Ref", "11.0.0"),
+        Path.Combine("ref", "net11.0"));
 
-	private sealed class NonBoxingUnionAnalyzerTest() : CSharpAnalyzerTest<NonBoxingUnionAttributeAnalyzer, DefaultVerifier>
-	{
-		protected override IEnumerable<Type> GetSourceGenerators() => [typeof(NonBoxingUnionGenerator)];
-	}
+    private sealed class NonBoxingUnionAnalyzerTest() : CSharpAnalyzerTest<NonBoxingUnionAttributeAnalyzer, DefaultVerifier>
+    {
+        protected override IEnumerable<Type> GetSourceGenerators() => [typeof(NonBoxingUnionGenerator)];
+    }
 }
