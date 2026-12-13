@@ -10,92 +10,92 @@ namespace NonBoxingUnions.Analyzers;
 [DiagnosticAnalyzer(LanguageNames.CSharp)]
 internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 {
-	private static readonly SymbolDisplayFormat Format = new(
-		typeQualificationStyle: SymbolDisplayTypeQualificationStyle.NameAndContainingTypesAndNamespaces,
-		genericsOptions: SymbolDisplayGenericsOptions.None);
+    private static readonly SymbolDisplayFormat Format = new(
+        typeQualificationStyle: SymbolDisplayTypeQualificationStyle.NameAndContainingTypesAndNamespaces,
+        genericsOptions: SymbolDisplayGenericsOptions.None);
 
-	public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>
-	[
-		NonBoxingUnionDiagnostics.DuplicateUnionTypeRule, 
-		NonBoxingUnionDiagnostics.UnionMustDeclareTypeRule,
-		NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid,
-		NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid,
-		NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic,
-		NonBoxingUnionDiagnostics.UserDefinedCtorMustOnlyAcceptSingleArgument,
-		NonBoxingUnionDiagnostics.UserDefinedCtorMustBePartial,
-		NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn,
-		NonBoxingUnionDiagnostics.MultipleAttributesNotAllowed,
-		NonBoxingUnionDiagnostics.UnionInvalidType,
-		NonBoxingUnionDiagnostics.UserDefinedCtorShouldOnlyContainGenericType,
-		NonBoxingUnionDiagnostics.RedundantDefaultRule,
-	];
+    public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics =>
+    [
+        NonBoxingUnionDiagnostics.DuplicateUnionTypeRule,
+        NonBoxingUnionDiagnostics.UnionMustDeclareTypeRule,
+        NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid,
+        NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid,
+        NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic,
+        NonBoxingUnionDiagnostics.UserDefinedCtorMustOnlyAcceptSingleArgument,
+        NonBoxingUnionDiagnostics.UserDefinedCtorMustBePartial,
+        NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn,
+        NonBoxingUnionDiagnostics.MultipleAttributesNotAllowed,
+        NonBoxingUnionDiagnostics.UnionInvalidType,
+        NonBoxingUnionDiagnostics.UserDefinedCtorShouldOnlyContainGenericType,
+        NonBoxingUnionDiagnostics.RedundantDefaultRule,
+    ];
 
-	public override void Initialize(AnalysisContext context)
-	{
-		context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.Analyze | GeneratedCodeAnalysisFlags.ReportDiagnostics);
-		context.EnableConcurrentExecution();
+    public override void Initialize(AnalysisContext context)
+    {
+        context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.Analyze | GeneratedCodeAnalysisFlags.ReportDiagnostics);
+        context.EnableConcurrentExecution();
 
-		context.RegisterSymbolAction(AnalyzeAttributeForErrors, SymbolKind.NamedType);
-		context.RegisterSyntaxNodeAction(AnalyzeAttributeArgument, SyntaxKind.AttributeArgument);
-	}
+        context.RegisterSymbolAction(AnalyzeAttributeForErrors, SymbolKind.NamedType);
+        context.RegisterSyntaxNodeAction(AnalyzeAttributeArgument, SyntaxKind.AttributeArgument);
+    }
 
-	private static void AnalyzeAttributeArgument(SyntaxNodeAnalysisContext context)
-	{
-		if (context.Node is not AttributeArgumentSyntax { NameEquals.Name.Identifier.ValueText: Constants.EnableStructPacking or Constants.EnableStrictTypeCheck } argument)
-			return;
+    private static void AnalyzeAttributeArgument(SyntaxNodeAnalysisContext context)
+    {
+        if (context.Node is not AttributeArgumentSyntax { NameEquals.Name.Identifier.ValueText: Constants.EnableStructPacking or Constants.EnableStrictTypeCheck } argument)
+            return;
 
-		if (argument.Parent?.Parent is not AttributeSyntax attributeSyntax)
-			return;
+        if (argument.Parent?.Parent is not AttributeSyntax attributeSyntax)
+            return;
 
-		if (context.SemanticModel.GetTypeInfo(attributeSyntax, context.CancellationToken).Type is not ITypeSymbol namedSymbol)
-			return;
+        if (context.SemanticModel.GetTypeInfo(attributeSyntax, context.CancellationToken).Type is not ITypeSymbol namedSymbol)
+            return;
 
-		if (namedSymbol.ToDisplayString(Format) != $"{Constants.AttributeNamespace}.{Constants.AttributeName}")
-			return;
+        if (namedSymbol.ToDisplayString(Format) != $"{Constants.AttributeNamespace}.{Constants.AttributeName}")
+            return;
 
-		Optional<object?> constantValue = context.SemanticModel.GetConstantValue(argument.Expression, context.CancellationToken);
+        Optional<object?> constantValue = context.SemanticModel.GetConstantValue(argument.Expression, context.CancellationToken);
 
-		if (constantValue is { HasValue: true, Value: false })
-		{
-			context.ReportDiagnostic(Diagnostic.Create(
-				NonBoxingUnionDiagnostics.RedundantDefaultRule,
-				argument.GetLocation(),
-				Constants.EnableStructPacking,
-				"false"));
-		}
-	}
+        if (constantValue is { HasValue: true, Value: false })
+        {
+            context.ReportDiagnostic(Diagnostic.Create(
+                NonBoxingUnionDiagnostics.RedundantDefaultRule,
+                argument.GetLocation(),
+                Constants.EnableStructPacking,
+                "false"));
+        }
+    }
 
-	private static void AnalyzeAttributeForErrors(SymbolAnalysisContext context)
-	{
-		if (context.Symbol is not INamedTypeSymbol type)
-			return;
+    private static void AnalyzeAttributeForErrors(SymbolAnalysisContext context)
+    {
+        if (context.Symbol is not INamedTypeSymbol type)
+            return;
 
-		AttributeData? attribute = null;
-		foreach (AttributeData tmp in type.GetAttributes())
-		{
-			if (tmp.AttributeClass?.ToDisplayString(Format) == $"{Constants.AttributeNamespace}.{Constants.AttributeName}")
-			{
-				attribute = tmp;
-				break;
-			}
-		}
+        AttributeData? attribute = null;
+        foreach (AttributeData tmp in type.GetAttributes())
+        {
+            if (tmp.AttributeClass?.ToDisplayString(Format) == $"{Constants.AttributeNamespace}.{Constants.AttributeName}")
+            {
+                attribute = tmp;
+                break;
+            }
+        }
 
-		if (attribute is null)
-			return;
+        if (attribute is null)
+            return;
 
-		TypeModel model = Helpers.GetTypeModelForUnion(attribute, type, null, false, false);
-		IEnumerable<IMethodSymbol> ctors = type.InstanceConstructors.Where(c => !c.IsImplicitlyDeclared && !c.DeclaringSyntaxReferences.Any(r => r.SyntaxTree.FilePath.EndsWith(".g.cs")));
-		bool hasDiagnostics = !ModelVerification.IsModelValid(model, context.Compilation, out IReadOnlyList <DiagnosticData> diagnostics);
-		hasDiagnostics |= ModelVerification.HasConstructorDiagnositcData(model, ctors, ref diagnostics);
-		if (!hasDiagnostics)
-			return;
+        TypeModel model = Helpers.GetTypeModelForUnion(attribute, type, null, false, false);
+        IEnumerable<IMethodSymbol> ctors = type.InstanceConstructors.Where(c => !c.IsImplicitlyDeclared && !c.DeclaringSyntaxReferences.Any(r => r.SyntaxTree.FilePath.EndsWith(".g.cs")));
+        bool hasDiagnostics = !ModelVerification.IsModelValid(model, context.Compilation, out IReadOnlyList<DiagnosticData> diagnostics);
+        hasDiagnostics |= ModelVerification.HasConstructorDiagnositcData(model, ctors, ref diagnostics);
+        if (!hasDiagnostics)
+            return;
 
-		foreach (DiagnosticData diagnostic in diagnostics)
-		{
-			context.ReportDiagnostic(Diagnostic.Create(
-				diagnostic.Descriptor,
-				diagnostic.Location,
-				diagnostic.MessageFormatArguments));
-		}
-	}
+        foreach (DiagnosticData diagnostic in diagnostics)
+        {
+            context.ReportDiagnostic(Diagnostic.Create(
+                diagnostic.Descriptor,
+                diagnostic.Location,
+                diagnostic.MessageFormatArguments));
+        }
+    }
 }
