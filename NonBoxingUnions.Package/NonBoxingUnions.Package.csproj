@@ -1,8 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
-    
+    <TargetFramework>net11.0</TargetFramework>
+
+    <NoWarn>$(NoWarn);NU5128</NoWarn>
     <IsRoslynComponent>true</IsRoslynComponent>
     <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
     <IncludeBuildOutput>false</IncludeBuildOutput>
@@ -13,7 +14,7 @@
 
   <PropertyGroup>
     <PackageId>NonBoxingUnions.Generator</PackageId>
-    <Version>3.0.0</Version>
+    <Version>4.0.0</Version>
     <Authors>Nathan Davis</Authors>
     <Description>A source generator for creating non-boxing unions</Description>
     <Copyright>Copyright © 2026 Nathan Davis</Copyright>
@@ -23,11 +24,17 @@
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/nathandavis18/Non-Boxing-Unions</PackageProjectUrl>
     <PackageReleaseNotes>
-      - Enabled support for generic types via a user defined partial constructor.
-      - Fixed an issue where non-disjoint types did not resolve correctly.
-      - Added analyzer warnings/errors for the new constructor definitions.
-      - Added code fix providers for the new analyzer errors.
-      - Added better handling to try and ensure no naming conflicts happen with user defined variables.
+      - Greatly improved performance without boxing
+      - Removed the Code Fix Providers, as they weren't super useful and were also a little broken
+      - Enhanced analyzer location detection
+      - Prevent file-local unions and file-local enclosed types without crashing the generator
+      - Better type validation for the `params Type[]` constructor to reject types like `typeof(void)` and `null`
+      - Prevent ref-struct types from being used, since they strictly cannot be boxed
+        - Despite this being a Non Boxing Union, it is still required to have an `object Value` property, which means technically value types will be boxed if you call that property.
+      - Escaped type and parameter names no longer crash the union
+      - Struct/Generic converters properly check for assignability to `ValueType` and `object`
+      - Aliasing the attribute with pre-defined generic types no longer break the generator
+      - Unions with only reference types no longer break the generator (but why would you do this anyways)
     </PackageReleaseNotes>
 
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -39,19 +46,13 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\NonBoxingUnions.CodeFixProviders\NonBoxingUnions.CodeFixProviders.csproj" 
-                      OutputItem="Analyzer"
-                      ReferenceOutputAssembly="True"/>
-    <ProjectReference Include="..\NonBoxingUnions\NonBoxingUnions.csproj" 
-                      OutputItem="Analyzer"
-                      ReferenceOutputAssembly="True"/>
+    <ProjectReference Include="..\NonBoxingUnions\NonBoxingUnions.csproj" OutputItem="Analyzer" ReferenceOutputAssembly="True" />
   </ItemGroup>
 
   <Target Name="_AddAnalyzersToOutput">
     <Touch Files="$(IntermediateOutputPath)_._" AlwaysCreate="true" />
 
     <ItemGroup>
-      <TfmSpecificPackageFile Include="$(OutputPath)\NonBoxingUnions.CodeFixProviders.dll" PackagePath="analyzers/dotnet/cs" />
       <TfmSpecificPackageFile Include="$(OutputPath)\NonBoxingUnions.dll" PackagePath="analyzers/dotnet/cs" />
       <TfmSpecificPackageFile Include="$(IntermediateOutputPath)_._" PackagePath="lib/net11.0" />
     </ItemGroup>

@@ -20,14 +20,14 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 	[
 		NonBoxingUnionDiagnostics.DuplicateUnionTypeRule, 
 		NonBoxingUnionDiagnostics.UnionMustDeclareTypeRule,
-		NonBoxingUnionDiagnostics.UnionMustBePartialRule,
-		NonBoxingUnionDiagnostics.AllEnclosingTypesMustBePartialRule,
+		NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid,
+		NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid,
 		NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic,
 		NonBoxingUnionDiagnostics.UserDefinedCtorMustOnlyAcceptSingleArgument,
 		NonBoxingUnionDiagnostics.UserDefinedCtorMustBePartial,
-		NonBoxingUnionDiagnostics.UnionMustNotBeRecordType,
 		NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn,
 		NonBoxingUnionDiagnostics.MultipleAttributesNotAllowed,
+		NonBoxingUnionDiagnostics.UnionInvalidType,
 		NonBoxingUnionDiagnostics.UserDefinedCtorShouldOnlyContainGenericType,
 		NonBoxingUnionDiagnostics.RedundantDefaultRule,
 	];
@@ -43,7 +43,7 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 
 	private static void AnalyzeAttributeArgument(SyntaxNodeAnalysisContext context)
 	{
-		if (context.Node is not AttributeArgumentSyntax { NameEquals.Name.Identifier.ValueText: Constants.DisableStructPacking } argument)
+		if (context.Node is not AttributeArgumentSyntax { NameEquals.Name.Identifier.ValueText: Constants.EnableStructPacking or Constants.EnableStrictTypeCheck } argument)
 			return;
 
 		if (argument.Parent?.Parent is not AttributeSyntax attributeSyntax)
@@ -62,7 +62,7 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 			context.ReportDiagnostic(Diagnostic.Create(
 				NonBoxingUnionDiagnostics.RedundantDefaultRule,
 				argument.GetLocation(),
-				Constants.DisableStructPacking,
+				Constants.EnableStructPacking,
 				"false"));
 		}
 	}
@@ -85,9 +85,9 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 		if (attribute is null)
 			return;
 
-		TypeModel model = Helpers.GetTypeModelForUnion(attribute, type, false);
+		TypeModel model = Helpers.GetTypeModelForUnion(attribute, type, null, false, false);
 		IEnumerable<IMethodSymbol> ctors = type.InstanceConstructors.Where(c => !c.IsImplicitlyDeclared && !c.DeclaringSyntaxReferences.Any(r => r.SyntaxTree.FilePath.EndsWith(".g.cs")));
-		bool hasDiagnostics = !ModelVerification.IsModelValid(model, out IReadOnlyList<DiagnosticData> diagnostics, type.DeclaringSyntaxReferences.First().GetSyntax().GetLocation());
+		bool hasDiagnostics = !ModelVerification.IsModelValid(model, context.Compilation, out IReadOnlyList <DiagnosticData> diagnostics);
 		hasDiagnostics |= ModelVerification.HasConstructorDiagnositcData(model, ctors, ref diagnostics);
 		if (!hasDiagnostics)
 			return;
@@ -97,7 +97,6 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
 			context.ReportDiagnostic(Diagnostic.Create(
 				diagnostic.Descriptor,
 				diagnostic.Location,
-				diagnostic.AdditionalLocations,
 				diagnostic.MessageFormatArguments));
 		}
 	}

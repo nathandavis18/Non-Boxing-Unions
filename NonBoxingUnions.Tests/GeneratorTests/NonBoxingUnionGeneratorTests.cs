@@ -5,6 +5,7 @@ using Microsoft.CodeAnalysis.Testing;
 using Microsoft.CodeAnalysis.Text;
 using NonBoxingUnions.Analyzers;
 using NonBoxingUnions.Generators;
+using NonBoxingUnions.Shared;
 using NUnit.Framework;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -30,7 +31,7 @@ internal class NonBoxingUnionGeneratorTests
 			}
 			#pragma warning restore CS0649
 
-			[NonBoxingUnion<int?, string, double, Dummy>]
+			[NonBoxingUnion<int?, string, double, decimal, Dummy, System.IComparable, System.IFormattable>]
 			partial struct MyUnion;
 			""";
 
@@ -46,7 +47,7 @@ internal class NonBoxingUnionGeneratorTests
 			namespace NonBoxingUnions.Tests.GeneratorTests;
 
 			[NonBoxingUnion<int, string, double>]
-			partial struct MyUnion<T1, T2, T3, T4>
+			partial struct MyUnion<T1, T2, T3, T4, T5>
 				where T1 : struct
 				where T2 : class
 				where T3 : unmanaged
@@ -57,20 +58,36 @@ internal class NonBoxingUnionGeneratorTests
 			    public partial MyUnion(in T4? value);
 			    public partial MyUnion(T2? other);
 			    public partial MyUnion(in System.Collections.Generic.List<T4>? listVal);
+			    public partial MyUnion(T5 t5);
+			    public partial MyUnion(T3[] @struct);
 			}
 			""";
 
-		await VerifyGenerator(source, "MyUnion{T1, T2, T3, T4}");
+		await VerifyGenerator(source, "MyUnion{T1, T2, T3, T4, T5}");
 	}
 
 	[Test]
-	public async Task DisableStructPackingMakesAllValueTypesGetTheirOwnField()
+	public async Task EnableStructPackingMakesPacksUnmanagedTypes()
 	{
 		const string source =
-			"""
+			$"""
 			namespace NonBoxingUnions.Tests.GeneratorTests;
 
-			[NonBoxingUnion<int, string, double>(DisableStructPacking = true)]
+			[NonBoxingUnion<int, string, double>({Constants.EnableStructPacking} = true)]
+			partial struct MyUnion;
+			""";
+
+		await VerifyGenerator(source, "MyUnion");
+	}
+
+	[Test]
+	public async Task EnableStrictTypeMatchingChangesTryGetValuePattern()
+	{
+		const string source =
+			$"""
+			namespace NonBoxingUnions.Tests.GeneratorTests;
+
+			[NonBoxingUnion<int, string, double, System.IComparable, System.IFormattable>({Constants.EnableStrictTypeCheck} = true)]
 			partial struct MyUnion;
 			""";
 
@@ -86,7 +103,7 @@ internal class NonBoxingUnionGeneratorTests
 			$"""
 			namespace NonBoxingUnions.Tests.GeneratorTests;
 
-			[NonBoxingUnion({typeParams})]
+			[NonBoxingUnion({typeParams}, {Constants.EnableStrictTypeCheck} = true)]
 			public partial struct MyUnion;
 			
 			{dummyStructs}

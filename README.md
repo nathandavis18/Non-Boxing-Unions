@@ -22,8 +22,6 @@ if (union.TryGetValue(out int i))
 	return i;
 ```
 
-___
-
 # A Quick Example
 
 This package will generate 17 attributes:
@@ -57,18 +55,17 @@ partial struct MyUnion<T>
 
 Note that if you declare a non boxing union as an enclosed type, the enclosing type must also be partial. If the enclosing type is also an enclosed type, its enclosing type must be partial, etc. etc.
 
-___
 
 # Full Feature Set
 
 * **Does not box value types:** Utilizes the compiler calling `union.TryGetValue(out T value)` to retrieve value types without boxing 
 * **Incremental Generation:** Only re-generates the union when changes have been made
 * **No External Dependencies:** The only dependency is that your consuming project targets .NET 11+
-* **Compiler Errors for malformed attributes:** If your `[NonBoxingUnion]` attribute is malformed a compiler error will be generated tagging the malformed union.
-* **Discriminated Tag Backing Size Growth:** If your union uses more than 255 types that require a discriminated field the backing size of the underlying tag structure grows with it, up to `int`.
-* **Unmanaged Value Type Packing When Non-Generic:** If your union is not enclosed within a generic type and is not itself a generic type all packable value types will be packed by default.
+* **Compiler Errors for malformed attributes:** If your `[NonBoxingUnion]` attribute is malformed a compiler error will be generated tagging the malformed union or enclosing type.
+* **Discriminated Tag Backing Size Growth:** If your union uses more than 255 types, the backing size of the underlying tag structure grows with it, up to `int`.
+* **Unmanaged Value Type Packing When Non-Generic:** If your union is not enclosed within a generic type, and is not itself a generic type, all packable value types can be packed by setting the `EnableStructPacking` option to `true`.
 	* This means if you have an `int`, `short`, `ushort`, `byte`, `sbyte`, and `char` the union will only be 8 bytes: 4 bytes for the int, 1 byte for a `byte`-sized tracking tag, and 3 bytes of padding.
-	* This can be disabled by setting the `DisableStructPacking` flag to `true`.
+	* For performance reasons, this option is disabled by default. If memory size matters more than speed you can enable this feature.
 * **Supports Generic Types:** You can define constructors using generic types. Doing so will automatically fill out the union with a field for the generic type, depending on its generic constraints:
 	* Unconstrained generic types and generic types constrained to `struct` or `unmanaged` get their own discriminated field to prevent boxing.
 	* Generic types constrained to `class` or wrapped in a reference type (such as `List<T>`) get assigned to the shared reference type field.
@@ -76,13 +73,28 @@ ___
 		* Invalid: `public MyUnion(T value) {}`, `public partial MyUnion(T value, T2 value2);`, `public MyUnion() {}`
 		* Valid: `public partial MyUnion(T value);`
 	* While non-generic types can also be defined using the constructor syntax, you should prefer using the attribute's generic or `params Type[]` syntax for defining known types. As such, an analyzer warning will be generated for constructors that define known types.
-* **Non-Boxing Conversion between `Nullable<T>` and `T`:** Uses (and reuses) a delegate when attempting to extract the current value type. 
-	* If the `out` type is a reference type a boxing conversion still must happen.
-	* If the `out` type is `Nullable<T>` and the input type is `T` the value is wrapped in a nullable and returned.
-	* If the `out` type is `T` and the input type is `Nullable<T>` the value is checked for null then assigned if `Nullable<T>.HasValue` is `true`.
-	* If the `out` type and the input type are both value types with no runtime relation (i.e. `double` and `int`) no conversion is made, and the delegate will immediately return `false`.
+* **Non-Boxing Conversion between `Nullable<T>` and `T`:** Uses (and reuses) a delegate when attempting to extract the current value type. Even value types passed in through an unconstrained generic avoid boxing when they are not being assigned to an interface type.
+* **Optionally enforce strict type matching:** Set the `EnableStrictTypeCheck` option to `true` to require the value extracted from the `TryGetValue` methods to have been the same type whose constructor/implicit conversion operator was called.
+	* This means if you have a union with `int` and `int?`, switching on `int` will only return `true` if the `int` constructor was called. If the `int?` constructor was called, you must extract the value via the `int?` variant. 
 
-___
+
+# Benchmark Data
+
+These benchmarks were done with BenchmarkDotNet. While the specific performance will vary based on your hardware, this gives the general idea of how this union compares to the built in `union` type. These benchmarks were done using `int`, `double`, `float`, and `decimal` as the types. The generic unions took in `decimal`, or `float` and `decimal` for the double unconstrained generic unions.
+
+As you will see from these benchmarks, these `NonBoxingUnion`'s are about 2x as fast in hot loops compared to the built in `union` when working strictly with value types and up to 1 unconstrained generic field.
+Increasing the number of unconstrained generic types prevents certain optimizations from being done when handling those types, as I have to rely on reflection to ensure no boxing conversion happens.
+Despite this, a double unconstrained `NonBoxingUnion` still outperforms the built in `union` type when working with value types in hot loops.
+
+* `CreateAndReturnBuiltInUnion` - The built in `union` type
+* `CreateAndReturnCustomUnion` - A standard `NonBoxingUnion`
+* `CreateAndReturnCustomGenericUnionConstrainedToStruct` - A generic `NonBoxingUnion`, where `T` is constrained to `struct`
+* `CreateAndReturnCustomGenericUnion` - A generic `NonBoxingUnion`, where `T` is unconstrained
+* `CreateAndReturnCustomGenericUnionStrict` - A generic `NonBoxingUnion` with `EnableStrictTypeCheck = true`
+* `CreateAndReturnCustomGenericUnionDoubleUnconstrained` - A generic `NonBoxingUnion` with 2 unconstrained types `T1` and `T2`
+* `CreateAndReturnCustomGenericUnionDoubleUnconstrainedStrict` - A generic `NonBoxingUnion` with 2 unconstrained types `T1` and `T2` with `EnableStrictTypeCheck = true`
+
+<img width="1763" height="511" alt="image" src="https://github.com/user-attachments/assets/95be90f5-d111-4e13-b862-f035c6b499a3" />
 
 # Known Issues
 

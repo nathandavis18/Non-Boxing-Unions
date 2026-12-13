@@ -31,15 +31,26 @@ internal static class GeneratorHelpers
 			internal sealed class {{Constants.AttributeName}}(params global::System.Type[] _) : global::System.Attribute
 			{
 			    /// <summary>
-			    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
+			    /// When <see langword="true"/>, allows this union to pack unmanaged types.
 			    /// Defaults to <see langword="false"/>.
 			    /// </summary>
 			    /// <remarks>
-			    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
-			    /// Consider benchmarking performance before disabling.
+			    /// Enabling this flag may reduce union size at the cost of speed.
+			    /// If this union is generic, or is enclosed in a generic type, setting this value to <see langword="true"/> will do nothing.
 			    /// </remarks>
 			    [global::System.ComponentModel.DefaultValue(false)]
-			    public bool {{Constants.DisableStructPacking}} { get; init; } = false;
+			    public bool {{Constants.EnableStructPacking}} { get; init; } = false;
+
+			    /// <summary>
+			    /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
+			    /// Defaults to <see langword="false"/>.
+			    /// </summary>
+			    /// <remarks>
+			    /// Enabling this will increase performance for value types and generic types not constrained to <see langword="class"/> at the cost
+			    /// of types no longer resolving against non-disjoint case types.
+			    /// </remarks>
+			    [global::System.ComponentModel.DefaultValue(false)]
+			    public bool {{Constants.EnableStrictTypeCheck}} { get; init; } = false;
 			}
 			""");
 			
@@ -63,34 +74,30 @@ internal static class GeneratorHelpers
 				internal sealed class {{Constants.AttributeName}}<{{typeParams}}> : global::System.Attribute
 				{
 				    /// <summary>
-				    /// When <see langword="true"/>, prevents this union from packing unmanaged types.
+				    /// When <see langword="true"/>, allows this union to pack unmanaged types.
 				    /// Defaults to <see langword="false"/>.
 				    /// </summary>
 				    /// <remarks>
-				    /// Disabling may improve speed for small unions at the cost of an increase in memory usage.
-				    /// Consider benchmarking performance before disabling.
+				    /// Enabling this flag may reduce union size at the cost of speed.
+				    /// If this union is generic, or is enclosed in a generic type, setting this value to <see langword="true"/> will do nothing.
 				    /// </remarks>
 				    [global::System.ComponentModel.DefaultValue(false)]
-				    public bool {{Constants.DisableStructPacking}} { get; init; } = false;
+				    public bool {{Constants.EnableStructPacking}} { get; init; } = false;
+
+				    /// <summary>
+				    /// When <see langword="true"/>, requires types to have an exact match when accessing the value via the <c>TryGetValue</c> method.
+				    /// Defaults to <see langword="false"/>.
+				    /// </summary>
+				    /// <remarks>
+				    /// Enabling this will increase performance for value types and generic types not constrained to <see langword="class"/> at the cost
+				    /// of types no longer resolving against non-disjoint case types.
+				    /// </remarks>
+				    [global::System.ComponentModel.DefaultValue(false)]
+				    public bool {{Constants.EnableStrictTypeCheck}} { get; init; } = false;
 				}
 				""");
 		}
 
 		ctx.AddSource($"{Constants.AttributeName}.g.cs", SourceText.From(cb.ToString(), Encoding.UTF8));
-	}
-
-	internal static string GetModelFullyQualifiedName(TypeModel source)
-	{
-		StringBuilder sb = new();
-
-		if (!string.IsNullOrEmpty(source.Namespace))
-			sb.Append($"{source.Namespace}.");
-
-		foreach (ContainingType type in source.ContainingTypes)
-			sb.Append($"{type.FullName.Replace('<', '{').Replace('>', '}')}.");
-
-		sb.Append(source.FullName.Replace('<', '{').Replace('>', '}'));
-
-		return sb.ToString();
 	}
 }

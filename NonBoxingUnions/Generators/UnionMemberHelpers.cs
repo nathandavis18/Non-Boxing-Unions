@@ -9,27 +9,36 @@ namespace NonBoxingUnions.Generators;
 internal static class UnionMemberHelpers
 {
 	private const string NotNullAttribute = "[global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] ";
-	private const string ConverterHelper = $"{Constants.TypePrefix}Converter";
-	private const string ConverterHelperMethod = "TryConvertValueType";
 	private const string PackedStructIdentifier = $"{Constants.TypePrefix}PackedStruct";
 	private const string PackableFieldIdentifier = $"{Constants.FieldPrefix}packedField";
-	private const string RefTypeEnumIdentifier = "__RefType__";
 	private const string TagEnumIdentifier = $"{Constants.TypePrefix}Tag";
 	private const string TagFieldIdentifier = $"{Constants.FieldPrefix}tag";
 	private const string UninitializedTagIdentifier = "__Uninitialized__";
 
+	private const string ConverterHelper = $"{Constants.TypePrefix}Converter";
+	private const string GenericConvertMethod = "TryConvertUnknownGeneric";
+	private const string GenericToStructConvertMethod = "TryConvertGenericToStruct";
+	private const string StructToGenericConvertMethod = "TryConvertStructToGeneric";
+	private const string ConverterUnwrap = "TryUnwrapNullable";
+	private const string ConverterWrap = "TryWrapNullable";
+	private const string ConverterUnwrapGeneric = "TryUnwrapGenericNullable";
+	private const string ConverterWrapGeneric = "TryWrapGenericNullable";
+	private const string ConverterBoxed = "TryBoxedConversion";
+	private const string ConverterSameType = "SameType";
+	private const string ConverterNoConversion = "NoConversion";
+
 	internal static void AppendFieldDeclarations(CodeBuilder cb, TypeModel model)
 	{
-		if (model.Parameters.Any(t => t.Type is FieldType.ReferenceType))
+		if (model.Parameters.Any(t => t.TypeInfo.Type.IsReference))
 			cb.AppendLine($"private readonly object? {Constants.RefTypeFieldIdentifier};");
 
-		if (model.Parameters.Any(t => t.Type is FieldType.PackedStruct))
+		if (model.Parameters.Any(t => t.TypeInfo.Type is FieldType.Unmanaged))
 			cb.AppendLine($"private readonly {PackedStructIdentifier} {PackableFieldIdentifier};");
-		
-		foreach (FieldInfo type in model.Parameters.Where(t => t.Type is FieldType.NonPackedStruct or FieldType.GenericType))
+
+		foreach (FieldInfo field in model.Parameters.Where(t => t.TypeInfo.Type is FieldType.Struct or FieldType.Generic or FieldType.GenericStruct))
 		{
-			string? nullabilityMarker = type.Type is FieldType.GenericType ? "?" : null;
-			cb.AppendLine($"private readonly {type.FullNameWithoutNullability}{nullabilityMarker} {type.FieldName};");
+			string? nullabilityMarker = field.TypeInfo.Type is FieldType.Generic ? "?" : null;
+			cb.AppendLine($"private readonly {field.TypeInfo.RawFullyQualifiedName}{nullabilityMarker} {field.FieldName};");
 		}
 
 		cb.AppendLine($"private readonly {TagEnumIdentifier} {TagFieldIdentifier};");
@@ -37,47 +46,48 @@ internal static class UnionMemberHelpers
 
 	internal static void AppendConstructors(CodeBuilder cb, TypeModel model)
 	{
-		for (int i = 0; i < model.Constructors.Length; ++i)
+		foreach (FieldInfo field in model.Parameters.Where(p => p.TypeInfo.UserDefined is not null))
 		{
-			ConstructorParameter parameter = model.Constructors[i];
-			if (parameter.RefKind is not RefKind.In and not RefKind.None)
+			UserDefinedConstructor userDefined = field.TypeInfo.UserDefined!.Value;
+			if (userDefined.RefKind is not RefKind.In and not RefKind.None)
 				continue;
 
-			FieldInfo field = model.Parameters[i];
-
-			string? prefix = parameter.RefKind is RefKind.In ? "in " : parameter.IsParams ? "params " : null;
-			using (cb.WriteBlock($"public partial {model.Name}({prefix}{parameter.FullyQualifiedName} {parameter.Name})"))
+			string? prefix = userDefined.RefKind is RefKind.In ? "in " : userDefined.IsParams ? "params " : null;
+			using (cb.WriteBlock($"public partial {model.Name}({prefix}{field.TypeInfo.FullyQualifiedName} {userDefined.ParameterName})"))
 			{
-				cb.AppendLine($"{TagFieldIdentifier} = {TagEnumIdentifier}.{GetEnumIdentifier(field)};");
-				if (field.Type is FieldType.PackedStruct)
-					cb.AppendLine($"{PackableFieldIdentifier} = new {PackedStructIdentifier}({parameter.Name});");
+				cb.AppendLine($"{TagFieldIdentifier} = {TagEnumIdentifier}.{field.EnumIdentifier};");
+				if (field.TypeInfo.Type is FieldType.Unmanaged)
+					cb.AppendLine($"{PackableFieldIdentifier} = new {PackedStructIdentifier}({userDefined.ParameterName});");
 				else
-					cb.AppendLine($"{GetFieldName(field)} = {parameter.Name};");
+					cb.AppendLine($"{GetFieldName(field)} = {userDefined.ParameterName};");
 			}
 		}
-		foreach (FieldInfo type in model.Parameters.Where(p => !p.IsUserDefined))
+
+		foreach (FieldInfo field in model.Parameters.Where(p => p.TypeInfo.UserDefined is null))
 		{
-			string? partialModifier = type.IsUserDefined ? "partial " : null;
-			using (cb.WriteBlock($"public {partialModifier}{model.Name}({type.FullyQualifiedName} value)"))
+			using (cb.WriteBlock($"public {model.Name}({field.TypeInfo.FullyQualifiedName} value)"))
 			{
-				cb.AppendLine($"{TagFieldIdentifier} = {TagEnumIdentifier}.{GetEnumIdentifier(type)};");
-				if (type.Type is FieldType.PackedStruct)
+				cb.AppendLine($"{TagFieldIdentifier} = {TagEnumIdentifier}.{field.EnumIdentifier};");
+				if (field.TypeInfo.Type is FieldType.Unmanaged)
 					cb.AppendLine($"{PackableFieldIdentifier} = new {PackedStructIdentifier}(value);");
 				else
-					cb.AppendLine($"{GetFieldName(type)} = value;");
+					cb.AppendLine($"{GetFieldName(field)} = value;");
 			}
 		}
 	}
 
-	internal static void AppendValueProperty(CodeBuilder cb, TypeModel model)
+	internal static void AppendValueProperty(CodeBuilder cb, ImmutableArray<FieldInfo> fields)
 	{
 		using (cb.WriteBlock($"public object? Value => {TagFieldIdentifier} switch", false))
 		{
-			foreach (FieldInfo type in model.Parameters.Where(t => t.Type is FieldType.PackedStruct or FieldType.NonPackedStruct or FieldType.GenericType))
-				cb.AppendLine($"{TagEnumIdentifier}.{GetEnumIdentifier(type)} => {GetFieldName(type)},");
+			foreach (FieldInfo field in fields.Where(t => t.TypeInfo.Type.RequiresDiscriminatedField))
+				cb.AppendLine($"{TagEnumIdentifier}.{field.EnumIdentifier} => {GetFieldName(field)},");
 
-			if (model.Parameters.Any(p => p.Type is FieldType.ReferenceType))
-				cb.AppendLine($"{TagEnumIdentifier}.{RefTypeEnumIdentifier} => {Constants.RefTypeFieldIdentifier},");
+			if (fields.Any(p => p.TypeInfo.Type.IsReference))
+			{
+				string refTypeEnums = string.Join(" or ", fields.Where(p => p.TypeInfo.Type.IsReference).Select(p => $"{TagEnumIdentifier}.{p.EnumIdentifier}"));
+				cb.AppendLine($"{refTypeEnums} => {Constants.RefTypeFieldIdentifier},");
+			}
 
 			cb.AppendLine("_ => null");
 		}
@@ -85,83 +95,65 @@ internal static class UnionMemberHelpers
 		cb.AppendLine(";");
 	}
 
-	internal static void AppendHasValue(CodeBuilder cb, ImmutableArray<FieldInfo> types)
+	internal static void AppendHasValue(CodeBuilder cb, ImmutableArray<FieldInfo> fields)
 	{
 		using (cb.WriteBlock($"public bool HasValue => {TagFieldIdentifier} switch", false))
 		{
-			foreach (FieldInfo type in types)
+			foreach (FieldInfo field in fields)
 			{
-				if (type.Type is FieldType.ReferenceType)
+				if (field.TypeInfo.Type.IsReference)
 					continue;
 
-				string returnStatement = type.IsNullable ? $"{GetFieldName(type)} is not null" : "true";
-				cb.AppendLine($"{TagEnumIdentifier}.{type.FieldName} => {returnStatement},");
+				string returnStatement = field.NullabilityInfo.IsNullable ? $"{GetFieldName(field)} is not null" : "true";
+				cb.AppendLine($"{TagEnumIdentifier}.{field.EnumIdentifier} => {returnStatement},");
 			}
 
-			if (types.Any(t => t.Type is FieldType.ReferenceType))
-				cb.AppendLine($"{TagEnumIdentifier}.{RefTypeEnumIdentifier} => {Constants.RefTypeFieldIdentifier} is not null,");
+			if (fields.Any(p => p.TypeInfo.Type.IsReference))
+			{
+				string refTypeEnums = string.Join(" or ", fields.Where(p => p.TypeInfo.Type.IsReference).Select(p => $"{TagEnumIdentifier}.{p.EnumIdentifier}"));
+				cb.AppendLine($"{refTypeEnums} => {Constants.RefTypeFieldIdentifier} is not null,");
+			}
 
 			cb.AppendLine("_ => false");
 		}
 		cb.AppendLine(";");
 	}
-		
 
-	internal static void AppendTryGetValues(CodeBuilder cb, ImmutableArray<FieldInfo> types)
+
+	internal static void AppendTryGetValues(CodeBuilder cb, TypeModel model)
 	{
-		foreach (FieldInfo type in types)
+		foreach (FieldInfo field in model.Parameters)
 		{
-			string? notNullAttribute = type.Type is FieldType.ReferenceType or FieldType.GenericType ? NotNullAttribute : null;
-			string? nullabilityMarker = type.Type is FieldType.ReferenceType or FieldType.GenericType ? "?" : null;
-			using (cb.WriteBlock($"public bool TryGetValue({notNullAttribute}out {type.FullNameWithoutNullability}{nullabilityMarker} value)"))
+			string? notNullAttribute = field.TypeInfo.Type.UsesNullReference ? NotNullAttribute : null;
+			string? nullabilityMarker = field.TypeInfo.Type.UsesNullReference ? "?" : null;
+			using (cb.WriteBlock($"public bool TryGetValue({notNullAttribute}out {field.TypeInfo.RawFullyQualifiedName}{nullabilityMarker} value)"))
 			{
-				using (cb.WriteBlock($"if ({TagFieldIdentifier} is {TagEnumIdentifier}.{GetEnumIdentifier(type)})"))
+				using (cb.WriteBlock($"if ({TagFieldIdentifier} is {TagEnumIdentifier}.{field.EnumIdentifier})"))
 				{
-					string field = type.Type is FieldType.ReferenceType ? $"{type.FieldName} as {type.FullNameWithoutNullability}" : GetFieldName(type);
-					cb.AppendLine($"value = {field};");
-					string returnStatement = type.IsNullable ? "value is not null" : "true";
-					cb.AppendLine($"return {returnStatement};");				
+					string fieldName = field.TypeInfo.Type.IsReference ? $"{Constants.RefTypeFieldIdentifier} as {field.TypeInfo.RawFullyQualifiedName}" : GetFieldName(field);
+					cb.AppendLine($"value = {fieldName};");
+					string returnStatement = field.NullabilityInfo.IsNullable ? "value is not null" : "true";
+					cb.AppendLine($"return {returnStatement};");
 				}
-
 				cb.AppendLine();
-				cb.AppendLine("return TryConvertValue(out value);");
+
+				if (model.EnableStrictValueTypeMatching)
+				{
+					cb.AppendLine("value = default;");
+					cb.AppendLine("return false;");
+				}
+				else
+					WriteTryGetValueConversion(cb, field, model.Parameters.AsImmutableArray());
 			}
 		}
 	}
 
-	internal static void AppendConvertHelperMethods(CodeBuilder cb, TypeModel model)
-	{
-		WriteTryConvertValueMethod(cb, model.Parameters.AsImmutableArray());
-		if (model.Parameters.Any(p => p.Type is FieldType.ReferenceType or FieldType.GenericType))
-			WriteConvertHelperMethod(cb, $"private static bool TryConvertFromReferenceType<TOut>(object? value, {NotNullAttribute}out TOut? output)", "TOut");
-		if (model.Parameters.Any(p => p.Type is FieldType.GenericType))
-			cb.AppendLine(
-				$"""
-				private static bool TryConvertFromGenericType<TIn, TOut>(TIn? value, {NotNullAttribute}out TOut? output) =>
-				    typeof(TIn).IsValueType ? {ConverterHelper}.{ConverterHelperMethod}(value, out output) : TryConvertFromReferenceType(value, out output);
-				""");
-	}
-
 	internal static void AppendEnumDeclaration(CodeBuilder cb, ImmutableArray<FieldInfo> types)
 	{
-		// Each struct gets its own tag, plus a None tag and a tag for reference types when there is at least 1 reference type.
-		int uniqueTags = types.Count(t => t.Type is FieldType.NonPackedStruct or FieldType.PackedStruct or FieldType.GenericType) 
-			+ (types.Any(t => t.Type is FieldType.ReferenceType) ? 1 : 0);
-
-		using (cb.WriteBlock($"private enum {TagEnumIdentifier} : {GetMinimumRequiredSizeTypeForTagIdentifer(uniqueTags)}"))
+		using (cb.WriteBlock($"private enum {TagEnumIdentifier} : {GetMinimumRequiredSizeTypeForTagIdentifer(types.Length)}"))
 		{
 			cb.AppendLine($"{UninitializedTagIdentifier} = 0,");
-
-			foreach (FieldInfo type in types)
-			{
-				if (type.Type is FieldType.ReferenceType)
-					continue;
-
-				cb.AppendLine($"{type.FieldName},");
-			}
-
-			if (types.Any(t => t.Type is FieldType.ReferenceType))
-				cb.AppendLine($"{RefTypeEnumIdentifier}");
+			cb.AppendLine(string.Join(",\n", types.Select(t => t.EnumIdentifier)));
 		}
 	}
 
@@ -172,80 +164,252 @@ internal static class UnionMemberHelpers
 		using (cb.WriteBlock($"private readonly struct {PackedStructIdentifier}"))
 		{
 			const string fieldOffset = "[global::System.Runtime.InteropServices.FieldOffset(0)]";
-			foreach (FieldInfo type in model.Parameters.Where(t => t.Type is FieldType.PackedStruct))
-				cb.AppendLine($"{fieldOffset} public readonly {type.FullyQualifiedName} {type.FieldName};");
+			foreach (FieldInfo type in model.Parameters.Where(t => t.TypeInfo.Type is FieldType.Unmanaged))
+				cb.AppendLine($"{fieldOffset} public readonly {type.TypeInfo.FullyQualifiedName} {type.FieldName};");
 
 			cb.AppendLine();
 
-			foreach (FieldInfo type in model.Parameters.Where(t => t.Type is FieldType.PackedStruct))
-				cb.AppendLine($"public {PackedStructIdentifier}({type.FullyQualifiedName} value) => {type.FieldName} = value;");
+			foreach (FieldInfo type in model.Parameters.Where(t => t.TypeInfo.Type is FieldType.Unmanaged))
+				cb.AppendLine($"public {PackedStructIdentifier}({type.TypeInfo.FullyQualifiedName} value) => {type.FieldName} = value;");
 		}
 	}
 
-	internal static void WriteValueConverter(CodeBuilder cb)
+	internal static void WriteValueConverter(CodeBuilder cb, ImmutableArray<FieldInfo> fields)
 	{
-		const string subType = "GenericConverter";
+		const string unconstrainedSubType = "GenericConverter";
+		const string structToGenericSubType = "StructToGenericConverter";
+		const string genericToStructSubType = "GenericToStructConverter";
+		const string unwrapGeneric = "GenericToStructUnwrapper";
+		const string wrapGeneric = "GenericToStructWrapper";
 		const string convertMethod = "Convert";
 		const string convertHandler = "ConvertHandler";
 		const string reader = "Reader";
 		const string createReader = "CreateReader";
-		const string unwrap = "UnwrapNullable";
-		const string wrap = "WrapNullable";
-		const string boxed = "BoxedConversion";
-		const string sameType = "SameType";
-		const string noConversion = "NoConversion";
+		const string isSameType = "IsSameType";
+		const string isSameNullableType = "IsSameNullableType";
+		const string isAssignable = "IsAssignable";
+		const string isInNullableOfOut = "IsInNullableOfOut";
+		const string isOutNullableOfIn = "IsOutNullableOfIn";
+		const string unsafeAs = "global::System.Runtime.CompilerServices.Unsafe.As";
+		const string aggressiveInline = "[global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]";
 
 		const string flags = "global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Static";
 
 		using (cb.WriteBlock($"file static class {ConverterHelper}"))
 		{
-			cb.AppendLine(
-				$"""
-				public static bool {ConverterHelperMethod}<TIn, TOut>(TIn value, {NotNullAttribute}out TOut? output) =>
-				    {subType}<TIn, TOut>.{convertMethod}(value, out output);
-				""");
-
-			using (cb.WriteBlock($"private static class {subType}<TIn, TOut>"))
+			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic) >= 2)
 			{
-				cb.AppendLine($"private delegate bool {convertHandler}(TIn value, {NotNullAttribute}out TOut? output);");
-				cb.AppendLine($"private static readonly {convertHandler} {reader} = {createReader}();");
 				cb.AppendLine(
 					$"""
-					public static bool {convertMethod}(TIn value, {NotNullAttribute}out TOut? output) =>
-					    {reader}(value, out output);
+					{aggressiveInline}
+					public static bool {GenericConvertMethod}<TIn, TOut>(TIn value, {NotNullAttribute}out TOut? output) =>
+					    {unconstrainedSubType}<TIn, TOut>.{convertMethod}(value, out output);
+					""");
+				cb.AppendLine();
+			}
+			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic or FieldType.GenericStruct) >= 1 && fields.Count(f => f.TypeInfo.Type.HasValueTypeConstraint) >= 1)
+			{
+				cb.AppendLine(
+					$"""
+					{aggressiveInline}
+					public static bool {GenericToStructConvertMethod}<TIn, TOut>(TIn value, out TOut output) where TOut : struct =>
+					    {genericToStructSubType}<TIn, TOut>.{convertMethod}(value, out output);
+					""");
+				cb.AppendLine();
+				cb.AppendLine(
+					$"""
+					{aggressiveInline}
+					public static bool {GenericToStructConvertMethod}<TIn, TOut>(TIn value, {NotNullAttribute}out TOut? output) where TOut : struct =>
+					    {genericToStructSubType}<TIn, TOut>.{convertMethod}(value, out output);
+					""");
+				cb.AppendLine();
+				cb.AppendLine(
+					$"""
+					{aggressiveInline}
+					public static bool {StructToGenericConvertMethod}<TIn, TOut>(TIn value, {NotNullAttribute}out TOut? output) where TIn : struct =>
+					    {structToGenericSubType}<TIn, TOut>.{convertMethod}(value, out output);
+					""");
+				cb.AppendLine();
+				cb.AppendLine(
+					$"""
+					{aggressiveInline}
+					public static bool {StructToGenericConvertMethod}<TIn, TOut>(TIn? value, {NotNullAttribute}out TOut? output) where TIn : struct =>
+					    {structToGenericSubType}<TIn, TOut>.{convertMethod}(value, out output);
 					""");
 
-				using (cb.WriteBlock($"private static {convertHandler} {createReader}()"))
+				cb.AppendLine();
+				using (cb.WriteBlock($"private static class {genericToStructSubType}<TIn, TOut> where TOut : struct"))
 				{
+					cb.AppendLine($"private static readonly bool {isSameType} = typeof(TIn) == typeof(TOut);");
+					cb.AppendLine($"private static readonly bool {isSameNullableType} = typeof(TIn) == typeof(TOut?);");
+					cb.AppendLine($"private static readonly bool {isAssignable} = typeof(TIn).IsInterface || typeof(TIn) == typeof(global::System.ValueType) || typeof(TIn) == typeof(object) || (typeof(TOut).IsEnum && typeof(TIn) == typeof(global::System.Enum));");
+					cb.AppendLine($"private static readonly bool {isInNullableOfOut} = {isSameNullableType};");
+					cb.AppendLine($"private static readonly bool {isOutNullableOfIn} = {isSameType};");
+					cb.AppendLine();
+
+					cb.AppendLine(aggressiveInline);
+					using (cb.WriteBlock($"public static bool {convertMethod}(TIn value, out TOut output)"))
+					{
+						cb.AppendLine(
+							$"""
+							if ({isSameType})
+							    return {ConverterSameType}(value, out output);
+
+							if ({isAssignable})
+							    return {ConverterBoxed}(value, out output);
+
+							if ({isInNullableOfOut})
+							    return {ConverterUnwrapGeneric}(value, out output);
+
+							return {ConverterNoConversion}(out output);
+							""");
+					}
+
+					cb.AppendLine();
+					cb.AppendLine(aggressiveInline);
+					using (cb.WriteBlock($"public static bool {convertMethod}(TIn value, {NotNullAttribute}out TOut? output)"))
+					{
+						cb.AppendLine(
+							$"""
+							if ({isSameNullableType})
+							    return {ConverterSameType}(value, out output);
+
+							if ({isAssignable})
+							    return {ConverterBoxed}(value, out output);
+
+							if ({isOutNullableOfIn})
+							    return {ConverterWrapGeneric}(value, out output);
+
+							return {ConverterNoConversion}(out output);
+							""");
+					}
+				}
+				cb.AppendLine();
+
+				using (cb.WriteBlock($"private static class {structToGenericSubType}<TIn, TOut> where TIn : struct"))
+				{
+					cb.AppendLine($"private static readonly bool {isSameType} = typeof(TIn) == typeof(TOut);");
+					cb.AppendLine($"private static readonly bool {isSameNullableType} = typeof(TIn?) == typeof(TOut);");
+					cb.AppendLine($"private static readonly bool {isAssignable} = typeof(TOut).IsInterface || typeof(TOut) == typeof(global::System.ValueType) || typeof(TOut) == typeof(object) || (typeof(TIn).IsEnum && typeof(TOut) == typeof(global::System.Enum));");
+					cb.AppendLine($"private static readonly bool {isInNullableOfOut} = {isSameType};");
+					cb.AppendLine($"private static readonly bool {isOutNullableOfIn} = {isSameNullableType};");
+					cb.AppendLine();
+
+					cb.AppendLine(aggressiveInline);
+					using (cb.WriteBlock($"public static bool {convertMethod}(TIn value, {NotNullAttribute}out TOut? output)"))
+					{
+						cb.AppendLine(
+							$"""
+							if ({isSameType})
+							    return {ConverterSameType}(value, out output);
+
+							if ({isAssignable})
+							    return {ConverterBoxed}(value, out output);
+
+							if ({isOutNullableOfIn})
+							    return {wrapGeneric}(value, out output);
+
+							return {ConverterNoConversion}(out output);
+							""");
+					}
+
+					cb.AppendLine();
+					cb.AppendLine(aggressiveInline);
+					using (cb.WriteBlock($"public static bool {convertMethod}(TIn? value, {NotNullAttribute}out TOut? output)"))
+					{
+						cb.AppendLine(
+							$"""
+							if ({isSameNullableType})
+							    return {ConverterSameType}(value, out output);
+
+							if ({isAssignable})
+							    return {ConverterBoxed}(value, out output);
+
+							if ({isInNullableOfOut})
+							    return {unwrapGeneric}(value, out output);
+
+							return {ConverterNoConversion}(out output);
+							""");
+					}
+				}
+				cb.AppendLine();
+			}
+
+			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic) >= 2)
+			{
+				using (cb.WriteBlock($"private static class {unconstrainedSubType}<TIn, TOut>"))
+				{
+					cb.AppendLine($"private delegate bool {convertHandler}(TIn value, {NotNullAttribute}out TOut? output);");
+					cb.AppendLine($"private static readonly {convertHandler} {reader} = {createReader}();");
+					cb.AppendLine();
+
+					cb.AppendLine(aggressiveInline);
 					cb.AppendLine(
 						$"""
-						if (typeof(TIn) == typeof(TOut))
-						    return {sameType};
-
-						if (!typeof(TOut).IsValueType)
-						    return {boxed};
-
-						if (global::System.Nullable.GetUnderlyingType(typeof(TIn)) == typeof(TOut))
-						    return typeof({subType}<TIn, TOut>)
-						        .GetMethod(nameof({unwrap}), {flags})!
-						        .MakeGenericMethod(typeof(TOut))
-						        .CreateDelegate<{convertHandler}>();
-
-						if (global::System.Nullable.GetUnderlyingType(typeof(TOut)) == typeof(TIn))
-						    return typeof({subType}<TIn, TOut>)
-						        .GetMethod(nameof({wrap}), {flags})!
-						        .MakeGenericMethod(typeof(TIn))
-						        .CreateDelegate<{convertHandler}>();
-
-						return {noConversion};
+						public static bool {convertMethod}(TIn value, {NotNullAttribute}out TOut? output) =>
+						    {reader}(value, out output);
 						""");
+
+					using (cb.WriteBlock($"private static {convertHandler} {createReader}()"))
+					{
+						cb.AppendLine(
+							$"""
+							if (typeof(TIn) == typeof(TOut))
+							    return {ConverterSameType};
+
+							if (!typeof(TOut).IsValueType || !typeof(TIn).IsValueType)
+							    return {ConverterBoxed};
+
+							if (global::System.Nullable.GetUnderlyingType(typeof(TIn)) == typeof(TOut))
+							    return typeof({ConverterHelper})
+							        .GetMethod(nameof({ConverterUnwrap}), {flags})!
+							        .MakeGenericMethod(typeof(TOut))
+							        .CreateDelegate<{convertHandler}>();
+
+							if (global::System.Nullable.GetUnderlyingType(typeof(TOut)) == typeof(TIn))
+							    return typeof({ConverterHelper})
+							        .GetMethod(nameof({ConverterWrap}), {flags})!
+							        .MakeGenericMethod(typeof(TIn))
+							        .CreateDelegate<{convertHandler}>();
+
+							return {ConverterNoConversion};
+							""");
+					}
+				}
+				cb.AppendLine();
+			}
+
+			cb.AppendLine(aggressiveInline);
+			using (cb.WriteBlock($"internal static bool {ConverterUnwrap}<T>(T? value, out T output) where T : struct"))
+			{
+				using (cb.WriteBlock("if (value.HasValue)"))
+				{
+					cb.AppendLine("output = value.Value;");
+					cb.AppendLine("return true;");
 				}
 
-				using (cb.WriteBlock($"private static bool {unwrap}<T>(T? value, out T output) where T : struct"))
+				cb.AppendLine("output = default;");
+				cb.AppendLine("return false;");
+			}
+
+			cb.AppendLine();
+			cb.AppendLine(aggressiveInline);
+			using (cb.WriteBlock($"internal static bool {ConverterWrap}<T>(T value, out T? output) where T : struct"))
+			{
+				cb.AppendLine("output = value;");
+				cb.AppendLine("return true;");
+			}
+
+			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic or FieldType.GenericStruct) >= 1 && fields.Count(f => f.TypeInfo.Type.HasValueTypeConstraint) >= 1)
+			{
+				cb.AppendLine();
+				cb.AppendLine(aggressiveInline);
+				using (cb.WriteBlock($"internal static bool {ConverterUnwrapGeneric}<T1, T2>(T1 value, out T2 output) where T2 : struct"))
 				{
-					using (cb.WriteBlock("if (value.HasValue)"))
+					cb.AppendLine($"T2? tmp = {unsafeAs}<T1, T2?>(ref value);");
+					using (cb.WriteBlock("if (tmp.HasValue)"))
 					{
-						cb.AppendLine("output = value.Value;");
+						cb.AppendLine("output = tmp.Value;");
 						cb.AppendLine("return true;");
 					}
 
@@ -253,83 +417,173 @@ internal static class UnionMemberHelpers
 					cb.AppendLine("return false;");
 				}
 
-				using (cb.WriteBlock($"private static bool {wrap}<T>(T value, out T? output) where T : struct"))
+				cb.AppendLine();
+				cb.AppendLine(aggressiveInline);
+				using (cb.WriteBlock($"internal static bool {ConverterWrapGeneric}<T1, T2>(T1 value, out T2? output) where T2 : struct"))
 				{
-					cb.AppendLine("output = value;");
+					cb.AppendLine($"T2 tmp = {unsafeAs}<T1, T2>(ref value);");
+					cb.AppendLine("output = tmp;");
+					cb.AppendLine("return true;");
+				}
+			}
+
+			cb.AppendLine();
+			cb.AppendLine(aggressiveInline);
+			using (cb.WriteBlock($"internal static bool {ConverterBoxed}<T1, T2>(T1 value, {NotNullAttribute}out T2? output)"))
+			{
+				using (cb.WriteBlock("if (value is T2 t)"))
+				{
+					cb.AppendLine("output = t;");
+					cb.AppendLine("return true;");
+				}
+				cb.AppendLine();
+				cb.AppendLine("output = default;");
+				cb.AppendLine("return false;");
+			}
+
+			cb.AppendLine();
+			cb.AppendLine(aggressiveInline);
+			using (cb.WriteBlock($"internal static bool {ConverterSameType}<T1, T2>(T1 value, {NotNullAttribute}out T2? output)"))
+			{
+				cb.AppendLine($"output = {unsafeAs}<T1, T2>(ref value);");
+				cb.AppendLine("return output is not null;");
+			}
+
+			cb.AppendLine();
+			cb.AppendLine(aggressiveInline);
+			using (cb.WriteBlock($"internal static bool {ConverterNoConversion}<T>({NotNullAttribute}out T? output)"))
+			{
+				cb.AppendLine("output = default;");
+				cb.AppendLine("return false;");
+			}
+
+			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic or FieldType.GenericStruct) >= 1 && fields.Count(f => f.TypeInfo.Type.HasValueTypeConstraint) >= 1)
+			{
+				cb.AppendLine();
+				cb.AppendLine(aggressiveInline);
+				using (cb.WriteBlock($"private static bool {wrapGeneric}<T1, T2>(T1 value, out T2 output) where T1 : struct"))
+				{
+					cb.AppendLine("T1? tmp = value;");
+					cb.AppendLine($"output = {unsafeAs}<T1?, T2>(ref tmp);");
 					cb.AppendLine("return true;");
 				}
 
-				WriteConvertHelperMethod(cb, $"private static bool {boxed}<T1, T2>(T1 value, {NotNullAttribute}out T2? output)", "T2");
+				cb.AppendLine();
+				cb.AppendLine(aggressiveInline);
+				using (cb.WriteBlock($"private static bool {unwrapGeneric}<T1, T2>(T1? value, {NotNullAttribute}out T2? output) where T1 : struct"))
+				{
+					using (cb.WriteBlock("if (value.HasValue)"))
+					{
+						cb.AppendLine("T1 tmp = value.Value;");
+						cb.AppendLine($"output = {unsafeAs}<T1, T2>(ref tmp)!;");
+						cb.AppendLine("return true;");
+					}
+					cb.AppendLine();
+					cb.AppendLine("output = default;");
+					cb.AppendLine("return false;");
+				}
+			}
 
-				using (cb.WriteBlock($"private static bool {noConversion}<T1, T2>(T1 _, {NotNullAttribute}out T2? output)"))
+			if (fields.Count(f => f.TypeInfo.Type is FieldType.Generic) >= 2)
+			{
+				cb.AppendLine();
+				cb.AppendLine(aggressiveInline);
+				using (cb.WriteBlock($"private static bool {ConverterNoConversion}<T1, T2>(T1 _, {NotNullAttribute}out T2? output)"))
 				{
 					cb.AppendLine("output = default;");
 					cb.AppendLine("return false;");
 				}
-
-				using (cb.WriteBlock($"private static bool {sameType}<T1, T2>(T1 value, {NotNullAttribute}out T2? output)"))
-				{
-					cb.AppendLine("output = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref value);");
-					cb.AppendLine("return output is not null;");
-				}
 			}
 		}
 	}
 
-	private static void WriteTryConvertValueMethod(CodeBuilder cb, ImmutableArray<FieldInfo> types)
+	private static void WriteTryGetValueConversion(CodeBuilder cb, FieldInfo currentField, ImmutableArray<FieldInfo> allFields)
 	{
-		using (cb.WriteBlock($"private bool TryConvertValue<TOut>({NotNullAttribute}out TOut? output)"))
+		using (cb.WriteBlock($"return {TagFieldIdentifier} switch", false))
 		{
-			cb.AppendLine("output = default;");
-			using (cb.WriteBlock($"bool result = {TagFieldIdentifier} switch", false))
+			foreach (FieldInfo field in allFields)
 			{
-				foreach (FieldInfo type in types)
+				if (field == currentField)
+					continue;
+
+				cb.Append($"{TagEnumIdentifier}.{field.EnumIdentifier} => ");
+				if (currentField.TypeInfo.Type.IsTypeKnown && field.TypeInfo.Type.IsTypeKnown)
 				{
-					if (type.Type is FieldType.ReferenceType)
-						continue;
-
-					string methodToCall = type.Type is FieldType.GenericType ? "TryConvertFromGenericType" : $"{ConverterHelper}.{ConverterHelperMethod}";
-					cb.AppendLine($"{TagEnumIdentifier}.{type.FieldName} => {methodToCall}({GetFieldName(type)}, out output),");
+					if (field.TypeInfo.Type.HasValueTypeConstraint)
+					{
+						if (currentField.NullabilityInfo.UnderlyingType?.AreTypesEqual(field.TypeInfo) ?? false)
+							cb.AppendLine($"{ConverterHelper}.{ConverterWrap}({GetFieldName(field)}, out value),");
+						else if (currentField.TypeInfo.AreTypesEqual(field.NullabilityInfo.UnderlyingType))
+							cb.AppendLine($"{ConverterHelper}.{ConverterUnwrap}({GetFieldName(field)}, out value),");
+						else if (field.AssignableTo.Any(t => t.AreTypesEqual(currentField.TypeInfo)) || currentField.AssignableTo.Any(t => t.AreTypesEqual(field.TypeInfo)) || field.TypeInfo.Type is FieldType.Interface || currentField.TypeInfo.Type is FieldType.Interface)
+							cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
+						else
+							cb.AppendLine($"{ConverterHelper}.{ConverterNoConversion}(out value),");
+					}
+					else
+					{
+						if (currentField.TypeInfo.IsSealed || field.TypeInfo.IsSealed)
+						{
+							if (field.AssignableTo.Any(t => t.AreTypesEqual(currentField.TypeInfo)) || currentField.AssignableTo.Any(t => t.AreTypesEqual(field.TypeInfo)) || field.TypeInfo.Type is FieldType.Interface || currentField.TypeInfo.Type is FieldType.Interface)
+								cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
+							else
+								cb.AppendLine($"{ConverterHelper}.{ConverterNoConversion}(out value),");
+						}
+						else
+							cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
+					}
 				}
-
-				if (types.Any(t => t.Type is FieldType.ReferenceType))
-					cb.AppendLine($"{TagEnumIdentifier}.{RefTypeEnumIdentifier} => TryConvertFromReferenceType({Constants.RefTypeFieldIdentifier}, out output),");
-
-				cb.AppendLine("_ => false");
+				else
+				{
+					if (currentField.TypeInfo.Type.HasValueTypeConstraint && field.TypeInfo.Type.HasValueTypeConstraint)
+					{
+						if (currentField.NullabilityInfo.UnderlyingType?.AreTypesEqual(field.TypeInfo) ?? false)
+							cb.AppendLine($"{ConverterHelper}.{ConverterWrap}({GetFieldName(field)}, out value),");
+						else if (currentField.TypeInfo.AreTypesEqual(field.NullabilityInfo.UnderlyingType))
+							cb.AppendLine($"{ConverterHelper}.{ConverterUnwrap}({GetFieldName(field)}, out value),");
+						else if (currentField.NullabilityInfo.IsNullable == field.NullabilityInfo.IsNullable)
+							cb.AppendLine($"typeof({currentField.TypeInfo.FullyQualifiedName}) == typeof({field.TypeInfo.FullyQualifiedName}) ? {ConverterHelper}.{ConverterSameType}({GetFieldName(field)}, out value) : {ConverterHelper}.{ConverterNoConversion}(out value),");
+						else if (currentField.NullabilityInfo.IsNullable)
+							cb.AppendLine($"typeof({currentField.NullabilityInfo.UnderlyingType!.Value.RawFullyQualifiedName}) == typeof({field.TypeInfo.FullyQualifiedName}) ? {ConverterHelper}.{ConverterWrapGeneric}({GetFieldName(field)}, out value) : {ConverterHelper}.{ConverterNoConversion}(out value),");
+						else if (field.NullabilityInfo.IsNullable)
+							cb.AppendLine($"typeof({currentField.TypeInfo.FullyQualifiedName}) == typeof({field.NullabilityInfo.UnderlyingType!.Value.RawFullyQualifiedName}) ? {ConverterHelper}.{ConverterUnwrapGeneric}({GetFieldName(field)}, out value) : {ConverterHelper}.{ConverterNoConversion}(out value),");
+						else
+							cb.AppendLine($"{ConverterHelper}.{ConverterNoConversion}(out value),");
+					}
+					else if (field.TypeInfo.Type.HasValueTypeConstraint)
+					{
+						if (currentField.TypeInfo.Type is FieldType.GenericReference or FieldType.Interface || field.AssignableTo.Any(t => t.AreTypesEqual(currentField.TypeInfo)) || currentField.AssignableTo.Any(t => t.AreTypesEqual(field.TypeInfo)))
+							cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
+						else if (currentField.TypeInfo.Type is FieldType.Generic)
+							cb.AppendLine($"{ConverterHelper}.{StructToGenericConvertMethod}({GetFieldName(field)}, out value),");
+						else
+							cb.AppendLine($"{ConverterHelper}.{ConverterNoConversion}(out value),");
+					}
+					else if (currentField.TypeInfo.Type.HasValueTypeConstraint)
+					{
+						if (field.TypeInfo.Type is FieldType.GenericReference or FieldType.Interface || field.AssignableTo.Any(t => t.AreTypesEqual(currentField.TypeInfo)) || currentField.AssignableTo.Any(t => t.AreTypesEqual(field.TypeInfo)))
+							cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
+						else if (field.TypeInfo.Type is FieldType.Generic)
+							cb.AppendLine($"{ConverterHelper}.{GenericToStructConvertMethod}({GetFieldName(field)}, out value),");
+						else
+							cb.AppendLine($"{ConverterHelper}.{ConverterNoConversion}(out value),");
+					}
+					else if (currentField.TypeInfo.Type.IsReference || field.TypeInfo.Type.IsReference)
+						cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
+					else
+						cb.AppendLine($"{ConverterHelper}.{GenericConvertMethod}({GetFieldName(field)}, out value),");
+				}
 			}
-			cb.AppendLine(";");
 
-			cb.AppendLine();
-			cb.AppendLine("return result;");
+			cb.AppendLine($"_ => {ConverterHelper}.{ConverterNoConversion}(out value)");
 		}
-	}
-
-	private static void WriteConvertHelperMethod(CodeBuilder cb, string header, string tOut)
-	{
-		using (cb.WriteBlock(header))
-		{
-			using (cb.WriteBlock($"if (value is {tOut} t)"))
-			{
-				cb.AppendLine("output = t;");
-				cb.AppendLine("return true;");
-			}
-			cb.AppendLine();
-			cb.AppendLine("output = default;");
-			cb.AppendLine("return false;");
-		}
+		cb.AppendLine(";");
 	}
 
 	private static string GetFieldName(FieldInfo field)
 	{
-		if (field.Type is FieldType.PackedStruct)
+		if (field.TypeInfo.Type is FieldType.Unmanaged)
 			return $"{PackableFieldIdentifier}.{field.FieldName}";
-		return field.FieldName;
-	}
-
-	private static string GetEnumIdentifier(FieldInfo field)
-	{
-		if (field.Type is FieldType.ReferenceType)
-			return RefTypeEnumIdentifier;
 		return field.FieldName;
 	}
 

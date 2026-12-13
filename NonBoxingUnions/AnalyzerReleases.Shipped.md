@@ -1,4 +1,18 @@
-﻿## Release 3.0.0
+﻿## Release 4.0.0
+
+### New Rules
+
+Rule ID |    Category    | Severity |        Notes
+--------|----------------|----------|------------------------
+NBU011  | NonBoxingUnion |  Error   | Union Has Invalid Type
+
+### Removed Rules
+
+Rule ID |    Category    | Severity |        Notes
+--------|----------------|----------|------------------------
+NBU008  | NonBoxingUnion |  Error   | Unions Must Not Be Records
+
+## Release 3.0.0
 
 ### New Rules
 
@@ -19,8 +33,8 @@ NBU100  | NonBoxingUnion |  Hidden  | Redundant Attribute Argument Specification
 
 Rule ID |    Category    | Severity |        Notes
 --------|----------------|----------|------------------------
-NBU003  | NonBoxingUnion |  Error   | Union must be declared as partial
-NBU004  | NonBoxingUnion |  Error   | Enclosing types must be declared as partial
+NBU003  | NonBoxingUnion |  Error   | Invalid Union Type Declaration
+NBU004  | NonBoxingUnion |  Error   | Invalid Enclosing Type Declaration
 
 ## Release 1.1.0
 

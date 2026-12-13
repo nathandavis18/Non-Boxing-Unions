@@ -1,13 +1,21 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Text;
+using System;
 
 namespace NonBoxingUnions.Shared;
 
-internal readonly record struct ContainingType(string Name, string FullName, bool IsValueType, bool IsRecord, int Arity, bool IsPartial, EquatableLocation Location);
+internal readonly record struct ContainingType(string Name, string FullName, FieldType Type, TypeDeclarationQualifiers Qualifiers, EquatableLocation Location);
 
-internal readonly record struct FieldInfo(string FullyQualifiedName, string FullNameWithoutNullability, string FieldName, FieldType Type, bool IsNullable, bool IsUserDefined);
+internal readonly record struct TypeInfo(string FullyQualifiedName, string RawFullyQualifiedName, string MinimallyQualifiedName, FieldType Type, bool IsSealed, UserDefinedConstructor? UserDefined, InvalidTypes InvalidTypes, EquatableLocation Location)
+{
+	public bool AreTypesEqual(TypeInfo? other) => other.HasValue && RawFullyQualifiedName == other.Value.RawFullyQualifiedName;
+}
 
-internal readonly record struct ConstructorParameter(string Name, string FullyQualifiedName, RefKind RefKind, bool IsParams);
+internal readonly record struct TypeNullabilityInfo(bool IsNullable, TypeInfo? UnderlyingType);
+
+internal readonly record struct FieldInfo(string FieldName, string EnumIdentifier, TypeInfo TypeInfo, TypeNullabilityInfo NullabilityInfo, EquatableArray<TypeInfo> AssignableTo);
+
+internal readonly record struct UserDefinedConstructor(string ParameterName, RefKind RefKind, bool IsParams, bool IsScoped);
 
 internal readonly record struct EquatableLocation(string FilePath, TextSpan Source, LinePositionSpan Position)
 {
@@ -15,7 +23,19 @@ internal readonly record struct EquatableLocation(string FilePath, TextSpan Sour
 	: this(location.SourceTree?.FilePath ?? "", location.SourceSpan, location.GetLineSpan().Span)
 	{ }
 
-	public Location ToLocation() => Location.Create(FilePath, Source, Position);
+	public Location ToLocation(Compilation? compilation)
+	{
+		if (compilation is not null)
+		{
+			foreach (SyntaxTree tree in compilation.SyntaxTrees)
+			{
+				if (tree.FilePath == FilePath)
+					return Location.Create(tree, Source);
+			}
+		}
+		
+		return Location.Create(FilePath, Source, Position);
+	}
 }
 
 internal readonly record struct DuplicateType(string Name, EquatableLocation Location);
@@ -27,15 +47,54 @@ internal readonly record struct TypeModel(
 	EquatableArray<ContainingType> ContainingTypes,
 	EquatableArray<DuplicateType> DuplicateTypes,
 	EquatableArray<FieldInfo> Parameters,
-	EquatableArray<ConstructorParameter> Constructors,
-	bool IsPartial,
-	bool IsRecord,
-	bool HasMultipleAttributes);
+	TypeDeclarationQualifiers Qualifiers,
+	bool EnableStrictValueTypeMatching,
+	bool HasMultipleAttributes,
+	EquatableLocation Location);
+
+[Flags]
+internal enum InvalidTypes
+{
+	None = 0,
+	RefStruct = 1 << 0,
+	UnboundGeneric = 1 << 1,
+	Void = 1 << 2,
+	Null = 1 << 3,
+	FileLocal = 1 << 4,
+	Pointer = 1 << 5,
+	Static = 1 << 6
+}
+
+[Flags]
+internal enum TypeDeclarationQualifiers
+{
+	None = 0,
+	Partial = 1 << 0,
+	Record = 1 << 1,
+	RefStruct = 1 << 2,
+	FileLocal = 1 << 3
+}
 
 internal enum FieldType
 {
-	PackedStruct,
-	NonPackedStruct,
-	GenericType,
-	ReferenceType
+	Unmanaged,
+	Struct,
+	Generic,
+	GenericStruct,
+	GenericReference,
+	Class,
+	Interface,
+	Unknown
+}
+
+internal static class TypeExtensions
+{
+	extension (FieldType type)
+	{
+		public bool RequiresDiscriminatedField => type is FieldType.Generic or FieldType.GenericStruct or FieldType.Struct or FieldType.Unmanaged;
+		public bool IsReference => type is FieldType.Class or FieldType.Interface or FieldType.GenericReference;
+		public bool UsesNullReference => type.IsReference || type is FieldType.Generic;
+		public bool IsTypeKnown => type is FieldType.Unmanaged or FieldType.Struct or FieldType.Class or FieldType.Interface;
+		public bool HasValueTypeConstraint => type is FieldType.Unmanaged or FieldType.Struct or FieldType.GenericStruct;
+	}
 }

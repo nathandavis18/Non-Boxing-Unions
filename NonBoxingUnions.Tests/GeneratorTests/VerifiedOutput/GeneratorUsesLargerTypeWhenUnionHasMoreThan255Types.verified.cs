@@ -4,5496 +4,5159 @@
 namespace NonBoxingUnions.Tests.GeneratorTests;
 
 #pragma warning disable CS0693
-#pragma warning disable IL2091
+#pragma warning disable CS0162
+#pragma warning disable CS0219
+#pragma warning disable CS0414
+#pragma warning disable CS0649
+#pragma warning disable CS1591
+#pragma warning disable CS8618
 [global::System.Runtime.CompilerServices.Union]
-[global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "3.0.0")]
+[global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "4.0.0")]
 readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 {
-    private readonly __Nbu__PackedStruct __nbu__packedField;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy1 __nbu__field1;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy2 __nbu__field2;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy3 __nbu__field3;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy4 __nbu__field4;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy5 __nbu__field5;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy6 __nbu__field6;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy7 __nbu__field7;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy8 __nbu__field8;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy9 __nbu__field9;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy10 __nbu__field10;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy11 __nbu__field11;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy12 __nbu__field12;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy13 __nbu__field13;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy14 __nbu__field14;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy15 __nbu__field15;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy16 __nbu__field16;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy17 __nbu__field17;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy18 __nbu__field18;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy19 __nbu__field19;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy20 __nbu__field20;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy21 __nbu__field21;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy22 __nbu__field22;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy23 __nbu__field23;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy24 __nbu__field24;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy25 __nbu__field25;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy26 __nbu__field26;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy27 __nbu__field27;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy28 __nbu__field28;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy29 __nbu__field29;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy30 __nbu__field30;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy31 __nbu__field31;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy32 __nbu__field32;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy33 __nbu__field33;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy34 __nbu__field34;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy35 __nbu__field35;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy36 __nbu__field36;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy37 __nbu__field37;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy38 __nbu__field38;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy39 __nbu__field39;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy40 __nbu__field40;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy41 __nbu__field41;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy42 __nbu__field42;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy43 __nbu__field43;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy44 __nbu__field44;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy45 __nbu__field45;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy46 __nbu__field46;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy47 __nbu__field47;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy48 __nbu__field48;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy49 __nbu__field49;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy50 __nbu__field50;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy51 __nbu__field51;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy52 __nbu__field52;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy53 __nbu__field53;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy54 __nbu__field54;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy55 __nbu__field55;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy56 __nbu__field56;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy57 __nbu__field57;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy58 __nbu__field58;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy59 __nbu__field59;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy60 __nbu__field60;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy61 __nbu__field61;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy62 __nbu__field62;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy63 __nbu__field63;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy64 __nbu__field64;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy65 __nbu__field65;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy66 __nbu__field66;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy67 __nbu__field67;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy68 __nbu__field68;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy69 __nbu__field69;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy70 __nbu__field70;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy71 __nbu__field71;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy72 __nbu__field72;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy73 __nbu__field73;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy74 __nbu__field74;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy75 __nbu__field75;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy76 __nbu__field76;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy77 __nbu__field77;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy78 __nbu__field78;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy79 __nbu__field79;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy80 __nbu__field80;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy81 __nbu__field81;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy82 __nbu__field82;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy83 __nbu__field83;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy84 __nbu__field84;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy85 __nbu__field85;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy86 __nbu__field86;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy87 __nbu__field87;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy88 __nbu__field88;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy89 __nbu__field89;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy90 __nbu__field90;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy91 __nbu__field91;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy92 __nbu__field92;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy93 __nbu__field93;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy94 __nbu__field94;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy95 __nbu__field95;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy96 __nbu__field96;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy97 __nbu__field97;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy98 __nbu__field98;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy99 __nbu__field99;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy100 __nbu__field100;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy101 __nbu__field101;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy102 __nbu__field102;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy103 __nbu__field103;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy104 __nbu__field104;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy105 __nbu__field105;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy106 __nbu__field106;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy107 __nbu__field107;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy108 __nbu__field108;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy109 __nbu__field109;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy110 __nbu__field110;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy111 __nbu__field111;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy112 __nbu__field112;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy113 __nbu__field113;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy114 __nbu__field114;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy115 __nbu__field115;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy116 __nbu__field116;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy117 __nbu__field117;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy118 __nbu__field118;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy119 __nbu__field119;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy120 __nbu__field120;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy121 __nbu__field121;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy122 __nbu__field122;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy123 __nbu__field123;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy124 __nbu__field124;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy125 __nbu__field125;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy126 __nbu__field126;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy127 __nbu__field127;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy128 __nbu__field128;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy129 __nbu__field129;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy130 __nbu__field130;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy131 __nbu__field131;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy132 __nbu__field132;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy133 __nbu__field133;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy134 __nbu__field134;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy135 __nbu__field135;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy136 __nbu__field136;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy137 __nbu__field137;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy138 __nbu__field138;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy139 __nbu__field139;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy140 __nbu__field140;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy141 __nbu__field141;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy142 __nbu__field142;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy143 __nbu__field143;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy144 __nbu__field144;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy145 __nbu__field145;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy146 __nbu__field146;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy147 __nbu__field147;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy148 __nbu__field148;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy149 __nbu__field149;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy150 __nbu__field150;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy151 __nbu__field151;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy152 __nbu__field152;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy153 __nbu__field153;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy154 __nbu__field154;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy155 __nbu__field155;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy156 __nbu__field156;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy157 __nbu__field157;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy158 __nbu__field158;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy159 __nbu__field159;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy160 __nbu__field160;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy161 __nbu__field161;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy162 __nbu__field162;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy163 __nbu__field163;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy164 __nbu__field164;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy165 __nbu__field165;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy166 __nbu__field166;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy167 __nbu__field167;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy168 __nbu__field168;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy169 __nbu__field169;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy170 __nbu__field170;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy171 __nbu__field171;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy172 __nbu__field172;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy173 __nbu__field173;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy174 __nbu__field174;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy175 __nbu__field175;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy176 __nbu__field176;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy177 __nbu__field177;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy178 __nbu__field178;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy179 __nbu__field179;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy180 __nbu__field180;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy181 __nbu__field181;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy182 __nbu__field182;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy183 __nbu__field183;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy184 __nbu__field184;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy185 __nbu__field185;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy186 __nbu__field186;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy187 __nbu__field187;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy188 __nbu__field188;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy189 __nbu__field189;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy190 __nbu__field190;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy191 __nbu__field191;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy192 __nbu__field192;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy193 __nbu__field193;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy194 __nbu__field194;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy195 __nbu__field195;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy196 __nbu__field196;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy197 __nbu__field197;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy198 __nbu__field198;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy199 __nbu__field199;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy200 __nbu__field200;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy201 __nbu__field201;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy202 __nbu__field202;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy203 __nbu__field203;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy204 __nbu__field204;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy205 __nbu__field205;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy206 __nbu__field206;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy207 __nbu__field207;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy208 __nbu__field208;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy209 __nbu__field209;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy210 __nbu__field210;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy211 __nbu__field211;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy212 __nbu__field212;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy213 __nbu__field213;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy214 __nbu__field214;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy215 __nbu__field215;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy216 __nbu__field216;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy217 __nbu__field217;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy218 __nbu__field218;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy219 __nbu__field219;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy220 __nbu__field220;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy221 __nbu__field221;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy222 __nbu__field222;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy223 __nbu__field223;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy224 __nbu__field224;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy225 __nbu__field225;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy226 __nbu__field226;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy227 __nbu__field227;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy228 __nbu__field228;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy229 __nbu__field229;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy230 __nbu__field230;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy231 __nbu__field231;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy232 __nbu__field232;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy233 __nbu__field233;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy234 __nbu__field234;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy235 __nbu__field235;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy236 __nbu__field236;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy237 __nbu__field237;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy238 __nbu__field238;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy239 __nbu__field239;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy240 __nbu__field240;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy241 __nbu__field241;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy242 __nbu__field242;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy243 __nbu__field243;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy244 __nbu__field244;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy245 __nbu__field245;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy246 __nbu__field246;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy247 __nbu__field247;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy248 __nbu__field248;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy249 __nbu__field249;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy250 __nbu__field250;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy251 __nbu__field251;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy252 __nbu__field252;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy253 __nbu__field253;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy254 __nbu__field254;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy255 __nbu__field255;
+    private readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy256 __nbu__field256;
     private readonly __Nbu__Tag __nbu__tag;
 
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy1 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField1;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id1;
+        __nbu__field1 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy2 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField2;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id2;
+        __nbu__field2 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy3 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField3;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id3;
+        __nbu__field3 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy4 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField4;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id4;
+        __nbu__field4 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy5 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField5;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id5;
+        __nbu__field5 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy6 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField6;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id6;
+        __nbu__field6 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy7 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField7;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id7;
+        __nbu__field7 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy8 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField8;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id8;
+        __nbu__field8 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy9 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField9;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id9;
+        __nbu__field9 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy10 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField10;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id10;
+        __nbu__field10 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy11 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField11;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id11;
+        __nbu__field11 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy12 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField12;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id12;
+        __nbu__field12 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy13 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField13;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id13;
+        __nbu__field13 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy14 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField14;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id14;
+        __nbu__field14 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy15 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField15;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id15;
+        __nbu__field15 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy16 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField16;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id16;
+        __nbu__field16 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy17 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField17;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id17;
+        __nbu__field17 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy18 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField18;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id18;
+        __nbu__field18 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy19 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField19;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id19;
+        __nbu__field19 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy20 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField20;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id20;
+        __nbu__field20 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy21 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField21;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id21;
+        __nbu__field21 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy22 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField22;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id22;
+        __nbu__field22 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy23 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField23;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id23;
+        __nbu__field23 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy24 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField24;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id24;
+        __nbu__field24 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy25 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField25;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id25;
+        __nbu__field25 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy26 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField26;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id26;
+        __nbu__field26 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy27 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField27;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id27;
+        __nbu__field27 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy28 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField28;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id28;
+        __nbu__field28 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy29 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField29;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id29;
+        __nbu__field29 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy30 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField30;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id30;
+        __nbu__field30 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy31 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField31;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id31;
+        __nbu__field31 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy32 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField32;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id32;
+        __nbu__field32 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy33 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField33;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id33;
+        __nbu__field33 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy34 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField34;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id34;
+        __nbu__field34 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy35 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField35;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id35;
+        __nbu__field35 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy36 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField36;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id36;
+        __nbu__field36 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy37 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField37;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id37;
+        __nbu__field37 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy38 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField38;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id38;
+        __nbu__field38 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy39 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField39;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id39;
+        __nbu__field39 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy40 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField40;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id40;
+        __nbu__field40 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy41 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField41;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id41;
+        __nbu__field41 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy42 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField42;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id42;
+        __nbu__field42 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy43 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField43;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id43;
+        __nbu__field43 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy44 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField44;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id44;
+        __nbu__field44 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy45 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField45;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id45;
+        __nbu__field45 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy46 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField46;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id46;
+        __nbu__field46 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy47 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField47;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id47;
+        __nbu__field47 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy48 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField48;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id48;
+        __nbu__field48 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy49 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField49;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id49;
+        __nbu__field49 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy50 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField50;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id50;
+        __nbu__field50 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy51 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField51;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id51;
+        __nbu__field51 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy52 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField52;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id52;
+        __nbu__field52 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy53 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField53;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id53;
+        __nbu__field53 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy54 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField54;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id54;
+        __nbu__field54 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy55 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField55;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id55;
+        __nbu__field55 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy56 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField56;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id56;
+        __nbu__field56 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy57 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField57;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id57;
+        __nbu__field57 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy58 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField58;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id58;
+        __nbu__field58 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy59 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField59;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id59;
+        __nbu__field59 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy60 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField60;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id60;
+        __nbu__field60 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy61 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField61;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id61;
+        __nbu__field61 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy62 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField62;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id62;
+        __nbu__field62 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy63 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField63;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id63;
+        __nbu__field63 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy64 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField64;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id64;
+        __nbu__field64 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy65 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField65;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id65;
+        __nbu__field65 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy66 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField66;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id66;
+        __nbu__field66 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy67 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField67;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id67;
+        __nbu__field67 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy68 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField68;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id68;
+        __nbu__field68 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy69 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField69;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id69;
+        __nbu__field69 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy70 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField70;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id70;
+        __nbu__field70 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy71 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField71;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id71;
+        __nbu__field71 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy72 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField72;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id72;
+        __nbu__field72 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy73 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField73;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id73;
+        __nbu__field73 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy74 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField74;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id74;
+        __nbu__field74 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy75 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField75;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id75;
+        __nbu__field75 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy76 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField76;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id76;
+        __nbu__field76 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy77 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField77;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id77;
+        __nbu__field77 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy78 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField78;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id78;
+        __nbu__field78 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy79 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField79;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id79;
+        __nbu__field79 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy80 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField80;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id80;
+        __nbu__field80 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy81 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField81;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id81;
+        __nbu__field81 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy82 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField82;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id82;
+        __nbu__field82 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy83 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField83;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id83;
+        __nbu__field83 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy84 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField84;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id84;
+        __nbu__field84 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy85 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField85;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id85;
+        __nbu__field85 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy86 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField86;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id86;
+        __nbu__field86 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy87 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField87;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id87;
+        __nbu__field87 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy88 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField88;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id88;
+        __nbu__field88 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy89 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField89;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id89;
+        __nbu__field89 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy90 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField90;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id90;
+        __nbu__field90 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy91 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField91;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id91;
+        __nbu__field91 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy92 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField92;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id92;
+        __nbu__field92 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy93 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField93;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id93;
+        __nbu__field93 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy94 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField94;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id94;
+        __nbu__field94 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy95 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField95;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id95;
+        __nbu__field95 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy96 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField96;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id96;
+        __nbu__field96 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy97 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField97;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id97;
+        __nbu__field97 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy98 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField98;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id98;
+        __nbu__field98 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy99 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField99;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id99;
+        __nbu__field99 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy100 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField100;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id100;
+        __nbu__field100 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy101 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField101;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id101;
+        __nbu__field101 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy102 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField102;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id102;
+        __nbu__field102 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy103 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField103;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id103;
+        __nbu__field103 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy104 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField104;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id104;
+        __nbu__field104 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy105 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField105;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id105;
+        __nbu__field105 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy106 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField106;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id106;
+        __nbu__field106 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy107 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField107;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id107;
+        __nbu__field107 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy108 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField108;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id108;
+        __nbu__field108 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy109 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField109;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id109;
+        __nbu__field109 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy110 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField110;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id110;
+        __nbu__field110 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy111 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField111;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id111;
+        __nbu__field111 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy112 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField112;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id112;
+        __nbu__field112 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy113 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField113;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id113;
+        __nbu__field113 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy114 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField114;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id114;
+        __nbu__field114 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy115 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField115;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id115;
+        __nbu__field115 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy116 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField116;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id116;
+        __nbu__field116 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy117 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField117;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id117;
+        __nbu__field117 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy118 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField118;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id118;
+        __nbu__field118 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy119 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField119;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id119;
+        __nbu__field119 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy120 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField120;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id120;
+        __nbu__field120 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy121 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField121;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id121;
+        __nbu__field121 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy122 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField122;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id122;
+        __nbu__field122 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy123 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField123;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id123;
+        __nbu__field123 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy124 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField124;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id124;
+        __nbu__field124 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy125 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField125;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id125;
+        __nbu__field125 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy126 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField126;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id126;
+        __nbu__field126 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy127 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField127;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id127;
+        __nbu__field127 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy128 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField128;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id128;
+        __nbu__field128 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy129 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField129;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id129;
+        __nbu__field129 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy130 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField130;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id130;
+        __nbu__field130 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy131 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField131;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id131;
+        __nbu__field131 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy132 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField132;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id132;
+        __nbu__field132 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy133 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField133;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id133;
+        __nbu__field133 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy134 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField134;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id134;
+        __nbu__field134 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy135 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField135;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id135;
+        __nbu__field135 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy136 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField136;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id136;
+        __nbu__field136 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy137 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField137;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id137;
+        __nbu__field137 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy138 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField138;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id138;
+        __nbu__field138 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy139 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField139;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id139;
+        __nbu__field139 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy140 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField140;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id140;
+        __nbu__field140 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy141 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField141;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id141;
+        __nbu__field141 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy142 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField142;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id142;
+        __nbu__field142 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy143 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField143;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id143;
+        __nbu__field143 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy144 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField144;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id144;
+        __nbu__field144 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy145 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField145;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id145;
+        __nbu__field145 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy146 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField146;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id146;
+        __nbu__field146 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy147 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField147;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id147;
+        __nbu__field147 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy148 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField148;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id148;
+        __nbu__field148 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy149 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField149;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id149;
+        __nbu__field149 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy150 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField150;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id150;
+        __nbu__field150 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy151 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField151;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id151;
+        __nbu__field151 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy152 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField152;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id152;
+        __nbu__field152 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy153 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField153;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id153;
+        __nbu__field153 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy154 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField154;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id154;
+        __nbu__field154 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy155 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField155;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id155;
+        __nbu__field155 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy156 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField156;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id156;
+        __nbu__field156 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy157 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField157;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id157;
+        __nbu__field157 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy158 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField158;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id158;
+        __nbu__field158 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy159 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField159;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id159;
+        __nbu__field159 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy160 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField160;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id160;
+        __nbu__field160 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy161 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField161;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id161;
+        __nbu__field161 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy162 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField162;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id162;
+        __nbu__field162 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy163 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField163;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id163;
+        __nbu__field163 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy164 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField164;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id164;
+        __nbu__field164 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy165 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField165;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id165;
+        __nbu__field165 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy166 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField166;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id166;
+        __nbu__field166 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy167 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField167;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id167;
+        __nbu__field167 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy168 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField168;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id168;
+        __nbu__field168 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy169 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField169;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id169;
+        __nbu__field169 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy170 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField170;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id170;
+        __nbu__field170 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy171 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField171;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id171;
+        __nbu__field171 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy172 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField172;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id172;
+        __nbu__field172 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy173 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField173;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id173;
+        __nbu__field173 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy174 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField174;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id174;
+        __nbu__field174 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy175 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField175;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id175;
+        __nbu__field175 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy176 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField176;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id176;
+        __nbu__field176 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy177 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField177;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id177;
+        __nbu__field177 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy178 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField178;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id178;
+        __nbu__field178 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy179 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField179;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id179;
+        __nbu__field179 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy180 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField180;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id180;
+        __nbu__field180 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy181 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField181;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id181;
+        __nbu__field181 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy182 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField182;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id182;
+        __nbu__field182 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy183 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField183;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id183;
+        __nbu__field183 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy184 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField184;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id184;
+        __nbu__field184 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy185 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField185;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id185;
+        __nbu__field185 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy186 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField186;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id186;
+        __nbu__field186 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy187 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField187;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id187;
+        __nbu__field187 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy188 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField188;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id188;
+        __nbu__field188 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy189 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField189;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id189;
+        __nbu__field189 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy190 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField190;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id190;
+        __nbu__field190 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy191 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField191;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id191;
+        __nbu__field191 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy192 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField192;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id192;
+        __nbu__field192 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy193 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField193;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id193;
+        __nbu__field193 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy194 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField194;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id194;
+        __nbu__field194 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy195 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField195;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id195;
+        __nbu__field195 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy196 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField196;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id196;
+        __nbu__field196 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy197 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField197;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id197;
+        __nbu__field197 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy198 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField198;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id198;
+        __nbu__field198 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy199 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField199;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id199;
+        __nbu__field199 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy200 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField200;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id200;
+        __nbu__field200 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy201 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField201;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id201;
+        __nbu__field201 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy202 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField202;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id202;
+        __nbu__field202 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy203 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField203;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id203;
+        __nbu__field203 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy204 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField204;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id204;
+        __nbu__field204 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy205 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField205;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id205;
+        __nbu__field205 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy206 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField206;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id206;
+        __nbu__field206 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy207 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField207;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id207;
+        __nbu__field207 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy208 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField208;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id208;
+        __nbu__field208 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy209 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField209;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id209;
+        __nbu__field209 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy210 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField210;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id210;
+        __nbu__field210 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy211 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField211;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id211;
+        __nbu__field211 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy212 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField212;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id212;
+        __nbu__field212 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy213 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField213;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id213;
+        __nbu__field213 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy214 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField214;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id214;
+        __nbu__field214 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy215 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField215;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id215;
+        __nbu__field215 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy216 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField216;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id216;
+        __nbu__field216 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy217 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField217;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id217;
+        __nbu__field217 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy218 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField218;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id218;
+        __nbu__field218 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy219 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField219;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id219;
+        __nbu__field219 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy220 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField220;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id220;
+        __nbu__field220 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy221 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField221;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id221;
+        __nbu__field221 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy222 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField222;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id222;
+        __nbu__field222 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy223 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField223;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id223;
+        __nbu__field223 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy224 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField224;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id224;
+        __nbu__field224 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy225 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField225;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id225;
+        __nbu__field225 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy226 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField226;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id226;
+        __nbu__field226 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy227 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField227;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id227;
+        __nbu__field227 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy228 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField228;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id228;
+        __nbu__field228 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy229 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField229;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id229;
+        __nbu__field229 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy230 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField230;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id230;
+        __nbu__field230 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy231 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField231;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id231;
+        __nbu__field231 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy232 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField232;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id232;
+        __nbu__field232 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy233 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField233;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id233;
+        __nbu__field233 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy234 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField234;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id234;
+        __nbu__field234 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy235 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField235;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id235;
+        __nbu__field235 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy236 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField236;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id236;
+        __nbu__field236 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy237 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField237;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id237;
+        __nbu__field237 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy238 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField238;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id238;
+        __nbu__field238 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy239 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField239;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id239;
+        __nbu__field239 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy240 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField240;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id240;
+        __nbu__field240 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy241 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField241;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id241;
+        __nbu__field241 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy242 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField242;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id242;
+        __nbu__field242 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy243 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField243;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id243;
+        __nbu__field243 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy244 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField244;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id244;
+        __nbu__field244 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy245 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField245;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id245;
+        __nbu__field245 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy246 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField246;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id246;
+        __nbu__field246 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy247 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField247;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id247;
+        __nbu__field247 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy248 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField248;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id248;
+        __nbu__field248 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy249 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField249;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id249;
+        __nbu__field249 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy250 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField250;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id250;
+        __nbu__field250 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy251 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField251;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id251;
+        __nbu__field251 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy252 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField252;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id252;
+        __nbu__field252 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy253 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField253;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id253;
+        __nbu__field253 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy254 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField254;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id254;
+        __nbu__field254 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy255 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField255;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id255;
+        __nbu__field255 = value;
     }
     public MyUnion(global::NonBoxingUnions.Tests.GeneratorTests.Dummy256 value)
     {
-        __nbu__tag = __Nbu__Tag.__nbu__packedField256;
-        __nbu__packedField = new __Nbu__PackedStruct(value);
+        __nbu__tag = __Nbu__Tag.__Nbu__tag_id256;
+        __nbu__field256 = value;
     }
 
     public bool HasValue => __nbu__tag switch
     {
-        __Nbu__Tag.__nbu__packedField1 => true,
-        __Nbu__Tag.__nbu__packedField2 => true,
-        __Nbu__Tag.__nbu__packedField3 => true,
-        __Nbu__Tag.__nbu__packedField4 => true,
-        __Nbu__Tag.__nbu__packedField5 => true,
-        __Nbu__Tag.__nbu__packedField6 => true,
-        __Nbu__Tag.__nbu__packedField7 => true,
-        __Nbu__Tag.__nbu__packedField8 => true,
-        __Nbu__Tag.__nbu__packedField9 => true,
-        __Nbu__Tag.__nbu__packedField10 => true,
-        __Nbu__Tag.__nbu__packedField11 => true,
-        __Nbu__Tag.__nbu__packedField12 => true,
-        __Nbu__Tag.__nbu__packedField13 => true,
-        __Nbu__Tag.__nbu__packedField14 => true,
-        __Nbu__Tag.__nbu__packedField15 => true,
-        __Nbu__Tag.__nbu__packedField16 => true,
-        __Nbu__Tag.__nbu__packedField17 => true,
-        __Nbu__Tag.__nbu__packedField18 => true,
-        __Nbu__Tag.__nbu__packedField19 => true,
-        __Nbu__Tag.__nbu__packedField20 => true,
-        __Nbu__Tag.__nbu__packedField21 => true,
-        __Nbu__Tag.__nbu__packedField22 => true,
-        __Nbu__Tag.__nbu__packedField23 => true,
-        __Nbu__Tag.__nbu__packedField24 => true,
-        __Nbu__Tag.__nbu__packedField25 => true,
-        __Nbu__Tag.__nbu__packedField26 => true,
-        __Nbu__Tag.__nbu__packedField27 => true,
-        __Nbu__Tag.__nbu__packedField28 => true,
-        __Nbu__Tag.__nbu__packedField29 => true,
-        __Nbu__Tag.__nbu__packedField30 => true,
-        __Nbu__Tag.__nbu__packedField31 => true,
-        __Nbu__Tag.__nbu__packedField32 => true,
-        __Nbu__Tag.__nbu__packedField33 => true,
-        __Nbu__Tag.__nbu__packedField34 => true,
-        __Nbu__Tag.__nbu__packedField35 => true,
-        __Nbu__Tag.__nbu__packedField36 => true,
-        __Nbu__Tag.__nbu__packedField37 => true,
-        __Nbu__Tag.__nbu__packedField38 => true,
-        __Nbu__Tag.__nbu__packedField39 => true,
-        __Nbu__Tag.__nbu__packedField40 => true,
-        __Nbu__Tag.__nbu__packedField41 => true,
-        __Nbu__Tag.__nbu__packedField42 => true,
-        __Nbu__Tag.__nbu__packedField43 => true,
-        __Nbu__Tag.__nbu__packedField44 => true,
-        __Nbu__Tag.__nbu__packedField45 => true,
-        __Nbu__Tag.__nbu__packedField46 => true,
-        __Nbu__Tag.__nbu__packedField47 => true,
-        __Nbu__Tag.__nbu__packedField48 => true,
-        __Nbu__Tag.__nbu__packedField49 => true,
-        __Nbu__Tag.__nbu__packedField50 => true,
-        __Nbu__Tag.__nbu__packedField51 => true,
-        __Nbu__Tag.__nbu__packedField52 => true,
-        __Nbu__Tag.__nbu__packedField53 => true,
-        __Nbu__Tag.__nbu__packedField54 => true,
-        __Nbu__Tag.__nbu__packedField55 => true,
-        __Nbu__Tag.__nbu__packedField56 => true,
-        __Nbu__Tag.__nbu__packedField57 => true,
-        __Nbu__Tag.__nbu__packedField58 => true,
-        __Nbu__Tag.__nbu__packedField59 => true,
-        __Nbu__Tag.__nbu__packedField60 => true,
-        __Nbu__Tag.__nbu__packedField61 => true,
-        __Nbu__Tag.__nbu__packedField62 => true,
-        __Nbu__Tag.__nbu__packedField63 => true,
-        __Nbu__Tag.__nbu__packedField64 => true,
-        __Nbu__Tag.__nbu__packedField65 => true,
-        __Nbu__Tag.__nbu__packedField66 => true,
-        __Nbu__Tag.__nbu__packedField67 => true,
-        __Nbu__Tag.__nbu__packedField68 => true,
-        __Nbu__Tag.__nbu__packedField69 => true,
-        __Nbu__Tag.__nbu__packedField70 => true,
-        __Nbu__Tag.__nbu__packedField71 => true,
-        __Nbu__Tag.__nbu__packedField72 => true,
-        __Nbu__Tag.__nbu__packedField73 => true,
-        __Nbu__Tag.__nbu__packedField74 => true,
-        __Nbu__Tag.__nbu__packedField75 => true,
-        __Nbu__Tag.__nbu__packedField76 => true,
-        __Nbu__Tag.__nbu__packedField77 => true,
-        __Nbu__Tag.__nbu__packedField78 => true,
-        __Nbu__Tag.__nbu__packedField79 => true,
-        __Nbu__Tag.__nbu__packedField80 => true,
-        __Nbu__Tag.__nbu__packedField81 => true,
-        __Nbu__Tag.__nbu__packedField82 => true,
-        __Nbu__Tag.__nbu__packedField83 => true,
-        __Nbu__Tag.__nbu__packedField84 => true,
-        __Nbu__Tag.__nbu__packedField85 => true,
-        __Nbu__Tag.__nbu__packedField86 => true,
-        __Nbu__Tag.__nbu__packedField87 => true,
-        __Nbu__Tag.__nbu__packedField88 => true,
-        __Nbu__Tag.__nbu__packedField89 => true,
-        __Nbu__Tag.__nbu__packedField90 => true,
-        __Nbu__Tag.__nbu__packedField91 => true,
-        __Nbu__Tag.__nbu__packedField92 => true,
-        __Nbu__Tag.__nbu__packedField93 => true,
-        __Nbu__Tag.__nbu__packedField94 => true,
-        __Nbu__Tag.__nbu__packedField95 => true,
-        __Nbu__Tag.__nbu__packedField96 => true,
-        __Nbu__Tag.__nbu__packedField97 => true,
-        __Nbu__Tag.__nbu__packedField98 => true,
-        __Nbu__Tag.__nbu__packedField99 => true,
-        __Nbu__Tag.__nbu__packedField100 => true,
-        __Nbu__Tag.__nbu__packedField101 => true,
-        __Nbu__Tag.__nbu__packedField102 => true,
-        __Nbu__Tag.__nbu__packedField103 => true,
-        __Nbu__Tag.__nbu__packedField104 => true,
-        __Nbu__Tag.__nbu__packedField105 => true,
-        __Nbu__Tag.__nbu__packedField106 => true,
-        __Nbu__Tag.__nbu__packedField107 => true,
-        __Nbu__Tag.__nbu__packedField108 => true,
-        __Nbu__Tag.__nbu__packedField109 => true,
-        __Nbu__Tag.__nbu__packedField110 => true,
-        __Nbu__Tag.__nbu__packedField111 => true,
-        __Nbu__Tag.__nbu__packedField112 => true,
-        __Nbu__Tag.__nbu__packedField113 => true,
-        __Nbu__Tag.__nbu__packedField114 => true,
-        __Nbu__Tag.__nbu__packedField115 => true,
-        __Nbu__Tag.__nbu__packedField116 => true,
-        __Nbu__Tag.__nbu__packedField117 => true,
-        __Nbu__Tag.__nbu__packedField118 => true,
-        __Nbu__Tag.__nbu__packedField119 => true,
-        __Nbu__Tag.__nbu__packedField120 => true,
-        __Nbu__Tag.__nbu__packedField121 => true,
-        __Nbu__Tag.__nbu__packedField122 => true,
-        __Nbu__Tag.__nbu__packedField123 => true,
-        __Nbu__Tag.__nbu__packedField124 => true,
-        __Nbu__Tag.__nbu__packedField125 => true,
-        __Nbu__Tag.__nbu__packedField126 => true,
-        __Nbu__Tag.__nbu__packedField127 => true,
-        __Nbu__Tag.__nbu__packedField128 => true,
-        __Nbu__Tag.__nbu__packedField129 => true,
-        __Nbu__Tag.__nbu__packedField130 => true,
-        __Nbu__Tag.__nbu__packedField131 => true,
-        __Nbu__Tag.__nbu__packedField132 => true,
-        __Nbu__Tag.__nbu__packedField133 => true,
-        __Nbu__Tag.__nbu__packedField134 => true,
-        __Nbu__Tag.__nbu__packedField135 => true,
-        __Nbu__Tag.__nbu__packedField136 => true,
-        __Nbu__Tag.__nbu__packedField137 => true,
-        __Nbu__Tag.__nbu__packedField138 => true,
-        __Nbu__Tag.__nbu__packedField139 => true,
-        __Nbu__Tag.__nbu__packedField140 => true,
-        __Nbu__Tag.__nbu__packedField141 => true,
-        __Nbu__Tag.__nbu__packedField142 => true,
-        __Nbu__Tag.__nbu__packedField143 => true,
-        __Nbu__Tag.__nbu__packedField144 => true,
-        __Nbu__Tag.__nbu__packedField145 => true,
-        __Nbu__Tag.__nbu__packedField146 => true,
-        __Nbu__Tag.__nbu__packedField147 => true,
-        __Nbu__Tag.__nbu__packedField148 => true,
-        __Nbu__Tag.__nbu__packedField149 => true,
-        __Nbu__Tag.__nbu__packedField150 => true,
-        __Nbu__Tag.__nbu__packedField151 => true,
-        __Nbu__Tag.__nbu__packedField152 => true,
-        __Nbu__Tag.__nbu__packedField153 => true,
-        __Nbu__Tag.__nbu__packedField154 => true,
-        __Nbu__Tag.__nbu__packedField155 => true,
-        __Nbu__Tag.__nbu__packedField156 => true,
-        __Nbu__Tag.__nbu__packedField157 => true,
-        __Nbu__Tag.__nbu__packedField158 => true,
-        __Nbu__Tag.__nbu__packedField159 => true,
-        __Nbu__Tag.__nbu__packedField160 => true,
-        __Nbu__Tag.__nbu__packedField161 => true,
-        __Nbu__Tag.__nbu__packedField162 => true,
-        __Nbu__Tag.__nbu__packedField163 => true,
-        __Nbu__Tag.__nbu__packedField164 => true,
-        __Nbu__Tag.__nbu__packedField165 => true,
-        __Nbu__Tag.__nbu__packedField166 => true,
-        __Nbu__Tag.__nbu__packedField167 => true,
-        __Nbu__Tag.__nbu__packedField168 => true,
-        __Nbu__Tag.__nbu__packedField169 => true,
-        __Nbu__Tag.__nbu__packedField170 => true,
-        __Nbu__Tag.__nbu__packedField171 => true,
-        __Nbu__Tag.__nbu__packedField172 => true,
-        __Nbu__Tag.__nbu__packedField173 => true,
-        __Nbu__Tag.__nbu__packedField174 => true,
-        __Nbu__Tag.__nbu__packedField175 => true,
-        __Nbu__Tag.__nbu__packedField176 => true,
-        __Nbu__Tag.__nbu__packedField177 => true,
-        __Nbu__Tag.__nbu__packedField178 => true,
-        __Nbu__Tag.__nbu__packedField179 => true,
-        __Nbu__Tag.__nbu__packedField180 => true,
-        __Nbu__Tag.__nbu__packedField181 => true,
-        __Nbu__Tag.__nbu__packedField182 => true,
-        __Nbu__Tag.__nbu__packedField183 => true,
-        __Nbu__Tag.__nbu__packedField184 => true,
-        __Nbu__Tag.__nbu__packedField185 => true,
-        __Nbu__Tag.__nbu__packedField186 => true,
-        __Nbu__Tag.__nbu__packedField187 => true,
-        __Nbu__Tag.__nbu__packedField188 => true,
-        __Nbu__Tag.__nbu__packedField189 => true,
-        __Nbu__Tag.__nbu__packedField190 => true,
-        __Nbu__Tag.__nbu__packedField191 => true,
-        __Nbu__Tag.__nbu__packedField192 => true,
-        __Nbu__Tag.__nbu__packedField193 => true,
-        __Nbu__Tag.__nbu__packedField194 => true,
-        __Nbu__Tag.__nbu__packedField195 => true,
-        __Nbu__Tag.__nbu__packedField196 => true,
-        __Nbu__Tag.__nbu__packedField197 => true,
-        __Nbu__Tag.__nbu__packedField198 => true,
-        __Nbu__Tag.__nbu__packedField199 => true,
-        __Nbu__Tag.__nbu__packedField200 => true,
-        __Nbu__Tag.__nbu__packedField201 => true,
-        __Nbu__Tag.__nbu__packedField202 => true,
-        __Nbu__Tag.__nbu__packedField203 => true,
-        __Nbu__Tag.__nbu__packedField204 => true,
-        __Nbu__Tag.__nbu__packedField205 => true,
-        __Nbu__Tag.__nbu__packedField206 => true,
-        __Nbu__Tag.__nbu__packedField207 => true,
-        __Nbu__Tag.__nbu__packedField208 => true,
-        __Nbu__Tag.__nbu__packedField209 => true,
-        __Nbu__Tag.__nbu__packedField210 => true,
-        __Nbu__Tag.__nbu__packedField211 => true,
-        __Nbu__Tag.__nbu__packedField212 => true,
-        __Nbu__Tag.__nbu__packedField213 => true,
-        __Nbu__Tag.__nbu__packedField214 => true,
-        __Nbu__Tag.__nbu__packedField215 => true,
-        __Nbu__Tag.__nbu__packedField216 => true,
-        __Nbu__Tag.__nbu__packedField217 => true,
-        __Nbu__Tag.__nbu__packedField218 => true,
-        __Nbu__Tag.__nbu__packedField219 => true,
-        __Nbu__Tag.__nbu__packedField220 => true,
-        __Nbu__Tag.__nbu__packedField221 => true,
-        __Nbu__Tag.__nbu__packedField222 => true,
-        __Nbu__Tag.__nbu__packedField223 => true,
-        __Nbu__Tag.__nbu__packedField224 => true,
-        __Nbu__Tag.__nbu__packedField225 => true,
-        __Nbu__Tag.__nbu__packedField226 => true,
-        __Nbu__Tag.__nbu__packedField227 => true,
-        __Nbu__Tag.__nbu__packedField228 => true,
-        __Nbu__Tag.__nbu__packedField229 => true,
-        __Nbu__Tag.__nbu__packedField230 => true,
-        __Nbu__Tag.__nbu__packedField231 => true,
-        __Nbu__Tag.__nbu__packedField232 => true,
-        __Nbu__Tag.__nbu__packedField233 => true,
-        __Nbu__Tag.__nbu__packedField234 => true,
-        __Nbu__Tag.__nbu__packedField235 => true,
-        __Nbu__Tag.__nbu__packedField236 => true,
-        __Nbu__Tag.__nbu__packedField237 => true,
-        __Nbu__Tag.__nbu__packedField238 => true,
-        __Nbu__Tag.__nbu__packedField239 => true,
-        __Nbu__Tag.__nbu__packedField240 => true,
-        __Nbu__Tag.__nbu__packedField241 => true,
-        __Nbu__Tag.__nbu__packedField242 => true,
-        __Nbu__Tag.__nbu__packedField243 => true,
-        __Nbu__Tag.__nbu__packedField244 => true,
-        __Nbu__Tag.__nbu__packedField245 => true,
-        __Nbu__Tag.__nbu__packedField246 => true,
-        __Nbu__Tag.__nbu__packedField247 => true,
-        __Nbu__Tag.__nbu__packedField248 => true,
-        __Nbu__Tag.__nbu__packedField249 => true,
-        __Nbu__Tag.__nbu__packedField250 => true,
-        __Nbu__Tag.__nbu__packedField251 => true,
-        __Nbu__Tag.__nbu__packedField252 => true,
-        __Nbu__Tag.__nbu__packedField253 => true,
-        __Nbu__Tag.__nbu__packedField254 => true,
-        __Nbu__Tag.__nbu__packedField255 => true,
-        __Nbu__Tag.__nbu__packedField256 => true,
+        __Nbu__Tag.__Nbu__tag_id1 => true,
+        __Nbu__Tag.__Nbu__tag_id2 => true,
+        __Nbu__Tag.__Nbu__tag_id3 => true,
+        __Nbu__Tag.__Nbu__tag_id4 => true,
+        __Nbu__Tag.__Nbu__tag_id5 => true,
+        __Nbu__Tag.__Nbu__tag_id6 => true,
+        __Nbu__Tag.__Nbu__tag_id7 => true,
+        __Nbu__Tag.__Nbu__tag_id8 => true,
+        __Nbu__Tag.__Nbu__tag_id9 => true,
+        __Nbu__Tag.__Nbu__tag_id10 => true,
+        __Nbu__Tag.__Nbu__tag_id11 => true,
+        __Nbu__Tag.__Nbu__tag_id12 => true,
+        __Nbu__Tag.__Nbu__tag_id13 => true,
+        __Nbu__Tag.__Nbu__tag_id14 => true,
+        __Nbu__Tag.__Nbu__tag_id15 => true,
+        __Nbu__Tag.__Nbu__tag_id16 => true,
+        __Nbu__Tag.__Nbu__tag_id17 => true,
+        __Nbu__Tag.__Nbu__tag_id18 => true,
+        __Nbu__Tag.__Nbu__tag_id19 => true,
+        __Nbu__Tag.__Nbu__tag_id20 => true,
+        __Nbu__Tag.__Nbu__tag_id21 => true,
+        __Nbu__Tag.__Nbu__tag_id22 => true,
+        __Nbu__Tag.__Nbu__tag_id23 => true,
+        __Nbu__Tag.__Nbu__tag_id24 => true,
+        __Nbu__Tag.__Nbu__tag_id25 => true,
+        __Nbu__Tag.__Nbu__tag_id26 => true,
+        __Nbu__Tag.__Nbu__tag_id27 => true,
+        __Nbu__Tag.__Nbu__tag_id28 => true,
+        __Nbu__Tag.__Nbu__tag_id29 => true,
+        __Nbu__Tag.__Nbu__tag_id30 => true,
+        __Nbu__Tag.__Nbu__tag_id31 => true,
+        __Nbu__Tag.__Nbu__tag_id32 => true,
+        __Nbu__Tag.__Nbu__tag_id33 => true,
+        __Nbu__Tag.__Nbu__tag_id34 => true,
+        __Nbu__Tag.__Nbu__tag_id35 => true,
+        __Nbu__Tag.__Nbu__tag_id36 => true,
+        __Nbu__Tag.__Nbu__tag_id37 => true,
+        __Nbu__Tag.__Nbu__tag_id38 => true,
+        __Nbu__Tag.__Nbu__tag_id39 => true,
+        __Nbu__Tag.__Nbu__tag_id40 => true,
+        __Nbu__Tag.__Nbu__tag_id41 => true,
+        __Nbu__Tag.__Nbu__tag_id42 => true,
+        __Nbu__Tag.__Nbu__tag_id43 => true,
+        __Nbu__Tag.__Nbu__tag_id44 => true,
+        __Nbu__Tag.__Nbu__tag_id45 => true,
+        __Nbu__Tag.__Nbu__tag_id46 => true,
+        __Nbu__Tag.__Nbu__tag_id47 => true,
+        __Nbu__Tag.__Nbu__tag_id48 => true,
+        __Nbu__Tag.__Nbu__tag_id49 => true,
+        __Nbu__Tag.__Nbu__tag_id50 => true,
+        __Nbu__Tag.__Nbu__tag_id51 => true,
+        __Nbu__Tag.__Nbu__tag_id52 => true,
+        __Nbu__Tag.__Nbu__tag_id53 => true,
+        __Nbu__Tag.__Nbu__tag_id54 => true,
+        __Nbu__Tag.__Nbu__tag_id55 => true,
+        __Nbu__Tag.__Nbu__tag_id56 => true,
+        __Nbu__Tag.__Nbu__tag_id57 => true,
+        __Nbu__Tag.__Nbu__tag_id58 => true,
+        __Nbu__Tag.__Nbu__tag_id59 => true,
+        __Nbu__Tag.__Nbu__tag_id60 => true,
+        __Nbu__Tag.__Nbu__tag_id61 => true,
+        __Nbu__Tag.__Nbu__tag_id62 => true,
+        __Nbu__Tag.__Nbu__tag_id63 => true,
+        __Nbu__Tag.__Nbu__tag_id64 => true,
+        __Nbu__Tag.__Nbu__tag_id65 => true,
+        __Nbu__Tag.__Nbu__tag_id66 => true,
+        __Nbu__Tag.__Nbu__tag_id67 => true,
+        __Nbu__Tag.__Nbu__tag_id68 => true,
+        __Nbu__Tag.__Nbu__tag_id69 => true,
+        __Nbu__Tag.__Nbu__tag_id70 => true,
+        __Nbu__Tag.__Nbu__tag_id71 => true,
+        __Nbu__Tag.__Nbu__tag_id72 => true,
+        __Nbu__Tag.__Nbu__tag_id73 => true,
+        __Nbu__Tag.__Nbu__tag_id74 => true,
+        __Nbu__Tag.__Nbu__tag_id75 => true,
+        __Nbu__Tag.__Nbu__tag_id76 => true,
+        __Nbu__Tag.__Nbu__tag_id77 => true,
+        __Nbu__Tag.__Nbu__tag_id78 => true,
+        __Nbu__Tag.__Nbu__tag_id79 => true,
+        __Nbu__Tag.__Nbu__tag_id80 => true,
+        __Nbu__Tag.__Nbu__tag_id81 => true,
+        __Nbu__Tag.__Nbu__tag_id82 => true,
+        __Nbu__Tag.__Nbu__tag_id83 => true,
+        __Nbu__Tag.__Nbu__tag_id84 => true,
+        __Nbu__Tag.__Nbu__tag_id85 => true,
+        __Nbu__Tag.__Nbu__tag_id86 => true,
+        __Nbu__Tag.__Nbu__tag_id87 => true,
+        __Nbu__Tag.__Nbu__tag_id88 => true,
+        __Nbu__Tag.__Nbu__tag_id89 => true,
+        __Nbu__Tag.__Nbu__tag_id90 => true,
+        __Nbu__Tag.__Nbu__tag_id91 => true,
+        __Nbu__Tag.__Nbu__tag_id92 => true,
+        __Nbu__Tag.__Nbu__tag_id93 => true,
+        __Nbu__Tag.__Nbu__tag_id94 => true,
+        __Nbu__Tag.__Nbu__tag_id95 => true,
+        __Nbu__Tag.__Nbu__tag_id96 => true,
+        __Nbu__Tag.__Nbu__tag_id97 => true,
+        __Nbu__Tag.__Nbu__tag_id98 => true,
+        __Nbu__Tag.__Nbu__tag_id99 => true,
+        __Nbu__Tag.__Nbu__tag_id100 => true,
+        __Nbu__Tag.__Nbu__tag_id101 => true,
+        __Nbu__Tag.__Nbu__tag_id102 => true,
+        __Nbu__Tag.__Nbu__tag_id103 => true,
+        __Nbu__Tag.__Nbu__tag_id104 => true,
+        __Nbu__Tag.__Nbu__tag_id105 => true,
+        __Nbu__Tag.__Nbu__tag_id106 => true,
+        __Nbu__Tag.__Nbu__tag_id107 => true,
+        __Nbu__Tag.__Nbu__tag_id108 => true,
+        __Nbu__Tag.__Nbu__tag_id109 => true,
+        __Nbu__Tag.__Nbu__tag_id110 => true,
+        __Nbu__Tag.__Nbu__tag_id111 => true,
+        __Nbu__Tag.__Nbu__tag_id112 => true,
+        __Nbu__Tag.__Nbu__tag_id113 => true,
+        __Nbu__Tag.__Nbu__tag_id114 => true,
+        __Nbu__Tag.__Nbu__tag_id115 => true,
+        __Nbu__Tag.__Nbu__tag_id116 => true,
+        __Nbu__Tag.__Nbu__tag_id117 => true,
+        __Nbu__Tag.__Nbu__tag_id118 => true,
+        __Nbu__Tag.__Nbu__tag_id119 => true,
+        __Nbu__Tag.__Nbu__tag_id120 => true,
+        __Nbu__Tag.__Nbu__tag_id121 => true,
+        __Nbu__Tag.__Nbu__tag_id122 => true,
+        __Nbu__Tag.__Nbu__tag_id123 => true,
+        __Nbu__Tag.__Nbu__tag_id124 => true,
+        __Nbu__Tag.__Nbu__tag_id125 => true,
+        __Nbu__Tag.__Nbu__tag_id126 => true,
+        __Nbu__Tag.__Nbu__tag_id127 => true,
+        __Nbu__Tag.__Nbu__tag_id128 => true,
+        __Nbu__Tag.__Nbu__tag_id129 => true,
+        __Nbu__Tag.__Nbu__tag_id130 => true,
+        __Nbu__Tag.__Nbu__tag_id131 => true,
+        __Nbu__Tag.__Nbu__tag_id132 => true,
+        __Nbu__Tag.__Nbu__tag_id133 => true,
+        __Nbu__Tag.__Nbu__tag_id134 => true,
+        __Nbu__Tag.__Nbu__tag_id135 => true,
+        __Nbu__Tag.__Nbu__tag_id136 => true,
+        __Nbu__Tag.__Nbu__tag_id137 => true,
+        __Nbu__Tag.__Nbu__tag_id138 => true,
+        __Nbu__Tag.__Nbu__tag_id139 => true,
+        __Nbu__Tag.__Nbu__tag_id140 => true,
+        __Nbu__Tag.__Nbu__tag_id141 => true,
+        __Nbu__Tag.__Nbu__tag_id142 => true,
+        __Nbu__Tag.__Nbu__tag_id143 => true,
+        __Nbu__Tag.__Nbu__tag_id144 => true,
+        __Nbu__Tag.__Nbu__tag_id145 => true,
+        __Nbu__Tag.__Nbu__tag_id146 => true,
+        __Nbu__Tag.__Nbu__tag_id147 => true,
+        __Nbu__Tag.__Nbu__tag_id148 => true,
+        __Nbu__Tag.__Nbu__tag_id149 => true,
+        __Nbu__Tag.__Nbu__tag_id150 => true,
+        __Nbu__Tag.__Nbu__tag_id151 => true,
+        __Nbu__Tag.__Nbu__tag_id152 => true,
+        __Nbu__Tag.__Nbu__tag_id153 => true,
+        __Nbu__Tag.__Nbu__tag_id154 => true,
+        __Nbu__Tag.__Nbu__tag_id155 => true,
+        __Nbu__Tag.__Nbu__tag_id156 => true,
+        __Nbu__Tag.__Nbu__tag_id157 => true,
+        __Nbu__Tag.__Nbu__tag_id158 => true,
+        __Nbu__Tag.__Nbu__tag_id159 => true,
+        __Nbu__Tag.__Nbu__tag_id160 => true,
+        __Nbu__Tag.__Nbu__tag_id161 => true,
+        __Nbu__Tag.__Nbu__tag_id162 => true,
+        __Nbu__Tag.__Nbu__tag_id163 => true,
+        __Nbu__Tag.__Nbu__tag_id164 => true,
+        __Nbu__Tag.__Nbu__tag_id165 => true,
+        __Nbu__Tag.__Nbu__tag_id166 => true,
+        __Nbu__Tag.__Nbu__tag_id167 => true,
+        __Nbu__Tag.__Nbu__tag_id168 => true,
+        __Nbu__Tag.__Nbu__tag_id169 => true,
+        __Nbu__Tag.__Nbu__tag_id170 => true,
+        __Nbu__Tag.__Nbu__tag_id171 => true,
+        __Nbu__Tag.__Nbu__tag_id172 => true,
+        __Nbu__Tag.__Nbu__tag_id173 => true,
+        __Nbu__Tag.__Nbu__tag_id174 => true,
+        __Nbu__Tag.__Nbu__tag_id175 => true,
+        __Nbu__Tag.__Nbu__tag_id176 => true,
+        __Nbu__Tag.__Nbu__tag_id177 => true,
+        __Nbu__Tag.__Nbu__tag_id178 => true,
+        __Nbu__Tag.__Nbu__tag_id179 => true,
+        __Nbu__Tag.__Nbu__tag_id180 => true,
+        __Nbu__Tag.__Nbu__tag_id181 => true,
+        __Nbu__Tag.__Nbu__tag_id182 => true,
+        __Nbu__Tag.__Nbu__tag_id183 => true,
+        __Nbu__Tag.__Nbu__tag_id184 => true,
+        __Nbu__Tag.__Nbu__tag_id185 => true,
+        __Nbu__Tag.__Nbu__tag_id186 => true,
+        __Nbu__Tag.__Nbu__tag_id187 => true,
+        __Nbu__Tag.__Nbu__tag_id188 => true,
+        __Nbu__Tag.__Nbu__tag_id189 => true,
+        __Nbu__Tag.__Nbu__tag_id190 => true,
+        __Nbu__Tag.__Nbu__tag_id191 => true,
+        __Nbu__Tag.__Nbu__tag_id192 => true,
+        __Nbu__Tag.__Nbu__tag_id193 => true,
+        __Nbu__Tag.__Nbu__tag_id194 => true,
+        __Nbu__Tag.__Nbu__tag_id195 => true,
+        __Nbu__Tag.__Nbu__tag_id196 => true,
+        __Nbu__Tag.__Nbu__tag_id197 => true,
+        __Nbu__Tag.__Nbu__tag_id198 => true,
+        __Nbu__Tag.__Nbu__tag_id199 => true,
+        __Nbu__Tag.__Nbu__tag_id200 => true,
+        __Nbu__Tag.__Nbu__tag_id201 => true,
+        __Nbu__Tag.__Nbu__tag_id202 => true,
+        __Nbu__Tag.__Nbu__tag_id203 => true,
+        __Nbu__Tag.__Nbu__tag_id204 => true,
+        __Nbu__Tag.__Nbu__tag_id205 => true,
+        __Nbu__Tag.__Nbu__tag_id206 => true,
+        __Nbu__Tag.__Nbu__tag_id207 => true,
+        __Nbu__Tag.__Nbu__tag_id208 => true,
+        __Nbu__Tag.__Nbu__tag_id209 => true,
+        __Nbu__Tag.__Nbu__tag_id210 => true,
+        __Nbu__Tag.__Nbu__tag_id211 => true,
+        __Nbu__Tag.__Nbu__tag_id212 => true,
+        __Nbu__Tag.__Nbu__tag_id213 => true,
+        __Nbu__Tag.__Nbu__tag_id214 => true,
+        __Nbu__Tag.__Nbu__tag_id215 => true,
+        __Nbu__Tag.__Nbu__tag_id216 => true,
+        __Nbu__Tag.__Nbu__tag_id217 => true,
+        __Nbu__Tag.__Nbu__tag_id218 => true,
+        __Nbu__Tag.__Nbu__tag_id219 => true,
+        __Nbu__Tag.__Nbu__tag_id220 => true,
+        __Nbu__Tag.__Nbu__tag_id221 => true,
+        __Nbu__Tag.__Nbu__tag_id222 => true,
+        __Nbu__Tag.__Nbu__tag_id223 => true,
+        __Nbu__Tag.__Nbu__tag_id224 => true,
+        __Nbu__Tag.__Nbu__tag_id225 => true,
+        __Nbu__Tag.__Nbu__tag_id226 => true,
+        __Nbu__Tag.__Nbu__tag_id227 => true,
+        __Nbu__Tag.__Nbu__tag_id228 => true,
+        __Nbu__Tag.__Nbu__tag_id229 => true,
+        __Nbu__Tag.__Nbu__tag_id230 => true,
+        __Nbu__Tag.__Nbu__tag_id231 => true,
+        __Nbu__Tag.__Nbu__tag_id232 => true,
+        __Nbu__Tag.__Nbu__tag_id233 => true,
+        __Nbu__Tag.__Nbu__tag_id234 => true,
+        __Nbu__Tag.__Nbu__tag_id235 => true,
+        __Nbu__Tag.__Nbu__tag_id236 => true,
+        __Nbu__Tag.__Nbu__tag_id237 => true,
+        __Nbu__Tag.__Nbu__tag_id238 => true,
+        __Nbu__Tag.__Nbu__tag_id239 => true,
+        __Nbu__Tag.__Nbu__tag_id240 => true,
+        __Nbu__Tag.__Nbu__tag_id241 => true,
+        __Nbu__Tag.__Nbu__tag_id242 => true,
+        __Nbu__Tag.__Nbu__tag_id243 => true,
+        __Nbu__Tag.__Nbu__tag_id244 => true,
+        __Nbu__Tag.__Nbu__tag_id245 => true,
+        __Nbu__Tag.__Nbu__tag_id246 => true,
+        __Nbu__Tag.__Nbu__tag_id247 => true,
+        __Nbu__Tag.__Nbu__tag_id248 => true,
+        __Nbu__Tag.__Nbu__tag_id249 => true,
+        __Nbu__Tag.__Nbu__tag_id250 => true,
+        __Nbu__Tag.__Nbu__tag_id251 => true,
+        __Nbu__Tag.__Nbu__tag_id252 => true,
+        __Nbu__Tag.__Nbu__tag_id253 => true,
+        __Nbu__Tag.__Nbu__tag_id254 => true,
+        __Nbu__Tag.__Nbu__tag_id255 => true,
+        __Nbu__Tag.__Nbu__tag_id256 => true,
         _ => false
     };
 
     public object? Value => __nbu__tag switch
     {
-        __Nbu__Tag.__nbu__packedField1 => __nbu__packedField.__nbu__packedField1,
-        __Nbu__Tag.__nbu__packedField2 => __nbu__packedField.__nbu__packedField2,
-        __Nbu__Tag.__nbu__packedField3 => __nbu__packedField.__nbu__packedField3,
-        __Nbu__Tag.__nbu__packedField4 => __nbu__packedField.__nbu__packedField4,
-        __Nbu__Tag.__nbu__packedField5 => __nbu__packedField.__nbu__packedField5,
-        __Nbu__Tag.__nbu__packedField6 => __nbu__packedField.__nbu__packedField6,
-        __Nbu__Tag.__nbu__packedField7 => __nbu__packedField.__nbu__packedField7,
-        __Nbu__Tag.__nbu__packedField8 => __nbu__packedField.__nbu__packedField8,
-        __Nbu__Tag.__nbu__packedField9 => __nbu__packedField.__nbu__packedField9,
-        __Nbu__Tag.__nbu__packedField10 => __nbu__packedField.__nbu__packedField10,
-        __Nbu__Tag.__nbu__packedField11 => __nbu__packedField.__nbu__packedField11,
-        __Nbu__Tag.__nbu__packedField12 => __nbu__packedField.__nbu__packedField12,
-        __Nbu__Tag.__nbu__packedField13 => __nbu__packedField.__nbu__packedField13,
-        __Nbu__Tag.__nbu__packedField14 => __nbu__packedField.__nbu__packedField14,
-        __Nbu__Tag.__nbu__packedField15 => __nbu__packedField.__nbu__packedField15,
-        __Nbu__Tag.__nbu__packedField16 => __nbu__packedField.__nbu__packedField16,
-        __Nbu__Tag.__nbu__packedField17 => __nbu__packedField.__nbu__packedField17,
-        __Nbu__Tag.__nbu__packedField18 => __nbu__packedField.__nbu__packedField18,
-        __Nbu__Tag.__nbu__packedField19 => __nbu__packedField.__nbu__packedField19,
-        __Nbu__Tag.__nbu__packedField20 => __nbu__packedField.__nbu__packedField20,
-        __Nbu__Tag.__nbu__packedField21 => __nbu__packedField.__nbu__packedField21,
-        __Nbu__Tag.__nbu__packedField22 => __nbu__packedField.__nbu__packedField22,
-        __Nbu__Tag.__nbu__packedField23 => __nbu__packedField.__nbu__packedField23,
-        __Nbu__Tag.__nbu__packedField24 => __nbu__packedField.__nbu__packedField24,
-        __Nbu__Tag.__nbu__packedField25 => __nbu__packedField.__nbu__packedField25,
-        __Nbu__Tag.__nbu__packedField26 => __nbu__packedField.__nbu__packedField26,
-        __Nbu__Tag.__nbu__packedField27 => __nbu__packedField.__nbu__packedField27,
-        __Nbu__Tag.__nbu__packedField28 => __nbu__packedField.__nbu__packedField28,
-        __Nbu__Tag.__nbu__packedField29 => __nbu__packedField.__nbu__packedField29,
-        __Nbu__Tag.__nbu__packedField30 => __nbu__packedField.__nbu__packedField30,
-        __Nbu__Tag.__nbu__packedField31 => __nbu__packedField.__nbu__packedField31,
-        __Nbu__Tag.__nbu__packedField32 => __nbu__packedField.__nbu__packedField32,
-        __Nbu__Tag.__nbu__packedField33 => __nbu__packedField.__nbu__packedField33,
-        __Nbu__Tag.__nbu__packedField34 => __nbu__packedField.__nbu__packedField34,
-        __Nbu__Tag.__nbu__packedField35 => __nbu__packedField.__nbu__packedField35,
-        __Nbu__Tag.__nbu__packedField36 => __nbu__packedField.__nbu__packedField36,
-        __Nbu__Tag.__nbu__packedField37 => __nbu__packedField.__nbu__packedField37,
-        __Nbu__Tag.__nbu__packedField38 => __nbu__packedField.__nbu__packedField38,
-        __Nbu__Tag.__nbu__packedField39 => __nbu__packedField.__nbu__packedField39,
-        __Nbu__Tag.__nbu__packedField40 => __nbu__packedField.__nbu__packedField40,
-        __Nbu__Tag.__nbu__packedField41 => __nbu__packedField.__nbu__packedField41,
-        __Nbu__Tag.__nbu__packedField42 => __nbu__packedField.__nbu__packedField42,
-        __Nbu__Tag.__nbu__packedField43 => __nbu__packedField.__nbu__packedField43,
-        __Nbu__Tag.__nbu__packedField44 => __nbu__packedField.__nbu__packedField44,
-        __Nbu__Tag.__nbu__packedField45 => __nbu__packedField.__nbu__packedField45,
-        __Nbu__Tag.__nbu__packedField46 => __nbu__packedField.__nbu__packedField46,
-        __Nbu__Tag.__nbu__packedField47 => __nbu__packedField.__nbu__packedField47,
-        __Nbu__Tag.__nbu__packedField48 => __nbu__packedField.__nbu__packedField48,
-        __Nbu__Tag.__nbu__packedField49 => __nbu__packedField.__nbu__packedField49,
-        __Nbu__Tag.__nbu__packedField50 => __nbu__packedField.__nbu__packedField50,
-        __Nbu__Tag.__nbu__packedField51 => __nbu__packedField.__nbu__packedField51,
-        __Nbu__Tag.__nbu__packedField52 => __nbu__packedField.__nbu__packedField52,
-        __Nbu__Tag.__nbu__packedField53 => __nbu__packedField.__nbu__packedField53,
-        __Nbu__Tag.__nbu__packedField54 => __nbu__packedField.__nbu__packedField54,
-        __Nbu__Tag.__nbu__packedField55 => __nbu__packedField.__nbu__packedField55,
-        __Nbu__Tag.__nbu__packedField56 => __nbu__packedField.__nbu__packedField56,
-        __Nbu__Tag.__nbu__packedField57 => __nbu__packedField.__nbu__packedField57,
-        __Nbu__Tag.__nbu__packedField58 => __nbu__packedField.__nbu__packedField58,
-        __Nbu__Tag.__nbu__packedField59 => __nbu__packedField.__nbu__packedField59,
-        __Nbu__Tag.__nbu__packedField60 => __nbu__packedField.__nbu__packedField60,
-        __Nbu__Tag.__nbu__packedField61 => __nbu__packedField.__nbu__packedField61,
-        __Nbu__Tag.__nbu__packedField62 => __nbu__packedField.__nbu__packedField62,
-        __Nbu__Tag.__nbu__packedField63 => __nbu__packedField.__nbu__packedField63,
-        __Nbu__Tag.__nbu__packedField64 => __nbu__packedField.__nbu__packedField64,
-        __Nbu__Tag.__nbu__packedField65 => __nbu__packedField.__nbu__packedField65,
-        __Nbu__Tag.__nbu__packedField66 => __nbu__packedField.__nbu__packedField66,
-        __Nbu__Tag.__nbu__packedField67 => __nbu__packedField.__nbu__packedField67,
-        __Nbu__Tag.__nbu__packedField68 => __nbu__packedField.__nbu__packedField68,
-        __Nbu__Tag.__nbu__packedField69 => __nbu__packedField.__nbu__packedField69,
-        __Nbu__Tag.__nbu__packedField70 => __nbu__packedField.__nbu__packedField70,
-        __Nbu__Tag.__nbu__packedField71 => __nbu__packedField.__nbu__packedField71,
-        __Nbu__Tag.__nbu__packedField72 => __nbu__packedField.__nbu__packedField72,
-        __Nbu__Tag.__nbu__packedField73 => __nbu__packedField.__nbu__packedField73,
-        __Nbu__Tag.__nbu__packedField74 => __nbu__packedField.__nbu__packedField74,
-        __Nbu__Tag.__nbu__packedField75 => __nbu__packedField.__nbu__packedField75,
-        __Nbu__Tag.__nbu__packedField76 => __nbu__packedField.__nbu__packedField76,
-        __Nbu__Tag.__nbu__packedField77 => __nbu__packedField.__nbu__packedField77,
-        __Nbu__Tag.__nbu__packedField78 => __nbu__packedField.__nbu__packedField78,
-        __Nbu__Tag.__nbu__packedField79 => __nbu__packedField.__nbu__packedField79,
-        __Nbu__Tag.__nbu__packedField80 => __nbu__packedField.__nbu__packedField80,
-        __Nbu__Tag.__nbu__packedField81 => __nbu__packedField.__nbu__packedField81,
-        __Nbu__Tag.__nbu__packedField82 => __nbu__packedField.__nbu__packedField82,
-        __Nbu__Tag.__nbu__packedField83 => __nbu__packedField.__nbu__packedField83,
-        __Nbu__Tag.__nbu__packedField84 => __nbu__packedField.__nbu__packedField84,
-        __Nbu__Tag.__nbu__packedField85 => __nbu__packedField.__nbu__packedField85,
-        __Nbu__Tag.__nbu__packedField86 => __nbu__packedField.__nbu__packedField86,
-        __Nbu__Tag.__nbu__packedField87 => __nbu__packedField.__nbu__packedField87,
-        __Nbu__Tag.__nbu__packedField88 => __nbu__packedField.__nbu__packedField88,
-        __Nbu__Tag.__nbu__packedField89 => __nbu__packedField.__nbu__packedField89,
-        __Nbu__Tag.__nbu__packedField90 => __nbu__packedField.__nbu__packedField90,
-        __Nbu__Tag.__nbu__packedField91 => __nbu__packedField.__nbu__packedField91,
-        __Nbu__Tag.__nbu__packedField92 => __nbu__packedField.__nbu__packedField92,
-        __Nbu__Tag.__nbu__packedField93 => __nbu__packedField.__nbu__packedField93,
-        __Nbu__Tag.__nbu__packedField94 => __nbu__packedField.__nbu__packedField94,
-        __Nbu__Tag.__nbu__packedField95 => __nbu__packedField.__nbu__packedField95,
-        __Nbu__Tag.__nbu__packedField96 => __nbu__packedField.__nbu__packedField96,
-        __Nbu__Tag.__nbu__packedField97 => __nbu__packedField.__nbu__packedField97,
-        __Nbu__Tag.__nbu__packedField98 => __nbu__packedField.__nbu__packedField98,
-        __Nbu__Tag.__nbu__packedField99 => __nbu__packedField.__nbu__packedField99,
-        __Nbu__Tag.__nbu__packedField100 => __nbu__packedField.__nbu__packedField100,
-        __Nbu__Tag.__nbu__packedField101 => __nbu__packedField.__nbu__packedField101,
-        __Nbu__Tag.__nbu__packedField102 => __nbu__packedField.__nbu__packedField102,
-        __Nbu__Tag.__nbu__packedField103 => __nbu__packedField.__nbu__packedField103,
-        __Nbu__Tag.__nbu__packedField104 => __nbu__packedField.__nbu__packedField104,
-        __Nbu__Tag.__nbu__packedField105 => __nbu__packedField.__nbu__packedField105,
-        __Nbu__Tag.__nbu__packedField106 => __nbu__packedField.__nbu__packedField106,
-        __Nbu__Tag.__nbu__packedField107 => __nbu__packedField.__nbu__packedField107,
-        __Nbu__Tag.__nbu__packedField108 => __nbu__packedField.__nbu__packedField108,
-        __Nbu__Tag.__nbu__packedField109 => __nbu__packedField.__nbu__packedField109,
-        __Nbu__Tag.__nbu__packedField110 => __nbu__packedField.__nbu__packedField110,
-        __Nbu__Tag.__nbu__packedField111 => __nbu__packedField.__nbu__packedField111,
-        __Nbu__Tag.__nbu__packedField112 => __nbu__packedField.__nbu__packedField112,
-        __Nbu__Tag.__nbu__packedField113 => __nbu__packedField.__nbu__packedField113,
-        __Nbu__Tag.__nbu__packedField114 => __nbu__packedField.__nbu__packedField114,
-        __Nbu__Tag.__nbu__packedField115 => __nbu__packedField.__nbu__packedField115,
-        __Nbu__Tag.__nbu__packedField116 => __nbu__packedField.__nbu__packedField116,
-        __Nbu__Tag.__nbu__packedField117 => __nbu__packedField.__nbu__packedField117,
-        __Nbu__Tag.__nbu__packedField118 => __nbu__packedField.__nbu__packedField118,
-        __Nbu__Tag.__nbu__packedField119 => __nbu__packedField.__nbu__packedField119,
-        __Nbu__Tag.__nbu__packedField120 => __nbu__packedField.__nbu__packedField120,
-        __Nbu__Tag.__nbu__packedField121 => __nbu__packedField.__nbu__packedField121,
-        __Nbu__Tag.__nbu__packedField122 => __nbu__packedField.__nbu__packedField122,
-        __Nbu__Tag.__nbu__packedField123 => __nbu__packedField.__nbu__packedField123,
-        __Nbu__Tag.__nbu__packedField124 => __nbu__packedField.__nbu__packedField124,
-        __Nbu__Tag.__nbu__packedField125 => __nbu__packedField.__nbu__packedField125,
-        __Nbu__Tag.__nbu__packedField126 => __nbu__packedField.__nbu__packedField126,
-        __Nbu__Tag.__nbu__packedField127 => __nbu__packedField.__nbu__packedField127,
-        __Nbu__Tag.__nbu__packedField128 => __nbu__packedField.__nbu__packedField128,
-        __Nbu__Tag.__nbu__packedField129 => __nbu__packedField.__nbu__packedField129,
-        __Nbu__Tag.__nbu__packedField130 => __nbu__packedField.__nbu__packedField130,
-        __Nbu__Tag.__nbu__packedField131 => __nbu__packedField.__nbu__packedField131,
-        __Nbu__Tag.__nbu__packedField132 => __nbu__packedField.__nbu__packedField132,
-        __Nbu__Tag.__nbu__packedField133 => __nbu__packedField.__nbu__packedField133,
-        __Nbu__Tag.__nbu__packedField134 => __nbu__packedField.__nbu__packedField134,
-        __Nbu__Tag.__nbu__packedField135 => __nbu__packedField.__nbu__packedField135,
-        __Nbu__Tag.__nbu__packedField136 => __nbu__packedField.__nbu__packedField136,
-        __Nbu__Tag.__nbu__packedField137 => __nbu__packedField.__nbu__packedField137,
-        __Nbu__Tag.__nbu__packedField138 => __nbu__packedField.__nbu__packedField138,
-        __Nbu__Tag.__nbu__packedField139 => __nbu__packedField.__nbu__packedField139,
-        __Nbu__Tag.__nbu__packedField140 => __nbu__packedField.__nbu__packedField140,
-        __Nbu__Tag.__nbu__packedField141 => __nbu__packedField.__nbu__packedField141,
-        __Nbu__Tag.__nbu__packedField142 => __nbu__packedField.__nbu__packedField142,
-        __Nbu__Tag.__nbu__packedField143 => __nbu__packedField.__nbu__packedField143,
-        __Nbu__Tag.__nbu__packedField144 => __nbu__packedField.__nbu__packedField144,
-        __Nbu__Tag.__nbu__packedField145 => __nbu__packedField.__nbu__packedField145,
-        __Nbu__Tag.__nbu__packedField146 => __nbu__packedField.__nbu__packedField146,
-        __Nbu__Tag.__nbu__packedField147 => __nbu__packedField.__nbu__packedField147,
-        __Nbu__Tag.__nbu__packedField148 => __nbu__packedField.__nbu__packedField148,
-        __Nbu__Tag.__nbu__packedField149 => __nbu__packedField.__nbu__packedField149,
-        __Nbu__Tag.__nbu__packedField150 => __nbu__packedField.__nbu__packedField150,
-        __Nbu__Tag.__nbu__packedField151 => __nbu__packedField.__nbu__packedField151,
-        __Nbu__Tag.__nbu__packedField152 => __nbu__packedField.__nbu__packedField152,
-        __Nbu__Tag.__nbu__packedField153 => __nbu__packedField.__nbu__packedField153,
-        __Nbu__Tag.__nbu__packedField154 => __nbu__packedField.__nbu__packedField154,
-        __Nbu__Tag.__nbu__packedField155 => __nbu__packedField.__nbu__packedField155,
-        __Nbu__Tag.__nbu__packedField156 => __nbu__packedField.__nbu__packedField156,
-        __Nbu__Tag.__nbu__packedField157 => __nbu__packedField.__nbu__packedField157,
-        __Nbu__Tag.__nbu__packedField158 => __nbu__packedField.__nbu__packedField158,
-        __Nbu__Tag.__nbu__packedField159 => __nbu__packedField.__nbu__packedField159,
-        __Nbu__Tag.__nbu__packedField160 => __nbu__packedField.__nbu__packedField160,
-        __Nbu__Tag.__nbu__packedField161 => __nbu__packedField.__nbu__packedField161,
-        __Nbu__Tag.__nbu__packedField162 => __nbu__packedField.__nbu__packedField162,
-        __Nbu__Tag.__nbu__packedField163 => __nbu__packedField.__nbu__packedField163,
-        __Nbu__Tag.__nbu__packedField164 => __nbu__packedField.__nbu__packedField164,
-        __Nbu__Tag.__nbu__packedField165 => __nbu__packedField.__nbu__packedField165,
-        __Nbu__Tag.__nbu__packedField166 => __nbu__packedField.__nbu__packedField166,
-        __Nbu__Tag.__nbu__packedField167 => __nbu__packedField.__nbu__packedField167,
-        __Nbu__Tag.__nbu__packedField168 => __nbu__packedField.__nbu__packedField168,
-        __Nbu__Tag.__nbu__packedField169 => __nbu__packedField.__nbu__packedField169,
-        __Nbu__Tag.__nbu__packedField170 => __nbu__packedField.__nbu__packedField170,
-        __Nbu__Tag.__nbu__packedField171 => __nbu__packedField.__nbu__packedField171,
-        __Nbu__Tag.__nbu__packedField172 => __nbu__packedField.__nbu__packedField172,
-        __Nbu__Tag.__nbu__packedField173 => __nbu__packedField.__nbu__packedField173,
-        __Nbu__Tag.__nbu__packedField174 => __nbu__packedField.__nbu__packedField174,
-        __Nbu__Tag.__nbu__packedField175 => __nbu__packedField.__nbu__packedField175,
-        __Nbu__Tag.__nbu__packedField176 => __nbu__packedField.__nbu__packedField176,
-        __Nbu__Tag.__nbu__packedField177 => __nbu__packedField.__nbu__packedField177,
-        __Nbu__Tag.__nbu__packedField178 => __nbu__packedField.__nbu__packedField178,
-        __Nbu__Tag.__nbu__packedField179 => __nbu__packedField.__nbu__packedField179,
-        __Nbu__Tag.__nbu__packedField180 => __nbu__packedField.__nbu__packedField180,
-        __Nbu__Tag.__nbu__packedField181 => __nbu__packedField.__nbu__packedField181,
-        __Nbu__Tag.__nbu__packedField182 => __nbu__packedField.__nbu__packedField182,
-        __Nbu__Tag.__nbu__packedField183 => __nbu__packedField.__nbu__packedField183,
-        __Nbu__Tag.__nbu__packedField184 => __nbu__packedField.__nbu__packedField184,
-        __Nbu__Tag.__nbu__packedField185 => __nbu__packedField.__nbu__packedField185,
-        __Nbu__Tag.__nbu__packedField186 => __nbu__packedField.__nbu__packedField186,
-        __Nbu__Tag.__nbu__packedField187 => __nbu__packedField.__nbu__packedField187,
-        __Nbu__Tag.__nbu__packedField188 => __nbu__packedField.__nbu__packedField188,
-        __Nbu__Tag.__nbu__packedField189 => __nbu__packedField.__nbu__packedField189,
-        __Nbu__Tag.__nbu__packedField190 => __nbu__packedField.__nbu__packedField190,
-        __Nbu__Tag.__nbu__packedField191 => __nbu__packedField.__nbu__packedField191,
-        __Nbu__Tag.__nbu__packedField192 => __nbu__packedField.__nbu__packedField192,
-        __Nbu__Tag.__nbu__packedField193 => __nbu__packedField.__nbu__packedField193,
-        __Nbu__Tag.__nbu__packedField194 => __nbu__packedField.__nbu__packedField194,
-        __Nbu__Tag.__nbu__packedField195 => __nbu__packedField.__nbu__packedField195,
-        __Nbu__Tag.__nbu__packedField196 => __nbu__packedField.__nbu__packedField196,
-        __Nbu__Tag.__nbu__packedField197 => __nbu__packedField.__nbu__packedField197,
-        __Nbu__Tag.__nbu__packedField198 => __nbu__packedField.__nbu__packedField198,
-        __Nbu__Tag.__nbu__packedField199 => __nbu__packedField.__nbu__packedField199,
-        __Nbu__Tag.__nbu__packedField200 => __nbu__packedField.__nbu__packedField200,
-        __Nbu__Tag.__nbu__packedField201 => __nbu__packedField.__nbu__packedField201,
-        __Nbu__Tag.__nbu__packedField202 => __nbu__packedField.__nbu__packedField202,
-        __Nbu__Tag.__nbu__packedField203 => __nbu__packedField.__nbu__packedField203,
-        __Nbu__Tag.__nbu__packedField204 => __nbu__packedField.__nbu__packedField204,
-        __Nbu__Tag.__nbu__packedField205 => __nbu__packedField.__nbu__packedField205,
-        __Nbu__Tag.__nbu__packedField206 => __nbu__packedField.__nbu__packedField206,
-        __Nbu__Tag.__nbu__packedField207 => __nbu__packedField.__nbu__packedField207,
-        __Nbu__Tag.__nbu__packedField208 => __nbu__packedField.__nbu__packedField208,
-        __Nbu__Tag.__nbu__packedField209 => __nbu__packedField.__nbu__packedField209,
-        __Nbu__Tag.__nbu__packedField210 => __nbu__packedField.__nbu__packedField210,
-        __Nbu__Tag.__nbu__packedField211 => __nbu__packedField.__nbu__packedField211,
-        __Nbu__Tag.__nbu__packedField212 => __nbu__packedField.__nbu__packedField212,
-        __Nbu__Tag.__nbu__packedField213 => __nbu__packedField.__nbu__packedField213,
-        __Nbu__Tag.__nbu__packedField214 => __nbu__packedField.__nbu__packedField214,
-        __Nbu__Tag.__nbu__packedField215 => __nbu__packedField.__nbu__packedField215,
-        __Nbu__Tag.__nbu__packedField216 => __nbu__packedField.__nbu__packedField216,
-        __Nbu__Tag.__nbu__packedField217 => __nbu__packedField.__nbu__packedField217,
-        __Nbu__Tag.__nbu__packedField218 => __nbu__packedField.__nbu__packedField218,
-        __Nbu__Tag.__nbu__packedField219 => __nbu__packedField.__nbu__packedField219,
-        __Nbu__Tag.__nbu__packedField220 => __nbu__packedField.__nbu__packedField220,
-        __Nbu__Tag.__nbu__packedField221 => __nbu__packedField.__nbu__packedField221,
-        __Nbu__Tag.__nbu__packedField222 => __nbu__packedField.__nbu__packedField222,
-        __Nbu__Tag.__nbu__packedField223 => __nbu__packedField.__nbu__packedField223,
-        __Nbu__Tag.__nbu__packedField224 => __nbu__packedField.__nbu__packedField224,
-        __Nbu__Tag.__nbu__packedField225 => __nbu__packedField.__nbu__packedField225,
-        __Nbu__Tag.__nbu__packedField226 => __nbu__packedField.__nbu__packedField226,
-        __Nbu__Tag.__nbu__packedField227 => __nbu__packedField.__nbu__packedField227,
-        __Nbu__Tag.__nbu__packedField228 => __nbu__packedField.__nbu__packedField228,
-        __Nbu__Tag.__nbu__packedField229 => __nbu__packedField.__nbu__packedField229,
-        __Nbu__Tag.__nbu__packedField230 => __nbu__packedField.__nbu__packedField230,
-        __Nbu__Tag.__nbu__packedField231 => __nbu__packedField.__nbu__packedField231,
-        __Nbu__Tag.__nbu__packedField232 => __nbu__packedField.__nbu__packedField232,
-        __Nbu__Tag.__nbu__packedField233 => __nbu__packedField.__nbu__packedField233,
-        __Nbu__Tag.__nbu__packedField234 => __nbu__packedField.__nbu__packedField234,
-        __Nbu__Tag.__nbu__packedField235 => __nbu__packedField.__nbu__packedField235,
-        __Nbu__Tag.__nbu__packedField236 => __nbu__packedField.__nbu__packedField236,
-        __Nbu__Tag.__nbu__packedField237 => __nbu__packedField.__nbu__packedField237,
-        __Nbu__Tag.__nbu__packedField238 => __nbu__packedField.__nbu__packedField238,
-        __Nbu__Tag.__nbu__packedField239 => __nbu__packedField.__nbu__packedField239,
-        __Nbu__Tag.__nbu__packedField240 => __nbu__packedField.__nbu__packedField240,
-        __Nbu__Tag.__nbu__packedField241 => __nbu__packedField.__nbu__packedField241,
-        __Nbu__Tag.__nbu__packedField242 => __nbu__packedField.__nbu__packedField242,
-        __Nbu__Tag.__nbu__packedField243 => __nbu__packedField.__nbu__packedField243,
-        __Nbu__Tag.__nbu__packedField244 => __nbu__packedField.__nbu__packedField244,
-        __Nbu__Tag.__nbu__packedField245 => __nbu__packedField.__nbu__packedField245,
-        __Nbu__Tag.__nbu__packedField246 => __nbu__packedField.__nbu__packedField246,
-        __Nbu__Tag.__nbu__packedField247 => __nbu__packedField.__nbu__packedField247,
-        __Nbu__Tag.__nbu__packedField248 => __nbu__packedField.__nbu__packedField248,
-        __Nbu__Tag.__nbu__packedField249 => __nbu__packedField.__nbu__packedField249,
-        __Nbu__Tag.__nbu__packedField250 => __nbu__packedField.__nbu__packedField250,
-        __Nbu__Tag.__nbu__packedField251 => __nbu__packedField.__nbu__packedField251,
-        __Nbu__Tag.__nbu__packedField252 => __nbu__packedField.__nbu__packedField252,
-        __Nbu__Tag.__nbu__packedField253 => __nbu__packedField.__nbu__packedField253,
-        __Nbu__Tag.__nbu__packedField254 => __nbu__packedField.__nbu__packedField254,
-        __Nbu__Tag.__nbu__packedField255 => __nbu__packedField.__nbu__packedField255,
-        __Nbu__Tag.__nbu__packedField256 => __nbu__packedField.__nbu__packedField256,
+        __Nbu__Tag.__Nbu__tag_id1 => __nbu__field1,
+        __Nbu__Tag.__Nbu__tag_id2 => __nbu__field2,
+        __Nbu__Tag.__Nbu__tag_id3 => __nbu__field3,
+        __Nbu__Tag.__Nbu__tag_id4 => __nbu__field4,
+        __Nbu__Tag.__Nbu__tag_id5 => __nbu__field5,
+        __Nbu__Tag.__Nbu__tag_id6 => __nbu__field6,
+        __Nbu__Tag.__Nbu__tag_id7 => __nbu__field7,
+        __Nbu__Tag.__Nbu__tag_id8 => __nbu__field8,
+        __Nbu__Tag.__Nbu__tag_id9 => __nbu__field9,
+        __Nbu__Tag.__Nbu__tag_id10 => __nbu__field10,
+        __Nbu__Tag.__Nbu__tag_id11 => __nbu__field11,
+        __Nbu__Tag.__Nbu__tag_id12 => __nbu__field12,
+        __Nbu__Tag.__Nbu__tag_id13 => __nbu__field13,
+        __Nbu__Tag.__Nbu__tag_id14 => __nbu__field14,
+        __Nbu__Tag.__Nbu__tag_id15 => __nbu__field15,
+        __Nbu__Tag.__Nbu__tag_id16 => __nbu__field16,
+        __Nbu__Tag.__Nbu__tag_id17 => __nbu__field17,
+        __Nbu__Tag.__Nbu__tag_id18 => __nbu__field18,
+        __Nbu__Tag.__Nbu__tag_id19 => __nbu__field19,
+        __Nbu__Tag.__Nbu__tag_id20 => __nbu__field20,
+        __Nbu__Tag.__Nbu__tag_id21 => __nbu__field21,
+        __Nbu__Tag.__Nbu__tag_id22 => __nbu__field22,
+        __Nbu__Tag.__Nbu__tag_id23 => __nbu__field23,
+        __Nbu__Tag.__Nbu__tag_id24 => __nbu__field24,
+        __Nbu__Tag.__Nbu__tag_id25 => __nbu__field25,
+        __Nbu__Tag.__Nbu__tag_id26 => __nbu__field26,
+        __Nbu__Tag.__Nbu__tag_id27 => __nbu__field27,
+        __Nbu__Tag.__Nbu__tag_id28 => __nbu__field28,
+        __Nbu__Tag.__Nbu__tag_id29 => __nbu__field29,
+        __Nbu__Tag.__Nbu__tag_id30 => __nbu__field30,
+        __Nbu__Tag.__Nbu__tag_id31 => __nbu__field31,
+        __Nbu__Tag.__Nbu__tag_id32 => __nbu__field32,
+        __Nbu__Tag.__Nbu__tag_id33 => __nbu__field33,
+        __Nbu__Tag.__Nbu__tag_id34 => __nbu__field34,
+        __Nbu__Tag.__Nbu__tag_id35 => __nbu__field35,
+        __Nbu__Tag.__Nbu__tag_id36 => __nbu__field36,
+        __Nbu__Tag.__Nbu__tag_id37 => __nbu__field37,
+        __Nbu__Tag.__Nbu__tag_id38 => __nbu__field38,
+        __Nbu__Tag.__Nbu__tag_id39 => __nbu__field39,
+        __Nbu__Tag.__Nbu__tag_id40 => __nbu__field40,
+        __Nbu__Tag.__Nbu__tag_id41 => __nbu__field41,
+        __Nbu__Tag.__Nbu__tag_id42 => __nbu__field42,
+        __Nbu__Tag.__Nbu__tag_id43 => __nbu__field43,
+        __Nbu__Tag.__Nbu__tag_id44 => __nbu__field44,
+        __Nbu__Tag.__Nbu__tag_id45 => __nbu__field45,
+        __Nbu__Tag.__Nbu__tag_id46 => __nbu__field46,
+        __Nbu__Tag.__Nbu__tag_id47 => __nbu__field47,
+        __Nbu__Tag.__Nbu__tag_id48 => __nbu__field48,
+        __Nbu__Tag.__Nbu__tag_id49 => __nbu__field49,
+        __Nbu__Tag.__Nbu__tag_id50 => __nbu__field50,
+        __Nbu__Tag.__Nbu__tag_id51 => __nbu__field51,
+        __Nbu__Tag.__Nbu__tag_id52 => __nbu__field52,
+        __Nbu__Tag.__Nbu__tag_id53 => __nbu__field53,
+        __Nbu__Tag.__Nbu__tag_id54 => __nbu__field54,
+        __Nbu__Tag.__Nbu__tag_id55 => __nbu__field55,
+        __Nbu__Tag.__Nbu__tag_id56 => __nbu__field56,
+        __Nbu__Tag.__Nbu__tag_id57 => __nbu__field57,
+        __Nbu__Tag.__Nbu__tag_id58 => __nbu__field58,
+        __Nbu__Tag.__Nbu__tag_id59 => __nbu__field59,
+        __Nbu__Tag.__Nbu__tag_id60 => __nbu__field60,
+        __Nbu__Tag.__Nbu__tag_id61 => __nbu__field61,
+        __Nbu__Tag.__Nbu__tag_id62 => __nbu__field62,
+        __Nbu__Tag.__Nbu__tag_id63 => __nbu__field63,
+        __Nbu__Tag.__Nbu__tag_id64 => __nbu__field64,
+        __Nbu__Tag.__Nbu__tag_id65 => __nbu__field65,
+        __Nbu__Tag.__Nbu__tag_id66 => __nbu__field66,
+        __Nbu__Tag.__Nbu__tag_id67 => __nbu__field67,
+        __Nbu__Tag.__Nbu__tag_id68 => __nbu__field68,
+        __Nbu__Tag.__Nbu__tag_id69 => __nbu__field69,
+        __Nbu__Tag.__Nbu__tag_id70 => __nbu__field70,
+        __Nbu__Tag.__Nbu__tag_id71 => __nbu__field71,
+        __Nbu__Tag.__Nbu__tag_id72 => __nbu__field72,
+        __Nbu__Tag.__Nbu__tag_id73 => __nbu__field73,
+        __Nbu__Tag.__Nbu__tag_id74 => __nbu__field74,
+        __Nbu__Tag.__Nbu__tag_id75 => __nbu__field75,
+        __Nbu__Tag.__Nbu__tag_id76 => __nbu__field76,
+        __Nbu__Tag.__Nbu__tag_id77 => __nbu__field77,
+        __Nbu__Tag.__Nbu__tag_id78 => __nbu__field78,
+        __Nbu__Tag.__Nbu__tag_id79 => __nbu__field79,
+        __Nbu__Tag.__Nbu__tag_id80 => __nbu__field80,
+        __Nbu__Tag.__Nbu__tag_id81 => __nbu__field81,
+        __Nbu__Tag.__Nbu__tag_id82 => __nbu__field82,
+        __Nbu__Tag.__Nbu__tag_id83 => __nbu__field83,
+        __Nbu__Tag.__Nbu__tag_id84 => __nbu__field84,
+        __Nbu__Tag.__Nbu__tag_id85 => __nbu__field85,
+        __Nbu__Tag.__Nbu__tag_id86 => __nbu__field86,
+        __Nbu__Tag.__Nbu__tag_id87 => __nbu__field87,
+        __Nbu__Tag.__Nbu__tag_id88 => __nbu__field88,
+        __Nbu__Tag.__Nbu__tag_id89 => __nbu__field89,
+        __Nbu__Tag.__Nbu__tag_id90 => __nbu__field90,
+        __Nbu__Tag.__Nbu__tag_id91 => __nbu__field91,
+        __Nbu__Tag.__Nbu__tag_id92 => __nbu__field92,
+        __Nbu__Tag.__Nbu__tag_id93 => __nbu__field93,
+        __Nbu__Tag.__Nbu__tag_id94 => __nbu__field94,
+        __Nbu__Tag.__Nbu__tag_id95 => __nbu__field95,
+        __Nbu__Tag.__Nbu__tag_id96 => __nbu__field96,
+        __Nbu__Tag.__Nbu__tag_id97 => __nbu__field97,
+        __Nbu__Tag.__Nbu__tag_id98 => __nbu__field98,
+        __Nbu__Tag.__Nbu__tag_id99 => __nbu__field99,
+        __Nbu__Tag.__Nbu__tag_id100 => __nbu__field100,
+        __Nbu__Tag.__Nbu__tag_id101 => __nbu__field101,
+        __Nbu__Tag.__Nbu__tag_id102 => __nbu__field102,
+        __Nbu__Tag.__Nbu__tag_id103 => __nbu__field103,
+        __Nbu__Tag.__Nbu__tag_id104 => __nbu__field104,
+        __Nbu__Tag.__Nbu__tag_id105 => __nbu__field105,
+        __Nbu__Tag.__Nbu__tag_id106 => __nbu__field106,
+        __Nbu__Tag.__Nbu__tag_id107 => __nbu__field107,
+        __Nbu__Tag.__Nbu__tag_id108 => __nbu__field108,
+        __Nbu__Tag.__Nbu__tag_id109 => __nbu__field109,
+        __Nbu__Tag.__Nbu__tag_id110 => __nbu__field110,
+        __Nbu__Tag.__Nbu__tag_id111 => __nbu__field111,
+        __Nbu__Tag.__Nbu__tag_id112 => __nbu__field112,
+        __Nbu__Tag.__Nbu__tag_id113 => __nbu__field113,
+        __Nbu__Tag.__Nbu__tag_id114 => __nbu__field114,
+        __Nbu__Tag.__Nbu__tag_id115 => __nbu__field115,
+        __Nbu__Tag.__Nbu__tag_id116 => __nbu__field116,
+        __Nbu__Tag.__Nbu__tag_id117 => __nbu__field117,
+        __Nbu__Tag.__Nbu__tag_id118 => __nbu__field118,
+        __Nbu__Tag.__Nbu__tag_id119 => __nbu__field119,
+        __Nbu__Tag.__Nbu__tag_id120 => __nbu__field120,
+        __Nbu__Tag.__Nbu__tag_id121 => __nbu__field121,
+        __Nbu__Tag.__Nbu__tag_id122 => __nbu__field122,
+        __Nbu__Tag.__Nbu__tag_id123 => __nbu__field123,
+        __Nbu__Tag.__Nbu__tag_id124 => __nbu__field124,
+        __Nbu__Tag.__Nbu__tag_id125 => __nbu__field125,
+        __Nbu__Tag.__Nbu__tag_id126 => __nbu__field126,
+        __Nbu__Tag.__Nbu__tag_id127 => __nbu__field127,
+        __Nbu__Tag.__Nbu__tag_id128 => __nbu__field128,
+        __Nbu__Tag.__Nbu__tag_id129 => __nbu__field129,
+        __Nbu__Tag.__Nbu__tag_id130 => __nbu__field130,
+        __Nbu__Tag.__Nbu__tag_id131 => __nbu__field131,
+        __Nbu__Tag.__Nbu__tag_id132 => __nbu__field132,
+        __Nbu__Tag.__Nbu__tag_id133 => __nbu__field133,
+        __Nbu__Tag.__Nbu__tag_id134 => __nbu__field134,
+        __Nbu__Tag.__Nbu__tag_id135 => __nbu__field135,
+        __Nbu__Tag.__Nbu__tag_id136 => __nbu__field136,
+        __Nbu__Tag.__Nbu__tag_id137 => __nbu__field137,
+        __Nbu__Tag.__Nbu__tag_id138 => __nbu__field138,
+        __Nbu__Tag.__Nbu__tag_id139 => __nbu__field139,
+        __Nbu__Tag.__Nbu__tag_id140 => __nbu__field140,
+        __Nbu__Tag.__Nbu__tag_id141 => __nbu__field141,
+        __Nbu__Tag.__Nbu__tag_id142 => __nbu__field142,
+        __Nbu__Tag.__Nbu__tag_id143 => __nbu__field143,
+        __Nbu__Tag.__Nbu__tag_id144 => __nbu__field144,
+        __Nbu__Tag.__Nbu__tag_id145 => __nbu__field145,
+        __Nbu__Tag.__Nbu__tag_id146 => __nbu__field146,
+        __Nbu__Tag.__Nbu__tag_id147 => __nbu__field147,
+        __Nbu__Tag.__Nbu__tag_id148 => __nbu__field148,
+        __Nbu__Tag.__Nbu__tag_id149 => __nbu__field149,
+        __Nbu__Tag.__Nbu__tag_id150 => __nbu__field150,
+        __Nbu__Tag.__Nbu__tag_id151 => __nbu__field151,
+        __Nbu__Tag.__Nbu__tag_id152 => __nbu__field152,
+        __Nbu__Tag.__Nbu__tag_id153 => __nbu__field153,
+        __Nbu__Tag.__Nbu__tag_id154 => __nbu__field154,
+        __Nbu__Tag.__Nbu__tag_id155 => __nbu__field155,
+        __Nbu__Tag.__Nbu__tag_id156 => __nbu__field156,
+        __Nbu__Tag.__Nbu__tag_id157 => __nbu__field157,
+        __Nbu__Tag.__Nbu__tag_id158 => __nbu__field158,
+        __Nbu__Tag.__Nbu__tag_id159 => __nbu__field159,
+        __Nbu__Tag.__Nbu__tag_id160 => __nbu__field160,
+        __Nbu__Tag.__Nbu__tag_id161 => __nbu__field161,
+        __Nbu__Tag.__Nbu__tag_id162 => __nbu__field162,
+        __Nbu__Tag.__Nbu__tag_id163 => __nbu__field163,
+        __Nbu__Tag.__Nbu__tag_id164 => __nbu__field164,
+        __Nbu__Tag.__Nbu__tag_id165 => __nbu__field165,
+        __Nbu__Tag.__Nbu__tag_id166 => __nbu__field166,
+        __Nbu__Tag.__Nbu__tag_id167 => __nbu__field167,
+        __Nbu__Tag.__Nbu__tag_id168 => __nbu__field168,
+        __Nbu__Tag.__Nbu__tag_id169 => __nbu__field169,
+        __Nbu__Tag.__Nbu__tag_id170 => __nbu__field170,
+        __Nbu__Tag.__Nbu__tag_id171 => __nbu__field171,
+        __Nbu__Tag.__Nbu__tag_id172 => __nbu__field172,
+        __Nbu__Tag.__Nbu__tag_id173 => __nbu__field173,
+        __Nbu__Tag.__Nbu__tag_id174 => __nbu__field174,
+        __Nbu__Tag.__Nbu__tag_id175 => __nbu__field175,
+        __Nbu__Tag.__Nbu__tag_id176 => __nbu__field176,
+        __Nbu__Tag.__Nbu__tag_id177 => __nbu__field177,
+        __Nbu__Tag.__Nbu__tag_id178 => __nbu__field178,
+        __Nbu__Tag.__Nbu__tag_id179 => __nbu__field179,
+        __Nbu__Tag.__Nbu__tag_id180 => __nbu__field180,
+        __Nbu__Tag.__Nbu__tag_id181 => __nbu__field181,
+        __Nbu__Tag.__Nbu__tag_id182 => __nbu__field182,
+        __Nbu__Tag.__Nbu__tag_id183 => __nbu__field183,
+        __Nbu__Tag.__Nbu__tag_id184 => __nbu__field184,
+        __Nbu__Tag.__Nbu__tag_id185 => __nbu__field185,
+        __Nbu__Tag.__Nbu__tag_id186 => __nbu__field186,
+        __Nbu__Tag.__Nbu__tag_id187 => __nbu__field187,
+        __Nbu__Tag.__Nbu__tag_id188 => __nbu__field188,
+        __Nbu__Tag.__Nbu__tag_id189 => __nbu__field189,
+        __Nbu__Tag.__Nbu__tag_id190 => __nbu__field190,
+        __Nbu__Tag.__Nbu__tag_id191 => __nbu__field191,
+        __Nbu__Tag.__Nbu__tag_id192 => __nbu__field192,
+        __Nbu__Tag.__Nbu__tag_id193 => __nbu__field193,
+        __Nbu__Tag.__Nbu__tag_id194 => __nbu__field194,
+        __Nbu__Tag.__Nbu__tag_id195 => __nbu__field195,
+        __Nbu__Tag.__Nbu__tag_id196 => __nbu__field196,
+        __Nbu__Tag.__Nbu__tag_id197 => __nbu__field197,
+        __Nbu__Tag.__Nbu__tag_id198 => __nbu__field198,
+        __Nbu__Tag.__Nbu__tag_id199 => __nbu__field199,
+        __Nbu__Tag.__Nbu__tag_id200 => __nbu__field200,
+        __Nbu__Tag.__Nbu__tag_id201 => __nbu__field201,
+        __Nbu__Tag.__Nbu__tag_id202 => __nbu__field202,
+        __Nbu__Tag.__Nbu__tag_id203 => __nbu__field203,
+        __Nbu__Tag.__Nbu__tag_id204 => __nbu__field204,
+        __Nbu__Tag.__Nbu__tag_id205 => __nbu__field205,
+        __Nbu__Tag.__Nbu__tag_id206 => __nbu__field206,
+        __Nbu__Tag.__Nbu__tag_id207 => __nbu__field207,
+        __Nbu__Tag.__Nbu__tag_id208 => __nbu__field208,
+        __Nbu__Tag.__Nbu__tag_id209 => __nbu__field209,
+        __Nbu__Tag.__Nbu__tag_id210 => __nbu__field210,
+        __Nbu__Tag.__Nbu__tag_id211 => __nbu__field211,
+        __Nbu__Tag.__Nbu__tag_id212 => __nbu__field212,
+        __Nbu__Tag.__Nbu__tag_id213 => __nbu__field213,
+        __Nbu__Tag.__Nbu__tag_id214 => __nbu__field214,
+        __Nbu__Tag.__Nbu__tag_id215 => __nbu__field215,
+        __Nbu__Tag.__Nbu__tag_id216 => __nbu__field216,
+        __Nbu__Tag.__Nbu__tag_id217 => __nbu__field217,
+        __Nbu__Tag.__Nbu__tag_id218 => __nbu__field218,
+        __Nbu__Tag.__Nbu__tag_id219 => __nbu__field219,
+        __Nbu__Tag.__Nbu__tag_id220 => __nbu__field220,
+        __Nbu__Tag.__Nbu__tag_id221 => __nbu__field221,
+        __Nbu__Tag.__Nbu__tag_id222 => __nbu__field222,
+        __Nbu__Tag.__Nbu__tag_id223 => __nbu__field223,
+        __Nbu__Tag.__Nbu__tag_id224 => __nbu__field224,
+        __Nbu__Tag.__Nbu__tag_id225 => __nbu__field225,
+        __Nbu__Tag.__Nbu__tag_id226 => __nbu__field226,
+        __Nbu__Tag.__Nbu__tag_id227 => __nbu__field227,
+        __Nbu__Tag.__Nbu__tag_id228 => __nbu__field228,
+        __Nbu__Tag.__Nbu__tag_id229 => __nbu__field229,
+        __Nbu__Tag.__Nbu__tag_id230 => __nbu__field230,
+        __Nbu__Tag.__Nbu__tag_id231 => __nbu__field231,
+        __Nbu__Tag.__Nbu__tag_id232 => __nbu__field232,
+        __Nbu__Tag.__Nbu__tag_id233 => __nbu__field233,
+        __Nbu__Tag.__Nbu__tag_id234 => __nbu__field234,
+        __Nbu__Tag.__Nbu__tag_id235 => __nbu__field235,
+        __Nbu__Tag.__Nbu__tag_id236 => __nbu__field236,
+        __Nbu__Tag.__Nbu__tag_id237 => __nbu__field237,
+        __Nbu__Tag.__Nbu__tag_id238 => __nbu__field238,
+        __Nbu__Tag.__Nbu__tag_id239 => __nbu__field239,
+        __Nbu__Tag.__Nbu__tag_id240 => __nbu__field240,
+        __Nbu__Tag.__Nbu__tag_id241 => __nbu__field241,
+        __Nbu__Tag.__Nbu__tag_id242 => __nbu__field242,
+        __Nbu__Tag.__Nbu__tag_id243 => __nbu__field243,
+        __Nbu__Tag.__Nbu__tag_id244 => __nbu__field244,
+        __Nbu__Tag.__Nbu__tag_id245 => __nbu__field245,
+        __Nbu__Tag.__Nbu__tag_id246 => __nbu__field246,
+        __Nbu__Tag.__Nbu__tag_id247 => __nbu__field247,
+        __Nbu__Tag.__Nbu__tag_id248 => __nbu__field248,
+        __Nbu__Tag.__Nbu__tag_id249 => __nbu__field249,
+        __Nbu__Tag.__Nbu__tag_id250 => __nbu__field250,
+        __Nbu__Tag.__Nbu__tag_id251 => __nbu__field251,
+        __Nbu__Tag.__Nbu__tag_id252 => __nbu__field252,
+        __Nbu__Tag.__Nbu__tag_id253 => __nbu__field253,
+        __Nbu__Tag.__Nbu__tag_id254 => __nbu__field254,
+        __Nbu__Tag.__Nbu__tag_id255 => __nbu__field255,
+        __Nbu__Tag.__Nbu__tag_id256 => __nbu__field256,
         _ => null
     };
 
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy1 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField1)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id1)
         {
-            value = __nbu__packedField.__nbu__packedField1;
+            value = __nbu__field1;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy2 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField2)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id2)
         {
-            value = __nbu__packedField.__nbu__packedField2;
+            value = __nbu__field2;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy3 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField3)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id3)
         {
-            value = __nbu__packedField.__nbu__packedField3;
+            value = __nbu__field3;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy4 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField4)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id4)
         {
-            value = __nbu__packedField.__nbu__packedField4;
+            value = __nbu__field4;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy5 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField5)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id5)
         {
-            value = __nbu__packedField.__nbu__packedField5;
+            value = __nbu__field5;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy6 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField6)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id6)
         {
-            value = __nbu__packedField.__nbu__packedField6;
+            value = __nbu__field6;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy7 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField7)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id7)
         {
-            value = __nbu__packedField.__nbu__packedField7;
+            value = __nbu__field7;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy8 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField8)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id8)
         {
-            value = __nbu__packedField.__nbu__packedField8;
+            value = __nbu__field8;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy9 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField9)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id9)
         {
-            value = __nbu__packedField.__nbu__packedField9;
+            value = __nbu__field9;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy10 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField10)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id10)
         {
-            value = __nbu__packedField.__nbu__packedField10;
+            value = __nbu__field10;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy11 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField11)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id11)
         {
-            value = __nbu__packedField.__nbu__packedField11;
+            value = __nbu__field11;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy12 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField12)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id12)
         {
-            value = __nbu__packedField.__nbu__packedField12;
+            value = __nbu__field12;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy13 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField13)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id13)
         {
-            value = __nbu__packedField.__nbu__packedField13;
+            value = __nbu__field13;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy14 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField14)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id14)
         {
-            value = __nbu__packedField.__nbu__packedField14;
+            value = __nbu__field14;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy15 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField15)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id15)
         {
-            value = __nbu__packedField.__nbu__packedField15;
+            value = __nbu__field15;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy16 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField16)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id16)
         {
-            value = __nbu__packedField.__nbu__packedField16;
+            value = __nbu__field16;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy17 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField17)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id17)
         {
-            value = __nbu__packedField.__nbu__packedField17;
+            value = __nbu__field17;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy18 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField18)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id18)
         {
-            value = __nbu__packedField.__nbu__packedField18;
+            value = __nbu__field18;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy19 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField19)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id19)
         {
-            value = __nbu__packedField.__nbu__packedField19;
+            value = __nbu__field19;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy20 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField20)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id20)
         {
-            value = __nbu__packedField.__nbu__packedField20;
+            value = __nbu__field20;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy21 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField21)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id21)
         {
-            value = __nbu__packedField.__nbu__packedField21;
+            value = __nbu__field21;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy22 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField22)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id22)
         {
-            value = __nbu__packedField.__nbu__packedField22;
+            value = __nbu__field22;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy23 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField23)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id23)
         {
-            value = __nbu__packedField.__nbu__packedField23;
+            value = __nbu__field23;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy24 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField24)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id24)
         {
-            value = __nbu__packedField.__nbu__packedField24;
+            value = __nbu__field24;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy25 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField25)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id25)
         {
-            value = __nbu__packedField.__nbu__packedField25;
+            value = __nbu__field25;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy26 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField26)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id26)
         {
-            value = __nbu__packedField.__nbu__packedField26;
+            value = __nbu__field26;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy27 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField27)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id27)
         {
-            value = __nbu__packedField.__nbu__packedField27;
+            value = __nbu__field27;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy28 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField28)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id28)
         {
-            value = __nbu__packedField.__nbu__packedField28;
+            value = __nbu__field28;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy29 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField29)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id29)
         {
-            value = __nbu__packedField.__nbu__packedField29;
+            value = __nbu__field29;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy30 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField30)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id30)
         {
-            value = __nbu__packedField.__nbu__packedField30;
+            value = __nbu__field30;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy31 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField31)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id31)
         {
-            value = __nbu__packedField.__nbu__packedField31;
+            value = __nbu__field31;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy32 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField32)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id32)
         {
-            value = __nbu__packedField.__nbu__packedField32;
+            value = __nbu__field32;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy33 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField33)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id33)
         {
-            value = __nbu__packedField.__nbu__packedField33;
+            value = __nbu__field33;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy34 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField34)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id34)
         {
-            value = __nbu__packedField.__nbu__packedField34;
+            value = __nbu__field34;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy35 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField35)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id35)
         {
-            value = __nbu__packedField.__nbu__packedField35;
+            value = __nbu__field35;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy36 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField36)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id36)
         {
-            value = __nbu__packedField.__nbu__packedField36;
+            value = __nbu__field36;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy37 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField37)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id37)
         {
-            value = __nbu__packedField.__nbu__packedField37;
+            value = __nbu__field37;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy38 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField38)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id38)
         {
-            value = __nbu__packedField.__nbu__packedField38;
+            value = __nbu__field38;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy39 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField39)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id39)
         {
-            value = __nbu__packedField.__nbu__packedField39;
+            value = __nbu__field39;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy40 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField40)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id40)
         {
-            value = __nbu__packedField.__nbu__packedField40;
+            value = __nbu__field40;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy41 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField41)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id41)
         {
-            value = __nbu__packedField.__nbu__packedField41;
+            value = __nbu__field41;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy42 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField42)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id42)
         {
-            value = __nbu__packedField.__nbu__packedField42;
+            value = __nbu__field42;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy43 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField43)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id43)
         {
-            value = __nbu__packedField.__nbu__packedField43;
+            value = __nbu__field43;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy44 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField44)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id44)
         {
-            value = __nbu__packedField.__nbu__packedField44;
+            value = __nbu__field44;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy45 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField45)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id45)
         {
-            value = __nbu__packedField.__nbu__packedField45;
+            value = __nbu__field45;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy46 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField46)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id46)
         {
-            value = __nbu__packedField.__nbu__packedField46;
+            value = __nbu__field46;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy47 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField47)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id47)
         {
-            value = __nbu__packedField.__nbu__packedField47;
+            value = __nbu__field47;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy48 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField48)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id48)
         {
-            value = __nbu__packedField.__nbu__packedField48;
+            value = __nbu__field48;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy49 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField49)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id49)
         {
-            value = __nbu__packedField.__nbu__packedField49;
+            value = __nbu__field49;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy50 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField50)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id50)
         {
-            value = __nbu__packedField.__nbu__packedField50;
+            value = __nbu__field50;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy51 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField51)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id51)
         {
-            value = __nbu__packedField.__nbu__packedField51;
+            value = __nbu__field51;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy52 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField52)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id52)
         {
-            value = __nbu__packedField.__nbu__packedField52;
+            value = __nbu__field52;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy53 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField53)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id53)
         {
-            value = __nbu__packedField.__nbu__packedField53;
+            value = __nbu__field53;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy54 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField54)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id54)
         {
-            value = __nbu__packedField.__nbu__packedField54;
+            value = __nbu__field54;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy55 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField55)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id55)
         {
-            value = __nbu__packedField.__nbu__packedField55;
+            value = __nbu__field55;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy56 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField56)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id56)
         {
-            value = __nbu__packedField.__nbu__packedField56;
+            value = __nbu__field56;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy57 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField57)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id57)
         {
-            value = __nbu__packedField.__nbu__packedField57;
+            value = __nbu__field57;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy58 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField58)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id58)
         {
-            value = __nbu__packedField.__nbu__packedField58;
+            value = __nbu__field58;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy59 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField59)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id59)
         {
-            value = __nbu__packedField.__nbu__packedField59;
+            value = __nbu__field59;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy60 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField60)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id60)
         {
-            value = __nbu__packedField.__nbu__packedField60;
+            value = __nbu__field60;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy61 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField61)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id61)
         {
-            value = __nbu__packedField.__nbu__packedField61;
+            value = __nbu__field61;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy62 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField62)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id62)
         {
-            value = __nbu__packedField.__nbu__packedField62;
+            value = __nbu__field62;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy63 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField63)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id63)
         {
-            value = __nbu__packedField.__nbu__packedField63;
+            value = __nbu__field63;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy64 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField64)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id64)
         {
-            value = __nbu__packedField.__nbu__packedField64;
+            value = __nbu__field64;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy65 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField65)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id65)
         {
-            value = __nbu__packedField.__nbu__packedField65;
+            value = __nbu__field65;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy66 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField66)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id66)
         {
-            value = __nbu__packedField.__nbu__packedField66;
+            value = __nbu__field66;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy67 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField67)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id67)
         {
-            value = __nbu__packedField.__nbu__packedField67;
+            value = __nbu__field67;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy68 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField68)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id68)
         {
-            value = __nbu__packedField.__nbu__packedField68;
+            value = __nbu__field68;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy69 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField69)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id69)
         {
-            value = __nbu__packedField.__nbu__packedField69;
+            value = __nbu__field69;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy70 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField70)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id70)
         {
-            value = __nbu__packedField.__nbu__packedField70;
+            value = __nbu__field70;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy71 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField71)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id71)
         {
-            value = __nbu__packedField.__nbu__packedField71;
+            value = __nbu__field71;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy72 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField72)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id72)
         {
-            value = __nbu__packedField.__nbu__packedField72;
+            value = __nbu__field72;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy73 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField73)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id73)
         {
-            value = __nbu__packedField.__nbu__packedField73;
+            value = __nbu__field73;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy74 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField74)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id74)
         {
-            value = __nbu__packedField.__nbu__packedField74;
+            value = __nbu__field74;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy75 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField75)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id75)
         {
-            value = __nbu__packedField.__nbu__packedField75;
+            value = __nbu__field75;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy76 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField76)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id76)
         {
-            value = __nbu__packedField.__nbu__packedField76;
+            value = __nbu__field76;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy77 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField77)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id77)
         {
-            value = __nbu__packedField.__nbu__packedField77;
+            value = __nbu__field77;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy78 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField78)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id78)
         {
-            value = __nbu__packedField.__nbu__packedField78;
+            value = __nbu__field78;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy79 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField79)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id79)
         {
-            value = __nbu__packedField.__nbu__packedField79;
+            value = __nbu__field79;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy80 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField80)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id80)
         {
-            value = __nbu__packedField.__nbu__packedField80;
+            value = __nbu__field80;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy81 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField81)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id81)
         {
-            value = __nbu__packedField.__nbu__packedField81;
+            value = __nbu__field81;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy82 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField82)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id82)
         {
-            value = __nbu__packedField.__nbu__packedField82;
+            value = __nbu__field82;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy83 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField83)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id83)
         {
-            value = __nbu__packedField.__nbu__packedField83;
+            value = __nbu__field83;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy84 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField84)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id84)
         {
-            value = __nbu__packedField.__nbu__packedField84;
+            value = __nbu__field84;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy85 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField85)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id85)
         {
-            value = __nbu__packedField.__nbu__packedField85;
+            value = __nbu__field85;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy86 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField86)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id86)
         {
-            value = __nbu__packedField.__nbu__packedField86;
+            value = __nbu__field86;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy87 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField87)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id87)
         {
-            value = __nbu__packedField.__nbu__packedField87;
+            value = __nbu__field87;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy88 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField88)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id88)
         {
-            value = __nbu__packedField.__nbu__packedField88;
+            value = __nbu__field88;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy89 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField89)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id89)
         {
-            value = __nbu__packedField.__nbu__packedField89;
+            value = __nbu__field89;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy90 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField90)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id90)
         {
-            value = __nbu__packedField.__nbu__packedField90;
+            value = __nbu__field90;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy91 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField91)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id91)
         {
-            value = __nbu__packedField.__nbu__packedField91;
+            value = __nbu__field91;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy92 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField92)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id92)
         {
-            value = __nbu__packedField.__nbu__packedField92;
+            value = __nbu__field92;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy93 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField93)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id93)
         {
-            value = __nbu__packedField.__nbu__packedField93;
+            value = __nbu__field93;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy94 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField94)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id94)
         {
-            value = __nbu__packedField.__nbu__packedField94;
+            value = __nbu__field94;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy95 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField95)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id95)
         {
-            value = __nbu__packedField.__nbu__packedField95;
+            value = __nbu__field95;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy96 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField96)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id96)
         {
-            value = __nbu__packedField.__nbu__packedField96;
+            value = __nbu__field96;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy97 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField97)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id97)
         {
-            value = __nbu__packedField.__nbu__packedField97;
+            value = __nbu__field97;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy98 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField98)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id98)
         {
-            value = __nbu__packedField.__nbu__packedField98;
+            value = __nbu__field98;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy99 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField99)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id99)
         {
-            value = __nbu__packedField.__nbu__packedField99;
+            value = __nbu__field99;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy100 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField100)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id100)
         {
-            value = __nbu__packedField.__nbu__packedField100;
+            value = __nbu__field100;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy101 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField101)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id101)
         {
-            value = __nbu__packedField.__nbu__packedField101;
+            value = __nbu__field101;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy102 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField102)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id102)
         {
-            value = __nbu__packedField.__nbu__packedField102;
+            value = __nbu__field102;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy103 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField103)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id103)
         {
-            value = __nbu__packedField.__nbu__packedField103;
+            value = __nbu__field103;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy104 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField104)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id104)
         {
-            value = __nbu__packedField.__nbu__packedField104;
+            value = __nbu__field104;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy105 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField105)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id105)
         {
-            value = __nbu__packedField.__nbu__packedField105;
+            value = __nbu__field105;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy106 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField106)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id106)
         {
-            value = __nbu__packedField.__nbu__packedField106;
+            value = __nbu__field106;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy107 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField107)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id107)
         {
-            value = __nbu__packedField.__nbu__packedField107;
+            value = __nbu__field107;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy108 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField108)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id108)
         {
-            value = __nbu__packedField.__nbu__packedField108;
+            value = __nbu__field108;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy109 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField109)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id109)
         {
-            value = __nbu__packedField.__nbu__packedField109;
+            value = __nbu__field109;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy110 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField110)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id110)
         {
-            value = __nbu__packedField.__nbu__packedField110;
+            value = __nbu__field110;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy111 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField111)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id111)
         {
-            value = __nbu__packedField.__nbu__packedField111;
+            value = __nbu__field111;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy112 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField112)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id112)
         {
-            value = __nbu__packedField.__nbu__packedField112;
+            value = __nbu__field112;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy113 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField113)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id113)
         {
-            value = __nbu__packedField.__nbu__packedField113;
+            value = __nbu__field113;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy114 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField114)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id114)
         {
-            value = __nbu__packedField.__nbu__packedField114;
+            value = __nbu__field114;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy115 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField115)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id115)
         {
-            value = __nbu__packedField.__nbu__packedField115;
+            value = __nbu__field115;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy116 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField116)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id116)
         {
-            value = __nbu__packedField.__nbu__packedField116;
+            value = __nbu__field116;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy117 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField117)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id117)
         {
-            value = __nbu__packedField.__nbu__packedField117;
+            value = __nbu__field117;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy118 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField118)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id118)
         {
-            value = __nbu__packedField.__nbu__packedField118;
+            value = __nbu__field118;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy119 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField119)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id119)
         {
-            value = __nbu__packedField.__nbu__packedField119;
+            value = __nbu__field119;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy120 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField120)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id120)
         {
-            value = __nbu__packedField.__nbu__packedField120;
+            value = __nbu__field120;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy121 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField121)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id121)
         {
-            value = __nbu__packedField.__nbu__packedField121;
+            value = __nbu__field121;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy122 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField122)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id122)
         {
-            value = __nbu__packedField.__nbu__packedField122;
+            value = __nbu__field122;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy123 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField123)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id123)
         {
-            value = __nbu__packedField.__nbu__packedField123;
+            value = __nbu__field123;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy124 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField124)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id124)
         {
-            value = __nbu__packedField.__nbu__packedField124;
+            value = __nbu__field124;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy125 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField125)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id125)
         {
-            value = __nbu__packedField.__nbu__packedField125;
+            value = __nbu__field125;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy126 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField126)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id126)
         {
-            value = __nbu__packedField.__nbu__packedField126;
+            value = __nbu__field126;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy127 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField127)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id127)
         {
-            value = __nbu__packedField.__nbu__packedField127;
+            value = __nbu__field127;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy128 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField128)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id128)
         {
-            value = __nbu__packedField.__nbu__packedField128;
+            value = __nbu__field128;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy129 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField129)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id129)
         {
-            value = __nbu__packedField.__nbu__packedField129;
+            value = __nbu__field129;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy130 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField130)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id130)
         {
-            value = __nbu__packedField.__nbu__packedField130;
+            value = __nbu__field130;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy131 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField131)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id131)
         {
-            value = __nbu__packedField.__nbu__packedField131;
+            value = __nbu__field131;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy132 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField132)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id132)
         {
-            value = __nbu__packedField.__nbu__packedField132;
+            value = __nbu__field132;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy133 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField133)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id133)
         {
-            value = __nbu__packedField.__nbu__packedField133;
+            value = __nbu__field133;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy134 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField134)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id134)
         {
-            value = __nbu__packedField.__nbu__packedField134;
+            value = __nbu__field134;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy135 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField135)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id135)
         {
-            value = __nbu__packedField.__nbu__packedField135;
+            value = __nbu__field135;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy136 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField136)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id136)
         {
-            value = __nbu__packedField.__nbu__packedField136;
+            value = __nbu__field136;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy137 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField137)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id137)
         {
-            value = __nbu__packedField.__nbu__packedField137;
+            value = __nbu__field137;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy138 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField138)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id138)
         {
-            value = __nbu__packedField.__nbu__packedField138;
+            value = __nbu__field138;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy139 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField139)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id139)
         {
-            value = __nbu__packedField.__nbu__packedField139;
+            value = __nbu__field139;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy140 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField140)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id140)
         {
-            value = __nbu__packedField.__nbu__packedField140;
+            value = __nbu__field140;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy141 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField141)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id141)
         {
-            value = __nbu__packedField.__nbu__packedField141;
+            value = __nbu__field141;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy142 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField142)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id142)
         {
-            value = __nbu__packedField.__nbu__packedField142;
+            value = __nbu__field142;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy143 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField143)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id143)
         {
-            value = __nbu__packedField.__nbu__packedField143;
+            value = __nbu__field143;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy144 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField144)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id144)
         {
-            value = __nbu__packedField.__nbu__packedField144;
+            value = __nbu__field144;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy145 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField145)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id145)
         {
-            value = __nbu__packedField.__nbu__packedField145;
+            value = __nbu__field145;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy146 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField146)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id146)
         {
-            value = __nbu__packedField.__nbu__packedField146;
+            value = __nbu__field146;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy147 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField147)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id147)
         {
-            value = __nbu__packedField.__nbu__packedField147;
+            value = __nbu__field147;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy148 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField148)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id148)
         {
-            value = __nbu__packedField.__nbu__packedField148;
+            value = __nbu__field148;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy149 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField149)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id149)
         {
-            value = __nbu__packedField.__nbu__packedField149;
+            value = __nbu__field149;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy150 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField150)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id150)
         {
-            value = __nbu__packedField.__nbu__packedField150;
+            value = __nbu__field150;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy151 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField151)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id151)
         {
-            value = __nbu__packedField.__nbu__packedField151;
+            value = __nbu__field151;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy152 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField152)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id152)
         {
-            value = __nbu__packedField.__nbu__packedField152;
+            value = __nbu__field152;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy153 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField153)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id153)
         {
-            value = __nbu__packedField.__nbu__packedField153;
+            value = __nbu__field153;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy154 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField154)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id154)
         {
-            value = __nbu__packedField.__nbu__packedField154;
+            value = __nbu__field154;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy155 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField155)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id155)
         {
-            value = __nbu__packedField.__nbu__packedField155;
+            value = __nbu__field155;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy156 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField156)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id156)
         {
-            value = __nbu__packedField.__nbu__packedField156;
+            value = __nbu__field156;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy157 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField157)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id157)
         {
-            value = __nbu__packedField.__nbu__packedField157;
+            value = __nbu__field157;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy158 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField158)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id158)
         {
-            value = __nbu__packedField.__nbu__packedField158;
+            value = __nbu__field158;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy159 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField159)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id159)
         {
-            value = __nbu__packedField.__nbu__packedField159;
+            value = __nbu__field159;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy160 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField160)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id160)
         {
-            value = __nbu__packedField.__nbu__packedField160;
+            value = __nbu__field160;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy161 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField161)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id161)
         {
-            value = __nbu__packedField.__nbu__packedField161;
+            value = __nbu__field161;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy162 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField162)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id162)
         {
-            value = __nbu__packedField.__nbu__packedField162;
+            value = __nbu__field162;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy163 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField163)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id163)
         {
-            value = __nbu__packedField.__nbu__packedField163;
+            value = __nbu__field163;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy164 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField164)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id164)
         {
-            value = __nbu__packedField.__nbu__packedField164;
+            value = __nbu__field164;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy165 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField165)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id165)
         {
-            value = __nbu__packedField.__nbu__packedField165;
+            value = __nbu__field165;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy166 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField166)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id166)
         {
-            value = __nbu__packedField.__nbu__packedField166;
+            value = __nbu__field166;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy167 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField167)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id167)
         {
-            value = __nbu__packedField.__nbu__packedField167;
+            value = __nbu__field167;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy168 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField168)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id168)
         {
-            value = __nbu__packedField.__nbu__packedField168;
+            value = __nbu__field168;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy169 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField169)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id169)
         {
-            value = __nbu__packedField.__nbu__packedField169;
+            value = __nbu__field169;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy170 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField170)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id170)
         {
-            value = __nbu__packedField.__nbu__packedField170;
+            value = __nbu__field170;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy171 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField171)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id171)
         {
-            value = __nbu__packedField.__nbu__packedField171;
+            value = __nbu__field171;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy172 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField172)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id172)
         {
-            value = __nbu__packedField.__nbu__packedField172;
+            value = __nbu__field172;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy173 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField173)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id173)
         {
-            value = __nbu__packedField.__nbu__packedField173;
+            value = __nbu__field173;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy174 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField174)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id174)
         {
-            value = __nbu__packedField.__nbu__packedField174;
+            value = __nbu__field174;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy175 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField175)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id175)
         {
-            value = __nbu__packedField.__nbu__packedField175;
+            value = __nbu__field175;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy176 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField176)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id176)
         {
-            value = __nbu__packedField.__nbu__packedField176;
+            value = __nbu__field176;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy177 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField177)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id177)
         {
-            value = __nbu__packedField.__nbu__packedField177;
+            value = __nbu__field177;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy178 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField178)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id178)
         {
-            value = __nbu__packedField.__nbu__packedField178;
+            value = __nbu__field178;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy179 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField179)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id179)
         {
-            value = __nbu__packedField.__nbu__packedField179;
+            value = __nbu__field179;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy180 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField180)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id180)
         {
-            value = __nbu__packedField.__nbu__packedField180;
+            value = __nbu__field180;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy181 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField181)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id181)
         {
-            value = __nbu__packedField.__nbu__packedField181;
+            value = __nbu__field181;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy182 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField182)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id182)
         {
-            value = __nbu__packedField.__nbu__packedField182;
+            value = __nbu__field182;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy183 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField183)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id183)
         {
-            value = __nbu__packedField.__nbu__packedField183;
+            value = __nbu__field183;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy184 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField184)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id184)
         {
-            value = __nbu__packedField.__nbu__packedField184;
+            value = __nbu__field184;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy185 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField185)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id185)
         {
-            value = __nbu__packedField.__nbu__packedField185;
+            value = __nbu__field185;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy186 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField186)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id186)
         {
-            value = __nbu__packedField.__nbu__packedField186;
+            value = __nbu__field186;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy187 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField187)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id187)
         {
-            value = __nbu__packedField.__nbu__packedField187;
+            value = __nbu__field187;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy188 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField188)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id188)
         {
-            value = __nbu__packedField.__nbu__packedField188;
+            value = __nbu__field188;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy189 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField189)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id189)
         {
-            value = __nbu__packedField.__nbu__packedField189;
+            value = __nbu__field189;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy190 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField190)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id190)
         {
-            value = __nbu__packedField.__nbu__packedField190;
+            value = __nbu__field190;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy191 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField191)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id191)
         {
-            value = __nbu__packedField.__nbu__packedField191;
+            value = __nbu__field191;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy192 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField192)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id192)
         {
-            value = __nbu__packedField.__nbu__packedField192;
+            value = __nbu__field192;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy193 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField193)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id193)
         {
-            value = __nbu__packedField.__nbu__packedField193;
+            value = __nbu__field193;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy194 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField194)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id194)
         {
-            value = __nbu__packedField.__nbu__packedField194;
+            value = __nbu__field194;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy195 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField195)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id195)
         {
-            value = __nbu__packedField.__nbu__packedField195;
+            value = __nbu__field195;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy196 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField196)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id196)
         {
-            value = __nbu__packedField.__nbu__packedField196;
+            value = __nbu__field196;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy197 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField197)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id197)
         {
-            value = __nbu__packedField.__nbu__packedField197;
+            value = __nbu__field197;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy198 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField198)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id198)
         {
-            value = __nbu__packedField.__nbu__packedField198;
+            value = __nbu__field198;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy199 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField199)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id199)
         {
-            value = __nbu__packedField.__nbu__packedField199;
+            value = __nbu__field199;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy200 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField200)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id200)
         {
-            value = __nbu__packedField.__nbu__packedField200;
+            value = __nbu__field200;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy201 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField201)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id201)
         {
-            value = __nbu__packedField.__nbu__packedField201;
+            value = __nbu__field201;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy202 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField202)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id202)
         {
-            value = __nbu__packedField.__nbu__packedField202;
+            value = __nbu__field202;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy203 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField203)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id203)
         {
-            value = __nbu__packedField.__nbu__packedField203;
+            value = __nbu__field203;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy204 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField204)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id204)
         {
-            value = __nbu__packedField.__nbu__packedField204;
+            value = __nbu__field204;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy205 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField205)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id205)
         {
-            value = __nbu__packedField.__nbu__packedField205;
+            value = __nbu__field205;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy206 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField206)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id206)
         {
-            value = __nbu__packedField.__nbu__packedField206;
+            value = __nbu__field206;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy207 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField207)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id207)
         {
-            value = __nbu__packedField.__nbu__packedField207;
+            value = __nbu__field207;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy208 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField208)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id208)
         {
-            value = __nbu__packedField.__nbu__packedField208;
+            value = __nbu__field208;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy209 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField209)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id209)
         {
-            value = __nbu__packedField.__nbu__packedField209;
+            value = __nbu__field209;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy210 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField210)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id210)
         {
-            value = __nbu__packedField.__nbu__packedField210;
+            value = __nbu__field210;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy211 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField211)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id211)
         {
-            value = __nbu__packedField.__nbu__packedField211;
+            value = __nbu__field211;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy212 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField212)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id212)
         {
-            value = __nbu__packedField.__nbu__packedField212;
+            value = __nbu__field212;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy213 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField213)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id213)
         {
-            value = __nbu__packedField.__nbu__packedField213;
+            value = __nbu__field213;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy214 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField214)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id214)
         {
-            value = __nbu__packedField.__nbu__packedField214;
+            value = __nbu__field214;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy215 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField215)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id215)
         {
-            value = __nbu__packedField.__nbu__packedField215;
+            value = __nbu__field215;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy216 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField216)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id216)
         {
-            value = __nbu__packedField.__nbu__packedField216;
+            value = __nbu__field216;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy217 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField217)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id217)
         {
-            value = __nbu__packedField.__nbu__packedField217;
+            value = __nbu__field217;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy218 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField218)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id218)
         {
-            value = __nbu__packedField.__nbu__packedField218;
+            value = __nbu__field218;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy219 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField219)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id219)
         {
-            value = __nbu__packedField.__nbu__packedField219;
+            value = __nbu__field219;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy220 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField220)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id220)
         {
-            value = __nbu__packedField.__nbu__packedField220;
+            value = __nbu__field220;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy221 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField221)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id221)
         {
-            value = __nbu__packedField.__nbu__packedField221;
+            value = __nbu__field221;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy222 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField222)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id222)
         {
-            value = __nbu__packedField.__nbu__packedField222;
+            value = __nbu__field222;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy223 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField223)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id223)
         {
-            value = __nbu__packedField.__nbu__packedField223;
+            value = __nbu__field223;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy224 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField224)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id224)
         {
-            value = __nbu__packedField.__nbu__packedField224;
+            value = __nbu__field224;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy225 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField225)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id225)
         {
-            value = __nbu__packedField.__nbu__packedField225;
+            value = __nbu__field225;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy226 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField226)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id226)
         {
-            value = __nbu__packedField.__nbu__packedField226;
+            value = __nbu__field226;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy227 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField227)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id227)
         {
-            value = __nbu__packedField.__nbu__packedField227;
+            value = __nbu__field227;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy228 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField228)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id228)
         {
-            value = __nbu__packedField.__nbu__packedField228;
+            value = __nbu__field228;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy229 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField229)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id229)
         {
-            value = __nbu__packedField.__nbu__packedField229;
+            value = __nbu__field229;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy230 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField230)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id230)
         {
-            value = __nbu__packedField.__nbu__packedField230;
+            value = __nbu__field230;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy231 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField231)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id231)
         {
-            value = __nbu__packedField.__nbu__packedField231;
+            value = __nbu__field231;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy232 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField232)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id232)
         {
-            value = __nbu__packedField.__nbu__packedField232;
+            value = __nbu__field232;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy233 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField233)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id233)
         {
-            value = __nbu__packedField.__nbu__packedField233;
+            value = __nbu__field233;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy234 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField234)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id234)
         {
-            value = __nbu__packedField.__nbu__packedField234;
+            value = __nbu__field234;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy235 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField235)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id235)
         {
-            value = __nbu__packedField.__nbu__packedField235;
+            value = __nbu__field235;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy236 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField236)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id236)
         {
-            value = __nbu__packedField.__nbu__packedField236;
+            value = __nbu__field236;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy237 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField237)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id237)
         {
-            value = __nbu__packedField.__nbu__packedField237;
+            value = __nbu__field237;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy238 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField238)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id238)
         {
-            value = __nbu__packedField.__nbu__packedField238;
+            value = __nbu__field238;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy239 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField239)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id239)
         {
-            value = __nbu__packedField.__nbu__packedField239;
+            value = __nbu__field239;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy240 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField240)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id240)
         {
-            value = __nbu__packedField.__nbu__packedField240;
+            value = __nbu__field240;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy241 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField241)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id241)
         {
-            value = __nbu__packedField.__nbu__packedField241;
+            value = __nbu__field241;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy242 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField242)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id242)
         {
-            value = __nbu__packedField.__nbu__packedField242;
+            value = __nbu__field242;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy243 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField243)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id243)
         {
-            value = __nbu__packedField.__nbu__packedField243;
+            value = __nbu__field243;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy244 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField244)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id244)
         {
-            value = __nbu__packedField.__nbu__packedField244;
+            value = __nbu__field244;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy245 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField245)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id245)
         {
-            value = __nbu__packedField.__nbu__packedField245;
+            value = __nbu__field245;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy246 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField246)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id246)
         {
-            value = __nbu__packedField.__nbu__packedField246;
+            value = __nbu__field246;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy247 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField247)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id247)
         {
-            value = __nbu__packedField.__nbu__packedField247;
+            value = __nbu__field247;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy248 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField248)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id248)
         {
-            value = __nbu__packedField.__nbu__packedField248;
+            value = __nbu__field248;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy249 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField249)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id249)
         {
-            value = __nbu__packedField.__nbu__packedField249;
+            value = __nbu__field249;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy250 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField250)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id250)
         {
-            value = __nbu__packedField.__nbu__packedField250;
+            value = __nbu__field250;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy251 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField251)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id251)
         {
-            value = __nbu__packedField.__nbu__packedField251;
+            value = __nbu__field251;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy252 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField252)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id252)
         {
-            value = __nbu__packedField.__nbu__packedField252;
+            value = __nbu__field252;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy253 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField253)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id253)
         {
-            value = __nbu__packedField.__nbu__packedField253;
+            value = __nbu__field253;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy254 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField254)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id254)
         {
-            value = __nbu__packedField.__nbu__packedField254;
+            value = __nbu__field254;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy255 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField255)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id255)
         {
-            value = __nbu__packedField.__nbu__packedField255;
+            value = __nbu__field255;
             return true;
         }
 
-        return TryConvertValue(out value);
+        value = default;
+        return false;
     }
     public bool TryGetValue(out global::NonBoxingUnions.Tests.GeneratorTests.Dummy256 value)
     {
-        if (__nbu__tag is __Nbu__Tag.__nbu__packedField256)
+        if (__nbu__tag is __Nbu__Tag.__Nbu__tag_id256)
         {
-            value = __nbu__packedField.__nbu__packedField256;
+            value = __nbu__field256;
             return true;
         }
 
-        return TryConvertValue(out value);
-    }
-
-    private bool TryConvertValue<TOut>([global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output)
-    {
-        output = default;
-        bool result = __nbu__tag switch
-        {
-            __Nbu__Tag.__nbu__packedField1 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField1, out output),
-            __Nbu__Tag.__nbu__packedField2 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField2, out output),
-            __Nbu__Tag.__nbu__packedField3 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField3, out output),
-            __Nbu__Tag.__nbu__packedField4 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField4, out output),
-            __Nbu__Tag.__nbu__packedField5 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField5, out output),
-            __Nbu__Tag.__nbu__packedField6 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField6, out output),
-            __Nbu__Tag.__nbu__packedField7 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField7, out output),
-            __Nbu__Tag.__nbu__packedField8 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField8, out output),
-            __Nbu__Tag.__nbu__packedField9 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField9, out output),
-            __Nbu__Tag.__nbu__packedField10 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField10, out output),
-            __Nbu__Tag.__nbu__packedField11 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField11, out output),
-            __Nbu__Tag.__nbu__packedField12 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField12, out output),
-            __Nbu__Tag.__nbu__packedField13 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField13, out output),
-            __Nbu__Tag.__nbu__packedField14 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField14, out output),
-            __Nbu__Tag.__nbu__packedField15 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField15, out output),
-            __Nbu__Tag.__nbu__packedField16 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField16, out output),
-            __Nbu__Tag.__nbu__packedField17 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField17, out output),
-            __Nbu__Tag.__nbu__packedField18 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField18, out output),
-            __Nbu__Tag.__nbu__packedField19 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField19, out output),
-            __Nbu__Tag.__nbu__packedField20 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField20, out output),
-            __Nbu__Tag.__nbu__packedField21 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField21, out output),
-            __Nbu__Tag.__nbu__packedField22 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField22, out output),
-            __Nbu__Tag.__nbu__packedField23 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField23, out output),
-            __Nbu__Tag.__nbu__packedField24 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField24, out output),
-            __Nbu__Tag.__nbu__packedField25 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField25, out output),
-            __Nbu__Tag.__nbu__packedField26 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField26, out output),
-            __Nbu__Tag.__nbu__packedField27 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField27, out output),
-            __Nbu__Tag.__nbu__packedField28 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField28, out output),
-            __Nbu__Tag.__nbu__packedField29 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField29, out output),
-            __Nbu__Tag.__nbu__packedField30 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField30, out output),
-            __Nbu__Tag.__nbu__packedField31 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField31, out output),
-            __Nbu__Tag.__nbu__packedField32 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField32, out output),
-            __Nbu__Tag.__nbu__packedField33 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField33, out output),
-            __Nbu__Tag.__nbu__packedField34 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField34, out output),
-            __Nbu__Tag.__nbu__packedField35 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField35, out output),
-            __Nbu__Tag.__nbu__packedField36 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField36, out output),
-            __Nbu__Tag.__nbu__packedField37 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField37, out output),
-            __Nbu__Tag.__nbu__packedField38 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField38, out output),
-            __Nbu__Tag.__nbu__packedField39 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField39, out output),
-            __Nbu__Tag.__nbu__packedField40 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField40, out output),
-            __Nbu__Tag.__nbu__packedField41 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField41, out output),
-            __Nbu__Tag.__nbu__packedField42 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField42, out output),
-            __Nbu__Tag.__nbu__packedField43 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField43, out output),
-            __Nbu__Tag.__nbu__packedField44 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField44, out output),
-            __Nbu__Tag.__nbu__packedField45 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField45, out output),
-            __Nbu__Tag.__nbu__packedField46 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField46, out output),
-            __Nbu__Tag.__nbu__packedField47 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField47, out output),
-            __Nbu__Tag.__nbu__packedField48 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField48, out output),
-            __Nbu__Tag.__nbu__packedField49 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField49, out output),
-            __Nbu__Tag.__nbu__packedField50 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField50, out output),
-            __Nbu__Tag.__nbu__packedField51 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField51, out output),
-            __Nbu__Tag.__nbu__packedField52 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField52, out output),
-            __Nbu__Tag.__nbu__packedField53 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField53, out output),
-            __Nbu__Tag.__nbu__packedField54 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField54, out output),
-            __Nbu__Tag.__nbu__packedField55 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField55, out output),
-            __Nbu__Tag.__nbu__packedField56 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField56, out output),
-            __Nbu__Tag.__nbu__packedField57 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField57, out output),
-            __Nbu__Tag.__nbu__packedField58 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField58, out output),
-            __Nbu__Tag.__nbu__packedField59 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField59, out output),
-            __Nbu__Tag.__nbu__packedField60 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField60, out output),
-            __Nbu__Tag.__nbu__packedField61 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField61, out output),
-            __Nbu__Tag.__nbu__packedField62 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField62, out output),
-            __Nbu__Tag.__nbu__packedField63 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField63, out output),
-            __Nbu__Tag.__nbu__packedField64 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField64, out output),
-            __Nbu__Tag.__nbu__packedField65 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField65, out output),
-            __Nbu__Tag.__nbu__packedField66 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField66, out output),
-            __Nbu__Tag.__nbu__packedField67 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField67, out output),
-            __Nbu__Tag.__nbu__packedField68 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField68, out output),
-            __Nbu__Tag.__nbu__packedField69 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField69, out output),
-            __Nbu__Tag.__nbu__packedField70 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField70, out output),
-            __Nbu__Tag.__nbu__packedField71 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField71, out output),
-            __Nbu__Tag.__nbu__packedField72 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField72, out output),
-            __Nbu__Tag.__nbu__packedField73 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField73, out output),
-            __Nbu__Tag.__nbu__packedField74 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField74, out output),
-            __Nbu__Tag.__nbu__packedField75 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField75, out output),
-            __Nbu__Tag.__nbu__packedField76 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField76, out output),
-            __Nbu__Tag.__nbu__packedField77 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField77, out output),
-            __Nbu__Tag.__nbu__packedField78 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField78, out output),
-            __Nbu__Tag.__nbu__packedField79 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField79, out output),
-            __Nbu__Tag.__nbu__packedField80 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField80, out output),
-            __Nbu__Tag.__nbu__packedField81 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField81, out output),
-            __Nbu__Tag.__nbu__packedField82 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField82, out output),
-            __Nbu__Tag.__nbu__packedField83 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField83, out output),
-            __Nbu__Tag.__nbu__packedField84 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField84, out output),
-            __Nbu__Tag.__nbu__packedField85 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField85, out output),
-            __Nbu__Tag.__nbu__packedField86 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField86, out output),
-            __Nbu__Tag.__nbu__packedField87 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField87, out output),
-            __Nbu__Tag.__nbu__packedField88 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField88, out output),
-            __Nbu__Tag.__nbu__packedField89 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField89, out output),
-            __Nbu__Tag.__nbu__packedField90 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField90, out output),
-            __Nbu__Tag.__nbu__packedField91 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField91, out output),
-            __Nbu__Tag.__nbu__packedField92 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField92, out output),
-            __Nbu__Tag.__nbu__packedField93 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField93, out output),
-            __Nbu__Tag.__nbu__packedField94 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField94, out output),
-            __Nbu__Tag.__nbu__packedField95 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField95, out output),
-            __Nbu__Tag.__nbu__packedField96 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField96, out output),
-            __Nbu__Tag.__nbu__packedField97 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField97, out output),
-            __Nbu__Tag.__nbu__packedField98 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField98, out output),
-            __Nbu__Tag.__nbu__packedField99 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField99, out output),
-            __Nbu__Tag.__nbu__packedField100 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField100, out output),
-            __Nbu__Tag.__nbu__packedField101 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField101, out output),
-            __Nbu__Tag.__nbu__packedField102 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField102, out output),
-            __Nbu__Tag.__nbu__packedField103 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField103, out output),
-            __Nbu__Tag.__nbu__packedField104 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField104, out output),
-            __Nbu__Tag.__nbu__packedField105 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField105, out output),
-            __Nbu__Tag.__nbu__packedField106 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField106, out output),
-            __Nbu__Tag.__nbu__packedField107 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField107, out output),
-            __Nbu__Tag.__nbu__packedField108 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField108, out output),
-            __Nbu__Tag.__nbu__packedField109 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField109, out output),
-            __Nbu__Tag.__nbu__packedField110 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField110, out output),
-            __Nbu__Tag.__nbu__packedField111 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField111, out output),
-            __Nbu__Tag.__nbu__packedField112 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField112, out output),
-            __Nbu__Tag.__nbu__packedField113 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField113, out output),
-            __Nbu__Tag.__nbu__packedField114 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField114, out output),
-            __Nbu__Tag.__nbu__packedField115 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField115, out output),
-            __Nbu__Tag.__nbu__packedField116 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField116, out output),
-            __Nbu__Tag.__nbu__packedField117 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField117, out output),
-            __Nbu__Tag.__nbu__packedField118 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField118, out output),
-            __Nbu__Tag.__nbu__packedField119 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField119, out output),
-            __Nbu__Tag.__nbu__packedField120 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField120, out output),
-            __Nbu__Tag.__nbu__packedField121 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField121, out output),
-            __Nbu__Tag.__nbu__packedField122 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField122, out output),
-            __Nbu__Tag.__nbu__packedField123 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField123, out output),
-            __Nbu__Tag.__nbu__packedField124 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField124, out output),
-            __Nbu__Tag.__nbu__packedField125 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField125, out output),
-            __Nbu__Tag.__nbu__packedField126 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField126, out output),
-            __Nbu__Tag.__nbu__packedField127 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField127, out output),
-            __Nbu__Tag.__nbu__packedField128 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField128, out output),
-            __Nbu__Tag.__nbu__packedField129 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField129, out output),
-            __Nbu__Tag.__nbu__packedField130 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField130, out output),
-            __Nbu__Tag.__nbu__packedField131 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField131, out output),
-            __Nbu__Tag.__nbu__packedField132 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField132, out output),
-            __Nbu__Tag.__nbu__packedField133 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField133, out output),
-            __Nbu__Tag.__nbu__packedField134 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField134, out output),
-            __Nbu__Tag.__nbu__packedField135 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField135, out output),
-            __Nbu__Tag.__nbu__packedField136 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField136, out output),
-            __Nbu__Tag.__nbu__packedField137 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField137, out output),
-            __Nbu__Tag.__nbu__packedField138 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField138, out output),
-            __Nbu__Tag.__nbu__packedField139 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField139, out output),
-            __Nbu__Tag.__nbu__packedField140 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField140, out output),
-            __Nbu__Tag.__nbu__packedField141 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField141, out output),
-            __Nbu__Tag.__nbu__packedField142 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField142, out output),
-            __Nbu__Tag.__nbu__packedField143 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField143, out output),
-            __Nbu__Tag.__nbu__packedField144 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField144, out output),
-            __Nbu__Tag.__nbu__packedField145 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField145, out output),
-            __Nbu__Tag.__nbu__packedField146 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField146, out output),
-            __Nbu__Tag.__nbu__packedField147 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField147, out output),
-            __Nbu__Tag.__nbu__packedField148 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField148, out output),
-            __Nbu__Tag.__nbu__packedField149 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField149, out output),
-            __Nbu__Tag.__nbu__packedField150 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField150, out output),
-            __Nbu__Tag.__nbu__packedField151 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField151, out output),
-            __Nbu__Tag.__nbu__packedField152 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField152, out output),
-            __Nbu__Tag.__nbu__packedField153 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField153, out output),
-            __Nbu__Tag.__nbu__packedField154 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField154, out output),
-            __Nbu__Tag.__nbu__packedField155 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField155, out output),
-            __Nbu__Tag.__nbu__packedField156 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField156, out output),
-            __Nbu__Tag.__nbu__packedField157 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField157, out output),
-            __Nbu__Tag.__nbu__packedField158 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField158, out output),
-            __Nbu__Tag.__nbu__packedField159 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField159, out output),
-            __Nbu__Tag.__nbu__packedField160 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField160, out output),
-            __Nbu__Tag.__nbu__packedField161 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField161, out output),
-            __Nbu__Tag.__nbu__packedField162 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField162, out output),
-            __Nbu__Tag.__nbu__packedField163 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField163, out output),
-            __Nbu__Tag.__nbu__packedField164 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField164, out output),
-            __Nbu__Tag.__nbu__packedField165 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField165, out output),
-            __Nbu__Tag.__nbu__packedField166 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField166, out output),
-            __Nbu__Tag.__nbu__packedField167 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField167, out output),
-            __Nbu__Tag.__nbu__packedField168 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField168, out output),
-            __Nbu__Tag.__nbu__packedField169 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField169, out output),
-            __Nbu__Tag.__nbu__packedField170 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField170, out output),
-            __Nbu__Tag.__nbu__packedField171 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField171, out output),
-            __Nbu__Tag.__nbu__packedField172 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField172, out output),
-            __Nbu__Tag.__nbu__packedField173 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField173, out output),
-            __Nbu__Tag.__nbu__packedField174 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField174, out output),
-            __Nbu__Tag.__nbu__packedField175 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField175, out output),
-            __Nbu__Tag.__nbu__packedField176 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField176, out output),
-            __Nbu__Tag.__nbu__packedField177 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField177, out output),
-            __Nbu__Tag.__nbu__packedField178 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField178, out output),
-            __Nbu__Tag.__nbu__packedField179 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField179, out output),
-            __Nbu__Tag.__nbu__packedField180 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField180, out output),
-            __Nbu__Tag.__nbu__packedField181 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField181, out output),
-            __Nbu__Tag.__nbu__packedField182 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField182, out output),
-            __Nbu__Tag.__nbu__packedField183 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField183, out output),
-            __Nbu__Tag.__nbu__packedField184 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField184, out output),
-            __Nbu__Tag.__nbu__packedField185 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField185, out output),
-            __Nbu__Tag.__nbu__packedField186 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField186, out output),
-            __Nbu__Tag.__nbu__packedField187 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField187, out output),
-            __Nbu__Tag.__nbu__packedField188 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField188, out output),
-            __Nbu__Tag.__nbu__packedField189 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField189, out output),
-            __Nbu__Tag.__nbu__packedField190 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField190, out output),
-            __Nbu__Tag.__nbu__packedField191 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField191, out output),
-            __Nbu__Tag.__nbu__packedField192 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField192, out output),
-            __Nbu__Tag.__nbu__packedField193 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField193, out output),
-            __Nbu__Tag.__nbu__packedField194 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField194, out output),
-            __Nbu__Tag.__nbu__packedField195 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField195, out output),
-            __Nbu__Tag.__nbu__packedField196 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField196, out output),
-            __Nbu__Tag.__nbu__packedField197 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField197, out output),
-            __Nbu__Tag.__nbu__packedField198 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField198, out output),
-            __Nbu__Tag.__nbu__packedField199 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField199, out output),
-            __Nbu__Tag.__nbu__packedField200 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField200, out output),
-            __Nbu__Tag.__nbu__packedField201 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField201, out output),
-            __Nbu__Tag.__nbu__packedField202 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField202, out output),
-            __Nbu__Tag.__nbu__packedField203 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField203, out output),
-            __Nbu__Tag.__nbu__packedField204 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField204, out output),
-            __Nbu__Tag.__nbu__packedField205 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField205, out output),
-            __Nbu__Tag.__nbu__packedField206 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField206, out output),
-            __Nbu__Tag.__nbu__packedField207 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField207, out output),
-            __Nbu__Tag.__nbu__packedField208 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField208, out output),
-            __Nbu__Tag.__nbu__packedField209 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField209, out output),
-            __Nbu__Tag.__nbu__packedField210 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField210, out output),
-            __Nbu__Tag.__nbu__packedField211 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField211, out output),
-            __Nbu__Tag.__nbu__packedField212 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField212, out output),
-            __Nbu__Tag.__nbu__packedField213 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField213, out output),
-            __Nbu__Tag.__nbu__packedField214 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField214, out output),
-            __Nbu__Tag.__nbu__packedField215 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField215, out output),
-            __Nbu__Tag.__nbu__packedField216 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField216, out output),
-            __Nbu__Tag.__nbu__packedField217 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField217, out output),
-            __Nbu__Tag.__nbu__packedField218 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField218, out output),
-            __Nbu__Tag.__nbu__packedField219 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField219, out output),
-            __Nbu__Tag.__nbu__packedField220 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField220, out output),
-            __Nbu__Tag.__nbu__packedField221 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField221, out output),
-            __Nbu__Tag.__nbu__packedField222 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField222, out output),
-            __Nbu__Tag.__nbu__packedField223 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField223, out output),
-            __Nbu__Tag.__nbu__packedField224 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField224, out output),
-            __Nbu__Tag.__nbu__packedField225 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField225, out output),
-            __Nbu__Tag.__nbu__packedField226 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField226, out output),
-            __Nbu__Tag.__nbu__packedField227 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField227, out output),
-            __Nbu__Tag.__nbu__packedField228 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField228, out output),
-            __Nbu__Tag.__nbu__packedField229 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField229, out output),
-            __Nbu__Tag.__nbu__packedField230 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField230, out output),
-            __Nbu__Tag.__nbu__packedField231 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField231, out output),
-            __Nbu__Tag.__nbu__packedField232 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField232, out output),
-            __Nbu__Tag.__nbu__packedField233 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField233, out output),
-            __Nbu__Tag.__nbu__packedField234 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField234, out output),
-            __Nbu__Tag.__nbu__packedField235 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField235, out output),
-            __Nbu__Tag.__nbu__packedField236 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField236, out output),
-            __Nbu__Tag.__nbu__packedField237 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField237, out output),
-            __Nbu__Tag.__nbu__packedField238 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField238, out output),
-            __Nbu__Tag.__nbu__packedField239 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField239, out output),
-            __Nbu__Tag.__nbu__packedField240 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField240, out output),
-            __Nbu__Tag.__nbu__packedField241 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField241, out output),
-            __Nbu__Tag.__nbu__packedField242 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField242, out output),
-            __Nbu__Tag.__nbu__packedField243 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField243, out output),
-            __Nbu__Tag.__nbu__packedField244 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField244, out output),
-            __Nbu__Tag.__nbu__packedField245 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField245, out output),
-            __Nbu__Tag.__nbu__packedField246 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField246, out output),
-            __Nbu__Tag.__nbu__packedField247 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField247, out output),
-            __Nbu__Tag.__nbu__packedField248 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField248, out output),
-            __Nbu__Tag.__nbu__packedField249 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField249, out output),
-            __Nbu__Tag.__nbu__packedField250 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField250, out output),
-            __Nbu__Tag.__nbu__packedField251 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField251, out output),
-            __Nbu__Tag.__nbu__packedField252 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField252, out output),
-            __Nbu__Tag.__nbu__packedField253 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField253, out output),
-            __Nbu__Tag.__nbu__packedField254 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField254, out output),
-            __Nbu__Tag.__nbu__packedField255 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField255, out output),
-            __Nbu__Tag.__nbu__packedField256 => __Nbu__Converter.TryConvertValueType(__nbu__packedField.__nbu__packedField256, out output),
-            _ => false
-        };
-
-        return result;
+        value = default;
+        return false;
     }
 
     private enum __Nbu__Tag : ushort
     {
         __Uninitialized__ = 0,
-        __nbu__packedField1,
-        __nbu__packedField2,
-        __nbu__packedField3,
-        __nbu__packedField4,
-        __nbu__packedField5,
-        __nbu__packedField6,
-        __nbu__packedField7,
-        __nbu__packedField8,
-        __nbu__packedField9,
-        __nbu__packedField10,
-        __nbu__packedField11,
-        __nbu__packedField12,
-        __nbu__packedField13,
-        __nbu__packedField14,
-        __nbu__packedField15,
-        __nbu__packedField16,
-        __nbu__packedField17,
-        __nbu__packedField18,
-        __nbu__packedField19,
-        __nbu__packedField20,
-        __nbu__packedField21,
-        __nbu__packedField22,
-        __nbu__packedField23,
-        __nbu__packedField24,
-        __nbu__packedField25,
-        __nbu__packedField26,
-        __nbu__packedField27,
-        __nbu__packedField28,
-        __nbu__packedField29,
-        __nbu__packedField30,
-        __nbu__packedField31,
-        __nbu__packedField32,
-        __nbu__packedField33,
-        __nbu__packedField34,
-        __nbu__packedField35,
-        __nbu__packedField36,
-        __nbu__packedField37,
-        __nbu__packedField38,
-        __nbu__packedField39,
-        __nbu__packedField40,
-        __nbu__packedField41,
-        __nbu__packedField42,
-        __nbu__packedField43,
-        __nbu__packedField44,
-        __nbu__packedField45,
-        __nbu__packedField46,
-        __nbu__packedField47,
-        __nbu__packedField48,
-        __nbu__packedField49,
-        __nbu__packedField50,
-        __nbu__packedField51,
-        __nbu__packedField52,
-        __nbu__packedField53,
-        __nbu__packedField54,
-        __nbu__packedField55,
-        __nbu__packedField56,
-        __nbu__packedField57,
-        __nbu__packedField58,
-        __nbu__packedField59,
-        __nbu__packedField60,
-        __nbu__packedField61,
-        __nbu__packedField62,
-        __nbu__packedField63,
-        __nbu__packedField64,
-        __nbu__packedField65,
-        __nbu__packedField66,
-        __nbu__packedField67,
-        __nbu__packedField68,
-        __nbu__packedField69,
-        __nbu__packedField70,
-        __nbu__packedField71,
-        __nbu__packedField72,
-        __nbu__packedField73,
-        __nbu__packedField74,
-        __nbu__packedField75,
-        __nbu__packedField76,
-        __nbu__packedField77,
-        __nbu__packedField78,
-        __nbu__packedField79,
-        __nbu__packedField80,
-        __nbu__packedField81,
-        __nbu__packedField82,
-        __nbu__packedField83,
-        __nbu__packedField84,
-        __nbu__packedField85,
-        __nbu__packedField86,
-        __nbu__packedField87,
-        __nbu__packedField88,
-        __nbu__packedField89,
-        __nbu__packedField90,
-        __nbu__packedField91,
-        __nbu__packedField92,
-        __nbu__packedField93,
-        __nbu__packedField94,
-        __nbu__packedField95,
-        __nbu__packedField96,
-        __nbu__packedField97,
-        __nbu__packedField98,
-        __nbu__packedField99,
-        __nbu__packedField100,
-        __nbu__packedField101,
-        __nbu__packedField102,
-        __nbu__packedField103,
-        __nbu__packedField104,
-        __nbu__packedField105,
-        __nbu__packedField106,
-        __nbu__packedField107,
-        __nbu__packedField108,
-        __nbu__packedField109,
-        __nbu__packedField110,
-        __nbu__packedField111,
-        __nbu__packedField112,
-        __nbu__packedField113,
-        __nbu__packedField114,
-        __nbu__packedField115,
-        __nbu__packedField116,
-        __nbu__packedField117,
-        __nbu__packedField118,
-        __nbu__packedField119,
-        __nbu__packedField120,
-        __nbu__packedField121,
-        __nbu__packedField122,
-        __nbu__packedField123,
-        __nbu__packedField124,
-        __nbu__packedField125,
-        __nbu__packedField126,
-        __nbu__packedField127,
-        __nbu__packedField128,
-        __nbu__packedField129,
-        __nbu__packedField130,
-        __nbu__packedField131,
-        __nbu__packedField132,
-        __nbu__packedField133,
-        __nbu__packedField134,
-        __nbu__packedField135,
-        __nbu__packedField136,
-        __nbu__packedField137,
-        __nbu__packedField138,
-        __nbu__packedField139,
-        __nbu__packedField140,
-        __nbu__packedField141,
-        __nbu__packedField142,
-        __nbu__packedField143,
-        __nbu__packedField144,
-        __nbu__packedField145,
-        __nbu__packedField146,
-        __nbu__packedField147,
-        __nbu__packedField148,
-        __nbu__packedField149,
-        __nbu__packedField150,
-        __nbu__packedField151,
-        __nbu__packedField152,
-        __nbu__packedField153,
-        __nbu__packedField154,
-        __nbu__packedField155,
-        __nbu__packedField156,
-        __nbu__packedField157,
-        __nbu__packedField158,
-        __nbu__packedField159,
-        __nbu__packedField160,
-        __nbu__packedField161,
-        __nbu__packedField162,
-        __nbu__packedField163,
-        __nbu__packedField164,
-        __nbu__packedField165,
-        __nbu__packedField166,
-        __nbu__packedField167,
-        __nbu__packedField168,
-        __nbu__packedField169,
-        __nbu__packedField170,
-        __nbu__packedField171,
-        __nbu__packedField172,
-        __nbu__packedField173,
-        __nbu__packedField174,
-        __nbu__packedField175,
-        __nbu__packedField176,
-        __nbu__packedField177,
-        __nbu__packedField178,
-        __nbu__packedField179,
-        __nbu__packedField180,
-        __nbu__packedField181,
-        __nbu__packedField182,
-        __nbu__packedField183,
-        __nbu__packedField184,
-        __nbu__packedField185,
-        __nbu__packedField186,
-        __nbu__packedField187,
-        __nbu__packedField188,
-        __nbu__packedField189,
-        __nbu__packedField190,
-        __nbu__packedField191,
-        __nbu__packedField192,
-        __nbu__packedField193,
-        __nbu__packedField194,
-        __nbu__packedField195,
-        __nbu__packedField196,
-        __nbu__packedField197,
-        __nbu__packedField198,
-        __nbu__packedField199,
-        __nbu__packedField200,
-        __nbu__packedField201,
-        __nbu__packedField202,
-        __nbu__packedField203,
-        __nbu__packedField204,
-        __nbu__packedField205,
-        __nbu__packedField206,
-        __nbu__packedField207,
-        __nbu__packedField208,
-        __nbu__packedField209,
-        __nbu__packedField210,
-        __nbu__packedField211,
-        __nbu__packedField212,
-        __nbu__packedField213,
-        __nbu__packedField214,
-        __nbu__packedField215,
-        __nbu__packedField216,
-        __nbu__packedField217,
-        __nbu__packedField218,
-        __nbu__packedField219,
-        __nbu__packedField220,
-        __nbu__packedField221,
-        __nbu__packedField222,
-        __nbu__packedField223,
-        __nbu__packedField224,
-        __nbu__packedField225,
-        __nbu__packedField226,
-        __nbu__packedField227,
-        __nbu__packedField228,
-        __nbu__packedField229,
-        __nbu__packedField230,
-        __nbu__packedField231,
-        __nbu__packedField232,
-        __nbu__packedField233,
-        __nbu__packedField234,
-        __nbu__packedField235,
-        __nbu__packedField236,
-        __nbu__packedField237,
-        __nbu__packedField238,
-        __nbu__packedField239,
-        __nbu__packedField240,
-        __nbu__packedField241,
-        __nbu__packedField242,
-        __nbu__packedField243,
-        __nbu__packedField244,
-        __nbu__packedField245,
-        __nbu__packedField246,
-        __nbu__packedField247,
-        __nbu__packedField248,
-        __nbu__packedField249,
-        __nbu__packedField250,
-        __nbu__packedField251,
-        __nbu__packedField252,
-        __nbu__packedField253,
-        __nbu__packedField254,
-        __nbu__packedField255,
-        __nbu__packedField256,
-    }
-
-    [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-    [global::System.Runtime.InteropServices.StructLayout(global::System.Runtime.InteropServices.LayoutKind.Explicit)]
-    private readonly struct __Nbu__PackedStruct
-    {
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy1 __nbu__packedField1;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy2 __nbu__packedField2;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy3 __nbu__packedField3;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy4 __nbu__packedField4;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy5 __nbu__packedField5;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy6 __nbu__packedField6;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy7 __nbu__packedField7;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy8 __nbu__packedField8;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy9 __nbu__packedField9;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy10 __nbu__packedField10;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy11 __nbu__packedField11;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy12 __nbu__packedField12;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy13 __nbu__packedField13;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy14 __nbu__packedField14;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy15 __nbu__packedField15;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy16 __nbu__packedField16;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy17 __nbu__packedField17;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy18 __nbu__packedField18;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy19 __nbu__packedField19;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy20 __nbu__packedField20;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy21 __nbu__packedField21;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy22 __nbu__packedField22;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy23 __nbu__packedField23;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy24 __nbu__packedField24;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy25 __nbu__packedField25;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy26 __nbu__packedField26;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy27 __nbu__packedField27;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy28 __nbu__packedField28;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy29 __nbu__packedField29;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy30 __nbu__packedField30;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy31 __nbu__packedField31;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy32 __nbu__packedField32;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy33 __nbu__packedField33;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy34 __nbu__packedField34;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy35 __nbu__packedField35;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy36 __nbu__packedField36;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy37 __nbu__packedField37;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy38 __nbu__packedField38;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy39 __nbu__packedField39;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy40 __nbu__packedField40;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy41 __nbu__packedField41;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy42 __nbu__packedField42;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy43 __nbu__packedField43;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy44 __nbu__packedField44;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy45 __nbu__packedField45;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy46 __nbu__packedField46;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy47 __nbu__packedField47;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy48 __nbu__packedField48;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy49 __nbu__packedField49;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy50 __nbu__packedField50;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy51 __nbu__packedField51;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy52 __nbu__packedField52;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy53 __nbu__packedField53;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy54 __nbu__packedField54;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy55 __nbu__packedField55;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy56 __nbu__packedField56;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy57 __nbu__packedField57;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy58 __nbu__packedField58;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy59 __nbu__packedField59;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy60 __nbu__packedField60;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy61 __nbu__packedField61;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy62 __nbu__packedField62;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy63 __nbu__packedField63;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy64 __nbu__packedField64;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy65 __nbu__packedField65;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy66 __nbu__packedField66;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy67 __nbu__packedField67;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy68 __nbu__packedField68;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy69 __nbu__packedField69;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy70 __nbu__packedField70;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy71 __nbu__packedField71;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy72 __nbu__packedField72;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy73 __nbu__packedField73;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy74 __nbu__packedField74;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy75 __nbu__packedField75;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy76 __nbu__packedField76;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy77 __nbu__packedField77;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy78 __nbu__packedField78;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy79 __nbu__packedField79;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy80 __nbu__packedField80;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy81 __nbu__packedField81;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy82 __nbu__packedField82;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy83 __nbu__packedField83;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy84 __nbu__packedField84;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy85 __nbu__packedField85;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy86 __nbu__packedField86;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy87 __nbu__packedField87;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy88 __nbu__packedField88;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy89 __nbu__packedField89;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy90 __nbu__packedField90;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy91 __nbu__packedField91;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy92 __nbu__packedField92;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy93 __nbu__packedField93;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy94 __nbu__packedField94;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy95 __nbu__packedField95;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy96 __nbu__packedField96;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy97 __nbu__packedField97;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy98 __nbu__packedField98;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy99 __nbu__packedField99;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy100 __nbu__packedField100;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy101 __nbu__packedField101;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy102 __nbu__packedField102;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy103 __nbu__packedField103;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy104 __nbu__packedField104;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy105 __nbu__packedField105;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy106 __nbu__packedField106;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy107 __nbu__packedField107;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy108 __nbu__packedField108;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy109 __nbu__packedField109;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy110 __nbu__packedField110;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy111 __nbu__packedField111;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy112 __nbu__packedField112;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy113 __nbu__packedField113;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy114 __nbu__packedField114;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy115 __nbu__packedField115;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy116 __nbu__packedField116;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy117 __nbu__packedField117;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy118 __nbu__packedField118;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy119 __nbu__packedField119;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy120 __nbu__packedField120;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy121 __nbu__packedField121;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy122 __nbu__packedField122;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy123 __nbu__packedField123;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy124 __nbu__packedField124;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy125 __nbu__packedField125;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy126 __nbu__packedField126;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy127 __nbu__packedField127;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy128 __nbu__packedField128;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy129 __nbu__packedField129;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy130 __nbu__packedField130;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy131 __nbu__packedField131;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy132 __nbu__packedField132;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy133 __nbu__packedField133;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy134 __nbu__packedField134;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy135 __nbu__packedField135;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy136 __nbu__packedField136;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy137 __nbu__packedField137;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy138 __nbu__packedField138;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy139 __nbu__packedField139;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy140 __nbu__packedField140;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy141 __nbu__packedField141;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy142 __nbu__packedField142;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy143 __nbu__packedField143;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy144 __nbu__packedField144;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy145 __nbu__packedField145;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy146 __nbu__packedField146;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy147 __nbu__packedField147;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy148 __nbu__packedField148;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy149 __nbu__packedField149;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy150 __nbu__packedField150;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy151 __nbu__packedField151;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy152 __nbu__packedField152;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy153 __nbu__packedField153;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy154 __nbu__packedField154;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy155 __nbu__packedField155;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy156 __nbu__packedField156;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy157 __nbu__packedField157;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy158 __nbu__packedField158;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy159 __nbu__packedField159;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy160 __nbu__packedField160;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy161 __nbu__packedField161;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy162 __nbu__packedField162;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy163 __nbu__packedField163;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy164 __nbu__packedField164;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy165 __nbu__packedField165;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy166 __nbu__packedField166;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy167 __nbu__packedField167;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy168 __nbu__packedField168;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy169 __nbu__packedField169;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy170 __nbu__packedField170;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy171 __nbu__packedField171;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy172 __nbu__packedField172;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy173 __nbu__packedField173;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy174 __nbu__packedField174;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy175 __nbu__packedField175;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy176 __nbu__packedField176;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy177 __nbu__packedField177;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy178 __nbu__packedField178;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy179 __nbu__packedField179;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy180 __nbu__packedField180;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy181 __nbu__packedField181;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy182 __nbu__packedField182;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy183 __nbu__packedField183;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy184 __nbu__packedField184;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy185 __nbu__packedField185;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy186 __nbu__packedField186;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy187 __nbu__packedField187;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy188 __nbu__packedField188;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy189 __nbu__packedField189;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy190 __nbu__packedField190;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy191 __nbu__packedField191;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy192 __nbu__packedField192;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy193 __nbu__packedField193;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy194 __nbu__packedField194;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy195 __nbu__packedField195;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy196 __nbu__packedField196;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy197 __nbu__packedField197;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy198 __nbu__packedField198;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy199 __nbu__packedField199;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy200 __nbu__packedField200;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy201 __nbu__packedField201;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy202 __nbu__packedField202;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy203 __nbu__packedField203;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy204 __nbu__packedField204;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy205 __nbu__packedField205;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy206 __nbu__packedField206;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy207 __nbu__packedField207;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy208 __nbu__packedField208;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy209 __nbu__packedField209;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy210 __nbu__packedField210;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy211 __nbu__packedField211;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy212 __nbu__packedField212;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy213 __nbu__packedField213;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy214 __nbu__packedField214;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy215 __nbu__packedField215;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy216 __nbu__packedField216;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy217 __nbu__packedField217;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy218 __nbu__packedField218;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy219 __nbu__packedField219;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy220 __nbu__packedField220;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy221 __nbu__packedField221;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy222 __nbu__packedField222;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy223 __nbu__packedField223;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy224 __nbu__packedField224;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy225 __nbu__packedField225;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy226 __nbu__packedField226;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy227 __nbu__packedField227;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy228 __nbu__packedField228;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy229 __nbu__packedField229;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy230 __nbu__packedField230;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy231 __nbu__packedField231;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy232 __nbu__packedField232;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy233 __nbu__packedField233;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy234 __nbu__packedField234;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy235 __nbu__packedField235;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy236 __nbu__packedField236;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy237 __nbu__packedField237;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy238 __nbu__packedField238;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy239 __nbu__packedField239;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy240 __nbu__packedField240;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy241 __nbu__packedField241;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy242 __nbu__packedField242;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy243 __nbu__packedField243;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy244 __nbu__packedField244;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy245 __nbu__packedField245;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy246 __nbu__packedField246;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy247 __nbu__packedField247;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy248 __nbu__packedField248;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy249 __nbu__packedField249;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy250 __nbu__packedField250;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy251 __nbu__packedField251;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy252 __nbu__packedField252;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy253 __nbu__packedField253;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy254 __nbu__packedField254;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy255 __nbu__packedField255;
-        [global::System.Runtime.InteropServices.FieldOffset(0)] public readonly global::NonBoxingUnions.Tests.GeneratorTests.Dummy256 __nbu__packedField256;
-
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy1 value) => __nbu__packedField1 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy2 value) => __nbu__packedField2 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy3 value) => __nbu__packedField3 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy4 value) => __nbu__packedField4 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy5 value) => __nbu__packedField5 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy6 value) => __nbu__packedField6 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy7 value) => __nbu__packedField7 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy8 value) => __nbu__packedField8 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy9 value) => __nbu__packedField9 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy10 value) => __nbu__packedField10 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy11 value) => __nbu__packedField11 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy12 value) => __nbu__packedField12 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy13 value) => __nbu__packedField13 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy14 value) => __nbu__packedField14 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy15 value) => __nbu__packedField15 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy16 value) => __nbu__packedField16 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy17 value) => __nbu__packedField17 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy18 value) => __nbu__packedField18 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy19 value) => __nbu__packedField19 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy20 value) => __nbu__packedField20 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy21 value) => __nbu__packedField21 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy22 value) => __nbu__packedField22 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy23 value) => __nbu__packedField23 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy24 value) => __nbu__packedField24 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy25 value) => __nbu__packedField25 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy26 value) => __nbu__packedField26 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy27 value) => __nbu__packedField27 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy28 value) => __nbu__packedField28 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy29 value) => __nbu__packedField29 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy30 value) => __nbu__packedField30 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy31 value) => __nbu__packedField31 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy32 value) => __nbu__packedField32 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy33 value) => __nbu__packedField33 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy34 value) => __nbu__packedField34 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy35 value) => __nbu__packedField35 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy36 value) => __nbu__packedField36 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy37 value) => __nbu__packedField37 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy38 value) => __nbu__packedField38 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy39 value) => __nbu__packedField39 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy40 value) => __nbu__packedField40 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy41 value) => __nbu__packedField41 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy42 value) => __nbu__packedField42 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy43 value) => __nbu__packedField43 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy44 value) => __nbu__packedField44 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy45 value) => __nbu__packedField45 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy46 value) => __nbu__packedField46 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy47 value) => __nbu__packedField47 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy48 value) => __nbu__packedField48 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy49 value) => __nbu__packedField49 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy50 value) => __nbu__packedField50 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy51 value) => __nbu__packedField51 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy52 value) => __nbu__packedField52 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy53 value) => __nbu__packedField53 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy54 value) => __nbu__packedField54 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy55 value) => __nbu__packedField55 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy56 value) => __nbu__packedField56 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy57 value) => __nbu__packedField57 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy58 value) => __nbu__packedField58 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy59 value) => __nbu__packedField59 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy60 value) => __nbu__packedField60 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy61 value) => __nbu__packedField61 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy62 value) => __nbu__packedField62 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy63 value) => __nbu__packedField63 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy64 value) => __nbu__packedField64 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy65 value) => __nbu__packedField65 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy66 value) => __nbu__packedField66 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy67 value) => __nbu__packedField67 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy68 value) => __nbu__packedField68 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy69 value) => __nbu__packedField69 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy70 value) => __nbu__packedField70 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy71 value) => __nbu__packedField71 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy72 value) => __nbu__packedField72 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy73 value) => __nbu__packedField73 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy74 value) => __nbu__packedField74 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy75 value) => __nbu__packedField75 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy76 value) => __nbu__packedField76 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy77 value) => __nbu__packedField77 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy78 value) => __nbu__packedField78 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy79 value) => __nbu__packedField79 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy80 value) => __nbu__packedField80 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy81 value) => __nbu__packedField81 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy82 value) => __nbu__packedField82 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy83 value) => __nbu__packedField83 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy84 value) => __nbu__packedField84 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy85 value) => __nbu__packedField85 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy86 value) => __nbu__packedField86 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy87 value) => __nbu__packedField87 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy88 value) => __nbu__packedField88 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy89 value) => __nbu__packedField89 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy90 value) => __nbu__packedField90 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy91 value) => __nbu__packedField91 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy92 value) => __nbu__packedField92 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy93 value) => __nbu__packedField93 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy94 value) => __nbu__packedField94 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy95 value) => __nbu__packedField95 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy96 value) => __nbu__packedField96 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy97 value) => __nbu__packedField97 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy98 value) => __nbu__packedField98 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy99 value) => __nbu__packedField99 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy100 value) => __nbu__packedField100 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy101 value) => __nbu__packedField101 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy102 value) => __nbu__packedField102 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy103 value) => __nbu__packedField103 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy104 value) => __nbu__packedField104 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy105 value) => __nbu__packedField105 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy106 value) => __nbu__packedField106 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy107 value) => __nbu__packedField107 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy108 value) => __nbu__packedField108 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy109 value) => __nbu__packedField109 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy110 value) => __nbu__packedField110 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy111 value) => __nbu__packedField111 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy112 value) => __nbu__packedField112 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy113 value) => __nbu__packedField113 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy114 value) => __nbu__packedField114 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy115 value) => __nbu__packedField115 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy116 value) => __nbu__packedField116 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy117 value) => __nbu__packedField117 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy118 value) => __nbu__packedField118 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy119 value) => __nbu__packedField119 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy120 value) => __nbu__packedField120 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy121 value) => __nbu__packedField121 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy122 value) => __nbu__packedField122 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy123 value) => __nbu__packedField123 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy124 value) => __nbu__packedField124 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy125 value) => __nbu__packedField125 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy126 value) => __nbu__packedField126 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy127 value) => __nbu__packedField127 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy128 value) => __nbu__packedField128 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy129 value) => __nbu__packedField129 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy130 value) => __nbu__packedField130 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy131 value) => __nbu__packedField131 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy132 value) => __nbu__packedField132 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy133 value) => __nbu__packedField133 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy134 value) => __nbu__packedField134 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy135 value) => __nbu__packedField135 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy136 value) => __nbu__packedField136 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy137 value) => __nbu__packedField137 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy138 value) => __nbu__packedField138 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy139 value) => __nbu__packedField139 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy140 value) => __nbu__packedField140 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy141 value) => __nbu__packedField141 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy142 value) => __nbu__packedField142 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy143 value) => __nbu__packedField143 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy144 value) => __nbu__packedField144 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy145 value) => __nbu__packedField145 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy146 value) => __nbu__packedField146 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy147 value) => __nbu__packedField147 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy148 value) => __nbu__packedField148 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy149 value) => __nbu__packedField149 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy150 value) => __nbu__packedField150 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy151 value) => __nbu__packedField151 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy152 value) => __nbu__packedField152 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy153 value) => __nbu__packedField153 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy154 value) => __nbu__packedField154 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy155 value) => __nbu__packedField155 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy156 value) => __nbu__packedField156 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy157 value) => __nbu__packedField157 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy158 value) => __nbu__packedField158 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy159 value) => __nbu__packedField159 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy160 value) => __nbu__packedField160 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy161 value) => __nbu__packedField161 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy162 value) => __nbu__packedField162 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy163 value) => __nbu__packedField163 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy164 value) => __nbu__packedField164 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy165 value) => __nbu__packedField165 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy166 value) => __nbu__packedField166 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy167 value) => __nbu__packedField167 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy168 value) => __nbu__packedField168 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy169 value) => __nbu__packedField169 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy170 value) => __nbu__packedField170 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy171 value) => __nbu__packedField171 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy172 value) => __nbu__packedField172 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy173 value) => __nbu__packedField173 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy174 value) => __nbu__packedField174 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy175 value) => __nbu__packedField175 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy176 value) => __nbu__packedField176 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy177 value) => __nbu__packedField177 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy178 value) => __nbu__packedField178 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy179 value) => __nbu__packedField179 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy180 value) => __nbu__packedField180 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy181 value) => __nbu__packedField181 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy182 value) => __nbu__packedField182 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy183 value) => __nbu__packedField183 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy184 value) => __nbu__packedField184 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy185 value) => __nbu__packedField185 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy186 value) => __nbu__packedField186 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy187 value) => __nbu__packedField187 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy188 value) => __nbu__packedField188 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy189 value) => __nbu__packedField189 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy190 value) => __nbu__packedField190 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy191 value) => __nbu__packedField191 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy192 value) => __nbu__packedField192 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy193 value) => __nbu__packedField193 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy194 value) => __nbu__packedField194 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy195 value) => __nbu__packedField195 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy196 value) => __nbu__packedField196 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy197 value) => __nbu__packedField197 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy198 value) => __nbu__packedField198 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy199 value) => __nbu__packedField199 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy200 value) => __nbu__packedField200 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy201 value) => __nbu__packedField201 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy202 value) => __nbu__packedField202 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy203 value) => __nbu__packedField203 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy204 value) => __nbu__packedField204 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy205 value) => __nbu__packedField205 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy206 value) => __nbu__packedField206 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy207 value) => __nbu__packedField207 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy208 value) => __nbu__packedField208 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy209 value) => __nbu__packedField209 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy210 value) => __nbu__packedField210 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy211 value) => __nbu__packedField211 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy212 value) => __nbu__packedField212 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy213 value) => __nbu__packedField213 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy214 value) => __nbu__packedField214 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy215 value) => __nbu__packedField215 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy216 value) => __nbu__packedField216 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy217 value) => __nbu__packedField217 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy218 value) => __nbu__packedField218 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy219 value) => __nbu__packedField219 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy220 value) => __nbu__packedField220 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy221 value) => __nbu__packedField221 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy222 value) => __nbu__packedField222 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy223 value) => __nbu__packedField223 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy224 value) => __nbu__packedField224 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy225 value) => __nbu__packedField225 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy226 value) => __nbu__packedField226 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy227 value) => __nbu__packedField227 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy228 value) => __nbu__packedField228 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy229 value) => __nbu__packedField229 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy230 value) => __nbu__packedField230 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy231 value) => __nbu__packedField231 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy232 value) => __nbu__packedField232 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy233 value) => __nbu__packedField233 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy234 value) => __nbu__packedField234 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy235 value) => __nbu__packedField235 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy236 value) => __nbu__packedField236 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy237 value) => __nbu__packedField237 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy238 value) => __nbu__packedField238 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy239 value) => __nbu__packedField239 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy240 value) => __nbu__packedField240 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy241 value) => __nbu__packedField241 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy242 value) => __nbu__packedField242 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy243 value) => __nbu__packedField243 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy244 value) => __nbu__packedField244 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy245 value) => __nbu__packedField245 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy246 value) => __nbu__packedField246 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy247 value) => __nbu__packedField247 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy248 value) => __nbu__packedField248 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy249 value) => __nbu__packedField249 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy250 value) => __nbu__packedField250 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy251 value) => __nbu__packedField251 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy252 value) => __nbu__packedField252 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy253 value) => __nbu__packedField253 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy254 value) => __nbu__packedField254 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy255 value) => __nbu__packedField255 = value;
-        public __Nbu__PackedStruct(global::NonBoxingUnions.Tests.GeneratorTests.Dummy256 value) => __nbu__packedField256 = value;
+        __Nbu__tag_id1,
+        __Nbu__tag_id2,
+        __Nbu__tag_id3,
+        __Nbu__tag_id4,
+        __Nbu__tag_id5,
+        __Nbu__tag_id6,
+        __Nbu__tag_id7,
+        __Nbu__tag_id8,
+        __Nbu__tag_id9,
+        __Nbu__tag_id10,
+        __Nbu__tag_id11,
+        __Nbu__tag_id12,
+        __Nbu__tag_id13,
+        __Nbu__tag_id14,
+        __Nbu__tag_id15,
+        __Nbu__tag_id16,
+        __Nbu__tag_id17,
+        __Nbu__tag_id18,
+        __Nbu__tag_id19,
+        __Nbu__tag_id20,
+        __Nbu__tag_id21,
+        __Nbu__tag_id22,
+        __Nbu__tag_id23,
+        __Nbu__tag_id24,
+        __Nbu__tag_id25,
+        __Nbu__tag_id26,
+        __Nbu__tag_id27,
+        __Nbu__tag_id28,
+        __Nbu__tag_id29,
+        __Nbu__tag_id30,
+        __Nbu__tag_id31,
+        __Nbu__tag_id32,
+        __Nbu__tag_id33,
+        __Nbu__tag_id34,
+        __Nbu__tag_id35,
+        __Nbu__tag_id36,
+        __Nbu__tag_id37,
+        __Nbu__tag_id38,
+        __Nbu__tag_id39,
+        __Nbu__tag_id40,
+        __Nbu__tag_id41,
+        __Nbu__tag_id42,
+        __Nbu__tag_id43,
+        __Nbu__tag_id44,
+        __Nbu__tag_id45,
+        __Nbu__tag_id46,
+        __Nbu__tag_id47,
+        __Nbu__tag_id48,
+        __Nbu__tag_id49,
+        __Nbu__tag_id50,
+        __Nbu__tag_id51,
+        __Nbu__tag_id52,
+        __Nbu__tag_id53,
+        __Nbu__tag_id54,
+        __Nbu__tag_id55,
+        __Nbu__tag_id56,
+        __Nbu__tag_id57,
+        __Nbu__tag_id58,
+        __Nbu__tag_id59,
+        __Nbu__tag_id60,
+        __Nbu__tag_id61,
+        __Nbu__tag_id62,
+        __Nbu__tag_id63,
+        __Nbu__tag_id64,
+        __Nbu__tag_id65,
+        __Nbu__tag_id66,
+        __Nbu__tag_id67,
+        __Nbu__tag_id68,
+        __Nbu__tag_id69,
+        __Nbu__tag_id70,
+        __Nbu__tag_id71,
+        __Nbu__tag_id72,
+        __Nbu__tag_id73,
+        __Nbu__tag_id74,
+        __Nbu__tag_id75,
+        __Nbu__tag_id76,
+        __Nbu__tag_id77,
+        __Nbu__tag_id78,
+        __Nbu__tag_id79,
+        __Nbu__tag_id80,
+        __Nbu__tag_id81,
+        __Nbu__tag_id82,
+        __Nbu__tag_id83,
+        __Nbu__tag_id84,
+        __Nbu__tag_id85,
+        __Nbu__tag_id86,
+        __Nbu__tag_id87,
+        __Nbu__tag_id88,
+        __Nbu__tag_id89,
+        __Nbu__tag_id90,
+        __Nbu__tag_id91,
+        __Nbu__tag_id92,
+        __Nbu__tag_id93,
+        __Nbu__tag_id94,
+        __Nbu__tag_id95,
+        __Nbu__tag_id96,
+        __Nbu__tag_id97,
+        __Nbu__tag_id98,
+        __Nbu__tag_id99,
+        __Nbu__tag_id100,
+        __Nbu__tag_id101,
+        __Nbu__tag_id102,
+        __Nbu__tag_id103,
+        __Nbu__tag_id104,
+        __Nbu__tag_id105,
+        __Nbu__tag_id106,
+        __Nbu__tag_id107,
+        __Nbu__tag_id108,
+        __Nbu__tag_id109,
+        __Nbu__tag_id110,
+        __Nbu__tag_id111,
+        __Nbu__tag_id112,
+        __Nbu__tag_id113,
+        __Nbu__tag_id114,
+        __Nbu__tag_id115,
+        __Nbu__tag_id116,
+        __Nbu__tag_id117,
+        __Nbu__tag_id118,
+        __Nbu__tag_id119,
+        __Nbu__tag_id120,
+        __Nbu__tag_id121,
+        __Nbu__tag_id122,
+        __Nbu__tag_id123,
+        __Nbu__tag_id124,
+        __Nbu__tag_id125,
+        __Nbu__tag_id126,
+        __Nbu__tag_id127,
+        __Nbu__tag_id128,
+        __Nbu__tag_id129,
+        __Nbu__tag_id130,
+        __Nbu__tag_id131,
+        __Nbu__tag_id132,
+        __Nbu__tag_id133,
+        __Nbu__tag_id134,
+        __Nbu__tag_id135,
+        __Nbu__tag_id136,
+        __Nbu__tag_id137,
+        __Nbu__tag_id138,
+        __Nbu__tag_id139,
+        __Nbu__tag_id140,
+        __Nbu__tag_id141,
+        __Nbu__tag_id142,
+        __Nbu__tag_id143,
+        __Nbu__tag_id144,
+        __Nbu__tag_id145,
+        __Nbu__tag_id146,
+        __Nbu__tag_id147,
+        __Nbu__tag_id148,
+        __Nbu__tag_id149,
+        __Nbu__tag_id150,
+        __Nbu__tag_id151,
+        __Nbu__tag_id152,
+        __Nbu__tag_id153,
+        __Nbu__tag_id154,
+        __Nbu__tag_id155,
+        __Nbu__tag_id156,
+        __Nbu__tag_id157,
+        __Nbu__tag_id158,
+        __Nbu__tag_id159,
+        __Nbu__tag_id160,
+        __Nbu__tag_id161,
+        __Nbu__tag_id162,
+        __Nbu__tag_id163,
+        __Nbu__tag_id164,
+        __Nbu__tag_id165,
+        __Nbu__tag_id166,
+        __Nbu__tag_id167,
+        __Nbu__tag_id168,
+        __Nbu__tag_id169,
+        __Nbu__tag_id170,
+        __Nbu__tag_id171,
+        __Nbu__tag_id172,
+        __Nbu__tag_id173,
+        __Nbu__tag_id174,
+        __Nbu__tag_id175,
+        __Nbu__tag_id176,
+        __Nbu__tag_id177,
+        __Nbu__tag_id178,
+        __Nbu__tag_id179,
+        __Nbu__tag_id180,
+        __Nbu__tag_id181,
+        __Nbu__tag_id182,
+        __Nbu__tag_id183,
+        __Nbu__tag_id184,
+        __Nbu__tag_id185,
+        __Nbu__tag_id186,
+        __Nbu__tag_id187,
+        __Nbu__tag_id188,
+        __Nbu__tag_id189,
+        __Nbu__tag_id190,
+        __Nbu__tag_id191,
+        __Nbu__tag_id192,
+        __Nbu__tag_id193,
+        __Nbu__tag_id194,
+        __Nbu__tag_id195,
+        __Nbu__tag_id196,
+        __Nbu__tag_id197,
+        __Nbu__tag_id198,
+        __Nbu__tag_id199,
+        __Nbu__tag_id200,
+        __Nbu__tag_id201,
+        __Nbu__tag_id202,
+        __Nbu__tag_id203,
+        __Nbu__tag_id204,
+        __Nbu__tag_id205,
+        __Nbu__tag_id206,
+        __Nbu__tag_id207,
+        __Nbu__tag_id208,
+        __Nbu__tag_id209,
+        __Nbu__tag_id210,
+        __Nbu__tag_id211,
+        __Nbu__tag_id212,
+        __Nbu__tag_id213,
+        __Nbu__tag_id214,
+        __Nbu__tag_id215,
+        __Nbu__tag_id216,
+        __Nbu__tag_id217,
+        __Nbu__tag_id218,
+        __Nbu__tag_id219,
+        __Nbu__tag_id220,
+        __Nbu__tag_id221,
+        __Nbu__tag_id222,
+        __Nbu__tag_id223,
+        __Nbu__tag_id224,
+        __Nbu__tag_id225,
+        __Nbu__tag_id226,
+        __Nbu__tag_id227,
+        __Nbu__tag_id228,
+        __Nbu__tag_id229,
+        __Nbu__tag_id230,
+        __Nbu__tag_id231,
+        __Nbu__tag_id232,
+        __Nbu__tag_id233,
+        __Nbu__tag_id234,
+        __Nbu__tag_id235,
+        __Nbu__tag_id236,
+        __Nbu__tag_id237,
+        __Nbu__tag_id238,
+        __Nbu__tag_id239,
+        __Nbu__tag_id240,
+        __Nbu__tag_id241,
+        __Nbu__tag_id242,
+        __Nbu__tag_id243,
+        __Nbu__tag_id244,
+        __Nbu__tag_id245,
+        __Nbu__tag_id246,
+        __Nbu__tag_id247,
+        __Nbu__tag_id248,
+        __Nbu__tag_id249,
+        __Nbu__tag_id250,
+        __Nbu__tag_id251,
+        __Nbu__tag_id252,
+        __Nbu__tag_id253,
+        __Nbu__tag_id254,
+        __Nbu__tag_id255,
+        __Nbu__tag_id256
     }
 }
-
-[global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "3.0.0")]
-file static class __Nbu__Converter
-{
-    public static bool TryConvertValueType<TIn, TOut>(TIn value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output) =>
-        GenericConverter<TIn, TOut>.Convert(value, out output);
-    private static class GenericConverter<TIn, TOut>
-    {
-        private delegate bool ConvertHandler(TIn value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output);
-        private static readonly ConvertHandler Reader = CreateReader();
-        public static bool Convert(TIn value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out TOut? output) =>
-            Reader(value, out output);
-        private static ConvertHandler CreateReader()
-        {
-            if (typeof(TIn) == typeof(TOut))
-                return SameType;
-
-            if (!typeof(TOut).IsValueType)
-                return BoxedConversion;
-
-            if (global::System.Nullable.GetUnderlyingType(typeof(TIn)) == typeof(TOut))
-                return typeof(GenericConverter<TIn, TOut>)
-                    .GetMethod(nameof(UnwrapNullable), global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Static)!
-                    .MakeGenericMethod(typeof(TOut))
-                    .CreateDelegate<ConvertHandler>();
-
-            if (global::System.Nullable.GetUnderlyingType(typeof(TOut)) == typeof(TIn))
-                return typeof(GenericConverter<TIn, TOut>)
-                    .GetMethod(nameof(WrapNullable), global::System.Reflection.BindingFlags.NonPublic | global::System.Reflection.BindingFlags.Static)!
-                    .MakeGenericMethod(typeof(TIn))
-                    .CreateDelegate<ConvertHandler>();
-
-            return NoConversion;
-        }
-        private static bool UnwrapNullable<T>(T? value, out T output) where T : struct
-        {
-            if (value.HasValue)
-            {
-                output = value.Value;
-                return true;
-            }
-            output = default;
-            return false;
-        }
-        private static bool WrapNullable<T>(T value, out T? output) where T : struct
-        {
-            output = value;
-            return true;
-        }
-        private static bool BoxedConversion<T1, T2>(T1 value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T2? output)
-        {
-            if (value is T2 t)
-            {
-                output = t;
-                return true;
-            }
-
-            output = default;
-            return false;
-        }
-        private static bool NoConversion<T1, T2>(T1 _, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T2? output)
-        {
-            output = default;
-            return false;
-        }
-        private static bool SameType<T1, T2>(T1 value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T2? output)
-        {
-            output = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref value);
-            return output is not null;
-        }
-    }
-}
+#pragma warning restore CS8618
+#pragma warning restore CS1591
+#pragma warning restore CS0649
+#pragma warning restore CS0414
+#pragma warning restore CS0219
+#pragma warning restore CS0162
 #pragma warning restore CS0693
-#pragma warning restore IL2091
