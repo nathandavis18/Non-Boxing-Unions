@@ -4,7 +4,12 @@
 namespace NonBoxingUnions.Tests.GeneratorTests;
 
 #pragma warning disable CS0693
-#pragma warning disable IL2091
+#pragma warning disable CS0162
+#pragma warning disable CS0219
+#pragma warning disable CS0414
+#pragma warning disable CS0649
+#pragma warning disable CS1591
+#pragma warning disable CS8618
 [global::System.Runtime.CompilerServices.Union]
 [global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "3.0.1")]
 readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
@@ -114,7 +119,6 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
 [global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "3.0.1")]
 file static class __Nbu__Converter
 {
-
     [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
     internal static bool TryUnwrapNullable<T>(T? value, out T output) where T : struct
     {
@@ -131,27 +135,6 @@ file static class __Nbu__Converter
     internal static bool TryWrapNullable<T>(T value, out T? output) where T : struct
     {
         output = value;
-        return true;
-    }
-
-    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-    internal static bool TryUnwrapGenericNullable<T1, T2>(T1 value, out T2 output) where T2 : struct
-    {
-        T2? tmp = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2?>(ref value);
-        if (tmp.HasValue)
-        {
-            output = tmp.Value;
-            return true;
-        }
-        output = default;
-        return false;
-    }
-
-    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-    internal static bool TryWrapGenericNullable<T1, T2>(T1 value, out T2? output) where T2 : struct
-    {
-        T2 tmp = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref value);
-        output = tmp;
         return true;
     }
 
@@ -181,35 +164,11 @@ file static class __Nbu__Converter
         output = default;
         return false;
     }
-
-    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-    private static bool GenericToStructWrapper<T1, T2>(T1 value, out T2 output) where T1 : struct
-    {
-        T1? tmp = value;
-        output = global::System.Runtime.CompilerServices.Unsafe.As<T1?, T2>(ref tmp);
-        return true;
-    }
-
-    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-    private static bool GenericToStructUnwrapper<T1, T2>(T1? value, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T2? output) where T1 : struct
-    {
-        if (value.HasValue)
-        {
-            T1 tmp = value.Value;
-            output = global::System.Runtime.CompilerServices.Unsafe.As<T1, T2>(ref tmp)!;
-            return true;
-        }
-
-        output = default;
-        return false;
-    }
-
-    [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]
-    private static bool NoConversion<T1, T2>(T1 _, [global::System.Diagnostics.CodeAnalysis.NotNullWhen(true)] out T2? output)
-    {
-        output = default;
-        return false;
-    }
 }
+#pragma warning restore CS8618
+#pragma warning restore CS1591
+#pragma warning restore CS0649
+#pragma warning restore CS0414
+#pragma warning restore CS0219
+#pragma warning restore CS0162
 #pragma warning restore CS0693
-#pragma warning restore IL2091

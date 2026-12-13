@@ -76,8 +76,7 @@ internal static class Helpers
 			Location? location = null;
 			if (parameter.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() is ParameterSyntax paramSyntax)
 				location = paramSyntax.Type?.GetLocation();
-			if (location is null)
-				location = parameter.Locations.FirstOrDefault();
+			location ??= parameter.Locations.FirstOrDefault();
 
 			userFieldsInfo.Add((parameter.Type, new UserDefinedConstructor(
 				parameter.ToDisplayString(EscapedNameOnlyFormat),
@@ -240,7 +239,7 @@ internal static class Helpers
 				return [];
 
 			// Exclude property assignments like `SomeProp = typeof(...)`
-			ImmutableArray<AttributeArgumentSyntax> ctorArgs = argList.Arguments.Where(a => a.NameEquals is null).ToImmutableArray();
+			ImmutableArray<AttributeArgumentSyntax> ctorArgs = [.. argList.Arguments.Where(a => a.NameEquals is null)];
 			if (ctorArgs.Length == 0)
 				return [];
 

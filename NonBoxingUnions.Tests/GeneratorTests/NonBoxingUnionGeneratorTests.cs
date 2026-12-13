@@ -59,6 +59,7 @@ internal class NonBoxingUnionGeneratorTests
 			    public partial MyUnion(T2? other);
 			    public partial MyUnion(in System.Collections.Generic.List<T4>? listVal);
 			    public partial MyUnion(T5 t5);
+			    public partial MyUnion(T3[] @struct);
 			}
 			""";
 

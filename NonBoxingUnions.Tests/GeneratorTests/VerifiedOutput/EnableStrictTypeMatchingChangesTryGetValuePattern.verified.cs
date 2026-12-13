@@ -4,7 +4,12 @@
 namespace NonBoxingUnions.Tests.GeneratorTests;
 
 #pragma warning disable CS0693
-#pragma warning disable IL2091
+#pragma warning disable CS0162
+#pragma warning disable CS0219
+#pragma warning disable CS0414
+#pragma warning disable CS0649
+#pragma warning disable CS1591
+#pragma warning disable CS8618
 [global::System.Runtime.CompilerServices.Union]
 [global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "3.0.1")]
 readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
@@ -122,5 +127,10 @@ readonly partial struct MyUnion : global::System.Runtime.CompilerServices.IUnion
         __Nbu__tag_id5
     }
 }
+#pragma warning restore CS8618
+#pragma warning restore CS1591
+#pragma warning restore CS0649
+#pragma warning restore CS0414
+#pragma warning restore CS0219
+#pragma warning restore CS0162
 #pragma warning restore CS0693
-#pragma warning restore IL2091
