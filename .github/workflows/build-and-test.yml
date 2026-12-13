@@ -2,9 +2,9 @@ name: Build and Test
 
 on:
   push:
-    branches: [ main, release ]
+    branches: [ main, develop, release/* ]
   pull_request:
-    branches: [ main, release ]
+    branches: [ main, develop, release/* ]
 
 jobs:
   build:
@@ -29,11 +29,11 @@ jobs:
         run: dotnet test -c Release --no-build
 
       - name: Pack NuGet Package
-        if: success() && github.event_name == 'push' && github.ref_name == 'release'
+        if: success() && github.event_name == 'push' && startsWith(github.ref_name, 'release/')
         run: dotnet pack NonBoxingUnions.Package/NonBoxingUnions.Package.csproj -c Release --no-build --output ./artifacts
 
       - name: Upload NuGet Packages
-        if: success() && github.event_name == 'push' && github.ref_name == 'release'
+        if: success() && github.event_name == 'push' && startsWith(github.ref_name, 'release/')
         uses: actions/upload-artifact@v4
         with:
           name: nuget-packages
