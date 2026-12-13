@@ -181,8 +181,8 @@ internal static class Helpers
 			return true;
 		if (symbol is IArrayTypeSymbol array)
 			return IsTypeFileLocal(array.ElementType);
-		if (symbol.ContainingType is ITypeSymbol containing)
-			return IsTypeFileLocal(containing);
+		if (symbol.ContainingType is ITypeSymbol containing && IsTypeFileLocal(containing))
+			return true;
 		if (symbol is INamedTypeSymbol named)
 		{
 			foreach (ITypeSymbol inner in named.TypeArguments)
