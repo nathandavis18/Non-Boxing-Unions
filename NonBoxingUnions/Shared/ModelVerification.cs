@@ -156,7 +156,7 @@ internal static class ModelVerification
         return diagnostics.Count == 0;
     }
 
-    internal static bool HasConstructorDiagnositcData(TypeModel source, IEnumerable<IMethodSymbol> ctors, ref IReadOnlyList<DiagnosticData> diagnostics)
+    internal static bool HasConstructorDiagnositcData(TypeModel source, IEnumerable<IMethodSymbol> ctors, Compilation compilation, ref IReadOnlyList<DiagnosticData> diagnostics)
     {
         List<DiagnosticData> tmpDiagnostics = [.. diagnostics];
 
@@ -180,7 +180,7 @@ internal static class ModelVerification
                     ctor.Locations.FirstOrDefault() ?? Location.None,
                     MessageFormatArguments: source.Name));
 
-            if (ctor.Parameters.Length == 1 && !Helpers.ContainsOpenTypeParameter(ctor.Parameters[0].Type))
+            if (ctor.Parameters.Length == 1 && !(Helpers.ContainsOpenTypeParameter(ctor.Parameters[0].Type) || ctor.Parameters[0].Type.Equals(compilation.DynamicType, SymbolEqualityComparer.Default)))
                 tmpDiagnostics.Add(new DiagnosticData(
                     NonBoxingUnionDiagnostics.UserDefinedCtorShouldOnlyContainGenericType,
                     ctor.Locations.FirstOrDefault() ?? Location.None));

@@ -20,20 +20,20 @@ internal class NonBoxingUnionGeneratorTests
     {
         const string source =
             """
-			namespace NonBoxingUnions.Tests.GeneratorTests;
+            namespace NonBoxingUnions.Tests.GeneratorTests;
 
-			#pragma warning disable CS0649
-			struct Dummy
-			{
-			    public string Field1 = "";
+            #pragma warning disable CS0649
+            struct Dummy
+            {
+                public string Field1 = "";
 
-			    public Dummy() {}
-			}
-			#pragma warning restore CS0649
+                public Dummy() {}
+            }
+            #pragma warning restore CS0649
 
-			[NonBoxingUnion<int?, string, double, decimal, Dummy, System.IComparable, System.IFormattable>]
-			partial struct MyUnion;
-			""";
+            [NonBoxingUnion<int?, string, double, decimal, Dummy, System.IComparable, System.IFormattable>]
+            partial struct MyUnion;
+            """;
 
 
         await VerifyGenerator(source, "MyUnion");
@@ -44,24 +44,24 @@ internal class NonBoxingUnionGeneratorTests
     {
         const string source =
             """
-			namespace NonBoxingUnions.Tests.GeneratorTests;
+            namespace NonBoxingUnions.Tests.GeneratorTests;
 
-			[NonBoxingUnion<int, string, double>]
-			partial struct MyUnion<T1, T2, T3, T4, T5>
-				where T1 : struct
-				where T2 : class
-				where T3 : unmanaged
-			{
-			    public partial MyUnion(T1 someStruct);
-			    public partial MyUnion(T1? nullableStruct);
-			    public partial MyUnion(T3 test);
-			    public partial MyUnion(in T4? value);
-			    public partial MyUnion(T2? other);
-			    public partial MyUnion(in System.Collections.Generic.List<T4>? listVal);
-			    public partial MyUnion(T5 t5);
-			    public partial MyUnion(T3[] @struct);
-			}
-			""";
+            [NonBoxingUnion<int, string, double>]
+            partial struct MyUnion<T1, T2, T3, T4, T5>
+                where T1 : struct
+                where T2 : class
+                where T3 : unmanaged
+            {
+                public partial MyUnion(T1 someStruct);
+                public partial MyUnion(T1? nullableStruct);
+                public partial MyUnion(T3 test);
+                public partial MyUnion(in T4? value);
+                public partial MyUnion(T2? other);
+                public partial MyUnion(in System.Collections.Generic.List<T4>? listVal);
+                public partial MyUnion(T5 t5);
+                public partial MyUnion(T3[] @struct);
+            }
+            """;
 
         await VerifyGenerator(source, "MyUnion{T1, T2, T3, T4, T5}");
     }
@@ -71,11 +71,11 @@ internal class NonBoxingUnionGeneratorTests
     {
         const string source =
             $"""
-			namespace NonBoxingUnions.Tests.GeneratorTests;
+            namespace NonBoxingUnions.Tests.GeneratorTests;
 
-			[NonBoxingUnion<int, string, double>({Constants.EnableStructPacking} = true)]
-			partial struct MyUnion;
-			""";
+            [NonBoxingUnion<int, string, double>({Constants.EnableStructPacking} = true)]
+            partial struct MyUnion;
+            """;
 
         await VerifyGenerator(source, "MyUnion");
     }
@@ -85,11 +85,11 @@ internal class NonBoxingUnionGeneratorTests
     {
         const string source =
             $"""
-			namespace NonBoxingUnions.Tests.GeneratorTests;
+            namespace NonBoxingUnions.Tests.GeneratorTests;
 
-			[NonBoxingUnion<int, string, double, System.IComparable, System.IFormattable>({Constants.EnableStrictTypeCheck} = true)]
-			partial struct MyUnion;
-			""";
+            [NonBoxingUnion<int, string, double, System.IComparable, System.IFormattable>({Constants.EnableStrictTypeCheck} = true)]
+            partial struct MyUnion;
+            """;
 
         await VerifyGenerator(source, "MyUnion");
     }
@@ -101,13 +101,13 @@ internal class NonBoxingUnionGeneratorTests
         string typeParams = string.Join(", ", Enumerable.Range(1, 256).Select(i => $"typeof(Dummy{i})"));
         string source =
             $"""
-			namespace NonBoxingUnions.Tests.GeneratorTests;
+            namespace NonBoxingUnions.Tests.GeneratorTests;
 
-			[NonBoxingUnion({typeParams}, {Constants.EnableStrictTypeCheck} = true)]
-			public partial struct MyUnion;
-			
-			{dummyStructs}
-			""";
+            [NonBoxingUnion({typeParams}, {Constants.EnableStrictTypeCheck} = true)]
+            public partial struct MyUnion;
+            
+            {dummyStructs}
+            """;
 
         await VerifyGenerator(source, "MyUnion");
     }
@@ -117,11 +117,11 @@ internal class NonBoxingUnionGeneratorTests
     {
         const string source =
             """
-			namespace NonBoxingUnions.Tests.GeneratorTests;
+            namespace NonBoxingUnions.Tests.GeneratorTests;
 
-			[NonBoxingUnion<int, string, double>]
-			public partial struct MyUnion;
-			""";
+            [NonBoxingUnion<int, string, double>]
+            public partial struct MyUnion;
+            """;
 
         SyntaxTree syntaxTree = CSharpSyntaxTree.ParseText(source);
         var references = AppDomain.CurrentDomain.GetAssemblies()

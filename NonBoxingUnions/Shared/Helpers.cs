@@ -20,7 +20,7 @@ internal static class Helpers
         typeQualificationStyle: SymbolDisplayTypeQualificationStyle.NameAndContainingTypesAndNamespaces,
         genericsOptions: SymbolDisplayGenericsOptions.None);
 
-    internal static TypeModel GetTypeModelForUnion(AttributeData attribute, INamedTypeSymbol typeSymbol, Compilation? compilation, bool enableStructPacking, bool enableStrictValueTypeMatching)
+    internal static TypeModel GetTypeModelForUnion(AttributeData attribute, INamedTypeSymbol typeSymbol, Compilation compilation, bool enableStructPacking, bool enableStrictValueTypeMatching)
     {
         (ITypeSymbol?, Location)[] types = [.. GetTypesFromAttributeData(attribute)];
 
@@ -29,10 +29,23 @@ internal static class Helpers
 
         foreach ((ITypeSymbol? type, Location location) in types)
         {
-            if (type is not null && !seen.Add(type))
-                duplicateTypes.Add(new DuplicateType(
-                    type.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
-                    new EquatableLocation(location)));
+            if (type is not null)
+            {
+                if (seen.Add(type))
+                {
+                    if (type.Equals(compilation.ObjectType, SymbolEqualityComparer.Default))
+                        seen.Add(compilation.DynamicType);
+                    else if (type.Equals(compilation.DynamicType, SymbolEqualityComparer.Default))
+                        seen.Add(compilation.ObjectType);
+                }
+                else
+                {
+                    duplicateTypes.Add(new DuplicateType(
+                        type.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
+                        new EquatableLocation(location)));
+                }
+
+            }
         }
 
         string? typeNamespace = typeSymbol.ContainingNamespace.IsGlobalNamespace
@@ -66,15 +79,24 @@ internal static class Helpers
                 continue;
 
             IParameterSymbol parameter = constructor.Parameters[0];
-            if (!seen.Add(parameter.Type))
-                duplicateTypes.Add(new DuplicateType(
-                    parameter.Type.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
-                    new EquatableLocation(constructor.Locations.FirstOrDefault(l => l.IsInSource) ?? Location.None)));
-
             Location? location = null;
             if (parameter.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() is ParameterSyntax paramSyntax)
                 location = paramSyntax.Type?.GetLocation();
             location ??= parameter.Locations.FirstOrDefault();
+
+            if (seen.Add(parameter.Type))
+            {
+                if (parameter.Type.Equals(compilation.ObjectType, SymbolEqualityComparer.Default))
+                    seen.Add(compilation.DynamicType);
+                else if (parameter.Type.Equals(compilation.DynamicType, SymbolEqualityComparer.Default))
+                    seen.Add(compilation.ObjectType);
+            }
+            else
+            {
+                duplicateTypes.Add(new DuplicateType(
+                    parameter.Type.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
+                    new EquatableLocation(location ?? Location.None)));
+            }
 
             userFieldsInfo.Add((parameter.Type, new UserDefinedConstructor(
                 parameter.ToDisplayString(EscapedNameOnlyFormat),
@@ -193,7 +215,7 @@ internal static class Helpers
         return false;
     }
 
-    private static FieldInfo GetFieldInfo(ITypeSymbol? typeSymbol, Compilation? compilation, UserDefinedConstructor? userDefined, Location location, bool enableStructPacking, HashSet<string> existingNames, ref int fieldCount, ref int enumCount, bool extractNullable = true)
+    private static FieldInfo GetFieldInfo(ITypeSymbol? typeSymbol, Compilation compilation, UserDefinedConstructor? userDefined, Location location, bool enableStructPacking, HashSet<string> existingNames, ref int fieldCount, ref int enumCount, bool extractNullable = true)
     {
         TypeInfo typeInfo = GetTypeInfo(typeSymbol, userDefined, enableStructPacking, location);
         bool canTypeBeNull = CanTypeBeNull(typeSymbol);
@@ -203,24 +225,21 @@ internal static class Helpers
             : null);
 
         List<TypeInfo> assignableTo = [];
-        if (compilation is not null)
+        if (extractNullable && typeInfo.Type.HasValueTypeConstraint && typeSymbol?.OriginalDefinition is { SpecialType: not SpecialType.System_Nullable_T })
         {
-            if (extractNullable && typeInfo.Type.HasValueTypeConstraint && typeSymbol?.OriginalDefinition is { SpecialType: not SpecialType.System_Nullable_T })
-            {
-                INamedTypeSymbol nullableDef = compilation.GetSpecialType(SpecialType.System_Nullable_T);
-                assignableTo.Add(GetTypeInfo(nullableDef.Construct(typeSymbol), null, enableStructPacking, Location.None));
-            }
-            else if (typeSymbol?.OriginalDefinition.SpecialType is SpecialType.System_Nullable_T)
-            {
-                ITypeSymbol underlyingType = ((INamedTypeSymbol)typeSymbol).TypeArguments[0];
-                int tmp = 0;
-                assignableTo.AddRange(GetFieldInfo(underlyingType, compilation, null, Location.None, enableStructPacking, existingNames, ref tmp, ref tmp, false).AssignableTo);
-            }
-            foreach (ITypeSymbol @interface in typeSymbol?.AllInterfaces ?? [])
-                assignableTo.Add(GetTypeInfo(@interface, null, enableStructPacking, Location.None));
-            for (ITypeSymbol? current = typeSymbol?.BaseType; current is not null; current = current.BaseType)
-                assignableTo.Add(GetTypeInfo(current, null, enableStructPacking, Location.None));
+            INamedTypeSymbol nullableDef = compilation.GetSpecialType(SpecialType.System_Nullable_T);
+            assignableTo.Add(GetTypeInfo(nullableDef.Construct(typeSymbol), null, enableStructPacking, Location.None));
         }
+        else if (typeSymbol?.OriginalDefinition.SpecialType is SpecialType.System_Nullable_T)
+        {
+            ITypeSymbol underlyingType = ((INamedTypeSymbol)typeSymbol).TypeArguments[0];
+            int tmp = 0;
+            assignableTo.AddRange(GetFieldInfo(underlyingType, compilation, null, Location.None, enableStructPacking, existingNames, ref tmp, ref tmp, false).AssignableTo);
+        }
+        foreach (ITypeSymbol @interface in typeSymbol?.AllInterfaces ?? [])
+            assignableTo.Add(GetTypeInfo(@interface, null, enableStructPacking, Location.None));
+        for (ITypeSymbol? current = typeSymbol?.BaseType; current is not null; current = current.BaseType)
+            assignableTo.Add(GetTypeInfo(current, null, enableStructPacking, Location.None));
 
         return new FieldInfo(
             typeInfo.Type.IsReference ? Constants.RefTypeFieldIdentifier : GenerateFieldName(existingNames, typeInfo.Type, ref fieldCount),

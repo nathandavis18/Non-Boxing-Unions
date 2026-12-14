@@ -15,11 +15,11 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int, double, float, string, {|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:int|}>]
-			public partial struct MyUnion;
-			""";
+            [NonBoxingUnion<int, double, float, string, {|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:int|}>]
+            public partial struct MyUnion;
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -29,11 +29,11 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion(typeof(int), typeof(double), typeof(float), {|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:typeof(double)|})]
-			public partial struct MyUnion;
-			""";
+            [NonBoxingUnion(typeof(int), typeof(double), typeof(float), {|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:typeof(double)|})]
+            public partial struct MyUnion;
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -43,11 +43,11 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion]
-			public partial struct {|{{NonBoxingUnionDiagnostics.UnionMustDeclareTypeRule.Id}}:MyUnion|};
-			""";
+            [NonBoxingUnion]
+            public partial struct {|{{NonBoxingUnionDiagnostics.UnionMustDeclareTypeRule.Id}}:MyUnion|};
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -57,11 +57,11 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int, char>]
-			public struct {|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:MyUnion|};
-			""";
+            [NonBoxingUnion<int, char>]
+            public struct {|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:MyUnion|};
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -71,17 +71,17 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			class {|{{NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid.Id}}:OuterDummy|}
-			{
-			    class {|{{NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid.Id}}:InnerDummy|}
-			    {
-			        [NonBoxingUnion<int, char>]
-			        public partial struct MyUnion;
-			    }
-			}
-			""";
+            class {|{{NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid.Id}}:OuterDummy|}
+            {
+                class {|{{NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid.Id}}:InnerDummy|}
+                {
+                    [NonBoxingUnion<int, char>]
+                    public partial struct MyUnion;
+                }
+            }
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -91,11 +91,11 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int, char>({|{{NonBoxingUnionDiagnostics.RedundantDefaultRule.Id}}:{{Constants.EnableStructPacking}} = false|})]
-			public partial struct MyUnion;
-			""";
+            [NonBoxingUnion<int, char>({|{{NonBoxingUnionDiagnostics.RedundantDefaultRule.Id}}:{{Constants.EnableStructPacking}} = false|})]
+            public partial struct MyUnion;
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -105,14 +105,14 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int, char>]
-			public partial struct MyUnion
-			{
-			    public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorShouldOnlyContainGenericType.Id}}:MyUnion|}(double value);
-			}
-			""";
+            [NonBoxingUnion<int, char>]
+            public partial struct MyUnion
+            {
+                public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorShouldOnlyContainGenericType.Id}}:MyUnion|}(double value);
+            }
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -122,14 +122,14 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int, char>]
-			public partial struct MyUnion<T> where T : struct
-			{
-			    public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustOnlyAcceptSingleArgument.Id}}:MyUnion|}(T value, T? otherValue);
-			}
-			""";
+            [NonBoxingUnion<int, char>]
+            public partial struct MyUnion<T> where T : struct
+            {
+                public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustOnlyAcceptSingleArgument.Id}}:MyUnion|}(T value, T? otherValue);
+            }
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -139,16 +139,16 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int, char>]
-			public partial struct MyUnion<T, T2> where T : struct
-			{
-			    private partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic.Id}}:MyUnion|}(T value);
-			    private protected partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic.Id}}:MyUnion|}(T? value);
-				partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic.Id}}:MyUnion|}(in T2 value);
-			}
-			""";
+            [NonBoxingUnion<int, char>]
+            public partial struct MyUnion<T, T2> where T : struct
+            {
+                private partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic.Id}}:MyUnion|}(T value);
+                private protected partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic.Id}}:MyUnion|}(T? value);
+                partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic.Id}}:MyUnion|}(in T2 value);
+            }
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -158,14 +158,14 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int, char>]
-			public partial struct MyUnion<T> where T : struct
-			{
-			    public {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePartial.Id}}:MyUnion|}(T value);
-			}
-			""";
+            [NonBoxingUnion<int, char>]
+            public partial struct MyUnion<T> where T : struct
+            {
+                public {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePartial.Id}}:MyUnion|}(T value);
+            }
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -175,11 +175,11 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int, char>]
-			public partial record struct {|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:MyUnion|};
-			""";
+            [NonBoxingUnion<int, char>]
+            public partial record struct {|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:MyUnion|};
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -189,11 +189,11 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int, char>]
-			public partial ref struct {|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:MyUnion|};
-			""";
+            [NonBoxingUnion<int, char>]
+            public partial ref struct {|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:MyUnion|};
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -203,11 +203,11 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int, char>]
-			file partial struct {|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:MyUnion|};
-			""";
+            [NonBoxingUnion<int, char>]
+            file partial struct {|{{NonBoxingUnionDiagnostics.UnionDeclarationIsInvalid.Id}}:MyUnion|};
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -217,17 +217,17 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
-			
-			file partial class {|{{NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid.Id}}:OuterDummy|}
-			{
-			    file partial class {|{{NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid.Id}}:InnerDummy|}
-			    {
-			        [NonBoxingUnion<int, char>]
-			        public partial struct MyUnion;
-			    }
-			}
-			""";
+            namespace NonBoxingUnions.Tests;
+            
+            file partial class {|{{NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid.Id}}:OuterDummy|}
+            {
+                file partial class {|{{NonBoxingUnionDiagnostics.EnclosingTypeIsInvalid.Id}}:InnerDummy|}
+                {
+                    [NonBoxingUnion<int, char>]
+                    public partial struct MyUnion;
+                }
+            }
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -237,16 +237,16 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int, char>]
-			public partial struct MyUnion<T1, T2, T3>
-			{
-			    public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn.Id}}:MyUnion|}(ref T1 value);
-			    public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn.Id}}:MyUnion|}(ref readonly T2 value);
-			    public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn.Id}}:MyUnion|}(out T3 value);
-			}
-			""";
+            [NonBoxingUnion<int, char>]
+            public partial struct MyUnion<T1, T2, T3>
+            {
+                public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn.Id}}:MyUnion|}(ref T1 value);
+                public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn.Id}}:MyUnion|}(ref readonly T2 value);
+                public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn.Id}}:MyUnion|}(out T3 value);
+            }
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -256,12 +256,12 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int>]
-			[NonBoxingUnion<int, char>]
-			public partial struct {|{{NonBoxingUnionDiagnostics.MultipleAttributesNotAllowed.Id}}:MyUnion|};
-			""";
+            [NonBoxingUnion<int>]
+            [NonBoxingUnion<int, char>]
+            public partial struct {|{{NonBoxingUnionDiagnostics.MultipleAttributesNotAllowed.Id}}:MyUnion|};
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -271,14 +271,14 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[{|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:NonBoxingUnion(null)|}]
-			public partial struct MyUnion;
+            [{|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:NonBoxingUnion(null)|}]
+            public partial struct MyUnion;
 
-			[NonBoxingUnion(typeof(int), {|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:null|})]
-			public partial struct MyUnion2;
-			""";
+            [NonBoxingUnion(typeof(int), {|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:null|})]
+            public partial struct MyUnion2;
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -288,11 +288,11 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(System.Span<int>)|})]
-			public partial struct MyUnion;
-			""";
+            [NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(System.Span<int>)|})]
+            public partial struct MyUnion;
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -302,14 +302,14 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion<int>]
-			public partial struct MyUnion<T> where T : allows ref struct
-			{
-			    public partial MyUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:T|} value);
-			};
-			""";
+            [NonBoxingUnion<int>]
+            public partial struct MyUnion<T> where T : allows ref struct
+            {
+                public partial MyUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:T|} value);
+            };
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -319,11 +319,11 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(System.Collections.Generic.List<>)|})]
-			public partial struct MyUnion;
-			""";
+            [NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(System.Collections.Generic.List<>)|})]
+            public partial struct MyUnion;
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -333,11 +333,11 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(void)|})]
-			public partial struct MyUnion;
-			""";
+            [NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(void)|})]
+            public partial struct MyUnion;
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -347,14 +347,14 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion(typeof(int))]
-			public partial struct MyUnion<T>
-			{
-			    public partial MyUnion(scoped in {|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:T|} value);
-			}
-			""";
+            [NonBoxingUnion(typeof(int))]
+            public partial struct MyUnion<T>
+            {
+                public partial MyUnion(scoped in {|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:T|} value);
+            }
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -364,16 +364,16 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(Something)|})]
-			public partial struct MyUnion;
+            [NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(Something)|})]
+            public partial struct MyUnion;
 
-			[NonBoxingUnion<{|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:Something|}>]
-			public partial struct MyUnion2;
+            [NonBoxingUnion<{|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:Something|}>]
+            public partial struct MyUnion2;
 
-			file struct Something;
-			""";
+            file struct Something;
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -383,11 +383,11 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(int*)|})]
-			public partial struct MyUnion;
-			""";
+            [NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(int*)|})]
+            public partial struct MyUnion;
+            """;
 
         await VerifyAnalyzer(testCode);
     }
@@ -397,13 +397,32 @@ public class NonBoxingUnionAnalyzerTests
     {
         string testCode =
             $$"""
-			namespace NonBoxingUnions.Tests;
+            namespace NonBoxingUnions.Tests;
 
-			[NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(Something)|})]
-			public partial struct MyUnion;
+            [NonBoxingUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:typeof(Something)|})]
+            public partial struct MyUnion;
 
-			static class Something;
-			""";
+            static class Something;
+            """;
+
+        await VerifyAnalyzer(testCode);
+    }
+
+    [Test]
+    public async Task DynamicAndObjectPickedUpAsDuplicateTypes()
+    {
+        string testCode =
+            $$"""
+            namespace NonBoxingUnions.Tests;
+
+            [NonBoxingUnion<object>]
+            public partial struct MyUnion
+            {
+                public partial MyUnion({|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:dynamic|} value);
+            }
+
+            static class Something;
+            """;
 
         await VerifyAnalyzer(testCode);
     }
