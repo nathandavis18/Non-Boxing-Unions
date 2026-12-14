@@ -44,6 +44,7 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
         if (context.Node is not AttributeArgumentSyntax { NameEquals.Name.Identifier.ValueText: Constants.EnableStructPacking or Constants.EnableStrictTypeCheck } argument)
             return;
 
+        string argName = argument.NameEquals.Name.Identifier.ValueText;
         if (argument.Parent?.Parent is not AttributeSyntax attributeSyntax)
             return;
 
@@ -60,7 +61,7 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
             context.ReportDiagnostic(Diagnostic.Create(
                 NonBoxingUnionDiagnostics.RedundantDefaultRule,
                 argument.GetLocation(),
-                Constants.EnableStructPacking,
+                argName,
                 "false"));
         }
     }
