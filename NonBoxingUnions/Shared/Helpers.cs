@@ -303,9 +303,9 @@ internal static class Helpers
             List<(ITypeSymbol?, Location)> valuesToReturn = [];
             for (int i = 0; i < attributeData.ConstructorArguments[0].Values.Length; ++i)
             {
-                ExpressionSyntax expression = typeOfExpressions[i];
                 TypedConstant arg = attributeData.ConstructorArguments[0].Values[i];
-                valuesToReturn.Add((arg.IsNull ? null : (ITypeSymbol)arg.Value!, expression.GetLocation()));
+                Location location = i < typeOfExpressions.Length ? typeOfExpressions[i].GetLocation() : attributeSyntax.GetLocation();
+                valuesToReturn.Add((arg.IsNull ? null : (ITypeSymbol)arg.Value!, location));
             }
 
             return valuesToReturn;
