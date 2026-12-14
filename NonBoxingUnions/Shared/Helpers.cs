@@ -20,23 +20,26 @@ internal static class Helpers
         typeQualificationStyle: SymbolDisplayTypeQualificationStyle.NameAndContainingTypesAndNamespaces,
         genericsOptions: SymbolDisplayGenericsOptions.None);
 
+    private static readonly SymbolDisplayFormat IdentityFormat =
+        SymbolDisplayFormat.FullyQualifiedFormat.AddMiscellaneousOptions(SymbolDisplayMiscellaneousOptions.ExpandValueTuple);
+
     internal static TypeModel GetTypeModelForUnion(AttributeData attribute, INamedTypeSymbol typeSymbol, Compilation compilation, bool enableStructPacking, bool enableStrictValueTypeMatching)
     {
         (ITypeSymbol?, Location)[] types = [.. GetTypesFromAttributeData(attribute)];
 
-        HashSet<ITypeSymbol> seen = new(SymbolEqualityComparer.Default);
+        HashSet<string> seen = [];
         List<DuplicateType> duplicateTypes = [];
 
         foreach ((ITypeSymbol? type, Location location) in types)
         {
             if (type is not null)
             {
-                if (seen.Add(type))
+                if (seen.Add(type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(IdentityFormat)))
                 {
                     if (type.Equals(compilation.ObjectType, SymbolEqualityComparer.Default))
-                        seen.Add(compilation.DynamicType);
+                        seen.Add(compilation.DynamicType.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(IdentityFormat));
                     else if (type.Equals(compilation.DynamicType, SymbolEqualityComparer.Default))
-                        seen.Add(compilation.ObjectType);
+                        seen.Add(compilation.ObjectType.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(IdentityFormat));
                 }
                 else
                 {
@@ -84,12 +87,12 @@ internal static class Helpers
                 location = paramSyntax.Type?.GetLocation();
             location ??= parameter.Locations.FirstOrDefault();
 
-            if (seen.Add(parameter.Type))
+            if (seen.Add(parameter.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(IdentityFormat)))
             {
                 if (parameter.Type.Equals(compilation.ObjectType, SymbolEqualityComparer.Default))
-                    seen.Add(compilation.DynamicType);
+                    seen.Add(compilation.DynamicType.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(IdentityFormat));
                 else if (parameter.Type.Equals(compilation.DynamicType, SymbolEqualityComparer.Default))
-                    seen.Add(compilation.ObjectType);
+                    seen.Add(compilation.ObjectType.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(IdentityFormat));
             }
             else
             {
@@ -186,6 +189,7 @@ internal static class Helpers
             typeSymbol?.ToDisplayString(Format) ?? "",
             typeSymbol?.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(Format) ?? "",
             typeSymbol?.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat) ?? "",
+            typeSymbol?.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(IdentityFormat) ?? "",
             type,
             typeSymbol is not null && (typeSymbol.IsValueType || typeSymbol.IsSealed),
             userDefined,

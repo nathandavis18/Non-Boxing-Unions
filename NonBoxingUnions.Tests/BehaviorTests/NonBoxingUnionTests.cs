@@ -67,6 +67,20 @@ public partial class NonBoxingUnionTests
     }
 
     [Test]
+    public void TupleTypesAreResolvedCorrectly()
+    {
+        MyTupleUnion u = (1, 2);
+
+        Assert.That(u.TryGetValue(out (int, int)? _), Is.True);
+        Assert.That(u.TryGetValue(out (int, int) _), Is.True);
+
+        MyTupleUnion u2 = ((int, int)?)(1, 2);
+
+        Assert.That(u2.TryGetValue(out (int, int)? _), Is.True);
+        Assert.That(u2.TryGetValue(out (int, int) _), Is.True);
+    }
+
+    [Test]
     public void NonBoxingUnionDoesNotCreateHeapAllocation()
     {
         MyUnion x = 10;
@@ -92,4 +106,7 @@ public partial class NonBoxingUnionTests
 
     [NonBoxingUnion<int, double, float>]
     private partial struct MyUnion;
+
+    [NonBoxingUnion(typeof((int a, int b)), typeof((int, int)?))]
+    private partial struct MyTupleUnion;
 }

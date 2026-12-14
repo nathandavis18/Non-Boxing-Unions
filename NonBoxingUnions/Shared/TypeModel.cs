@@ -5,9 +5,9 @@ namespace NonBoxingUnions.Shared;
 
 internal readonly record struct ContainingType(string Name, string FullName, FieldType Type, TypeDeclarationQualifiers Qualifiers, EquatableLocation Location);
 
-internal readonly record struct TypeInfo(string FullyQualifiedName, string RawFullyQualifiedName, string MinimallyQualifiedName, FieldType Type, bool IsSealed, UserDefinedConstructor? UserDefined, InvalidTypes InvalidTypes, EquatableLocation Location)
+internal readonly record struct TypeInfo(string FullyQualifiedName, string RawFullyQualifiedName, string MinimallyQualifiedName, string TypeIdentity, FieldType Type, bool IsSealed, UserDefinedConstructor? UserDefined, InvalidTypes InvalidTypes, EquatableLocation Location)
 {
-    public bool AreTypesEqual(TypeInfo? other) => other.HasValue && RawFullyQualifiedName == other.Value.RawFullyQualifiedName;
+    public bool AreTypesEqual(TypeInfo? other) => other.HasValue && TypeIdentity == other.Value.TypeIdentity;
 }
 
 internal readonly record struct TypeNullabilityInfo(bool IsNullable, TypeInfo? UnderlyingType);
