@@ -290,13 +290,15 @@ internal static class Helpers
                 return [];
 
             ExpressionSyntax[] typeOfExpressions =
-                ctorArgs[0].Expression switch
+                ExtractTypeExpression(ctorArgs[0].Expression) switch
                 {
                     ArrayCreationExpressionSyntax array => [.. array.Initializer?.Expressions ?? []],
                     ImplicitArrayCreationExpressionSyntax array => [.. array.Initializer.Expressions],
                     CollectionExpressionSyntax array => [.. array.Elements.OfType<ExpressionElementSyntax>().Select(e => e.Expression)],
                     _ => [.. ctorArgs.Select(a => a.Expression)]
                 };
+
+            typeOfExpressions = [.. typeOfExpressions.Select(ExtractTypeExpression)];
 
             List<(ITypeSymbol?, Location)> valuesToReturn = [];
             for (int i = 0; i < attributeData.ConstructorArguments[0].Values.Length; ++i)
@@ -315,6 +317,13 @@ internal static class Helpers
 
         return attributeData.AttributeClass!.TypeArguments
             .Zip(genericName.TypeArgumentList.Arguments, (argument, generic) => ((ITypeSymbol?)argument, generic.GetLocation()));
+    }
+
+    private static ExpressionSyntax ExtractTypeExpression(ExpressionSyntax expression)
+    {
+        while (expression is ParenthesizedExpressionSyntax parenthesized)
+            expression = parenthesized.Expression;
+        return expression;
     }
 
     private static bool IsSymbolPartial(INamedTypeSymbol symbol) =>
