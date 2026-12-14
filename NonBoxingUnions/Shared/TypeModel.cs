@@ -5,7 +5,7 @@ namespace NonBoxingUnions.Shared;
 
 internal readonly record struct ContainingType(string Name, string FullName, FieldType Type, TypeDeclarationQualifiers Qualifiers, EquatableLocation Location);
 
-internal readonly record struct TypeInfo(string FullyQualifiedName, string RawFullyQualifiedName, string MinimallyQualifiedName, string TypeIdentity, FieldType Type, bool IsSealed, UserDefinedConstructor? UserDefined, InvalidTypes InvalidTypes, EquatableLocation Location)
+internal readonly record struct TypeInfo(string FullyQualifiedName, string RawFullyQualifiedName, string MinimallyQualifiedName, string TypeIdentity, FieldType Type, AdditionalTypeFlags AdditonalFlags, UserDefinedConstructor? UserDefined, InvalidTypes InvalidTypes, EquatableLocation Location)
 {
     public bool AreTypesEqual(TypeInfo? other) => other.HasValue && TypeIdentity == other.Value.TypeIdentity;
 }
@@ -50,6 +50,14 @@ internal readonly record struct TypeModel(
     bool EnableStrictValueTypeMatching,
     bool HasMultipleAttributes,
     EquatableLocation Location);
+
+[Flags]
+internal enum AdditionalTypeFlags
+{
+    None = 0,
+    Sealed = 1 << 0,
+    Delegate = 1 << 1
+}
 
 [Flags]
 internal enum InvalidTypes

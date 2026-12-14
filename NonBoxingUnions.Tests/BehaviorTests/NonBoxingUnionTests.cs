@@ -81,6 +81,24 @@ public partial class NonBoxingUnionTests
     }
 
     [Test]
+    public void DelegateTypesAreResolvedCorrectly()
+    {
+        Func<string> d = SomeDelegate;
+        MyDelegateUnion u = d;
+
+        Assert.That(u.TryGetValue(out Func<string>? _), Is.True);
+        Assert.That(u.TryGetValue(out Func<object>? _), Is.True);
+
+        Func<object> o = d;
+        MyDelegateUnion u2 = o;
+
+        Assert.That(u2.TryGetValue(out Func<string>? _), Is.True);
+        Assert.That(u2.TryGetValue(out Func<object>? _), Is.True);
+
+        static string SomeDelegate() => "";
+    }
+
+    [Test]
     public void NonBoxingUnionDoesNotCreateHeapAllocation()
     {
         MyUnion x = 10;
@@ -109,4 +127,7 @@ public partial class NonBoxingUnionTests
 
     [NonBoxingUnion(typeof((int a, int b)), typeof((int, int)?))]
     private partial struct MyTupleUnion;
+
+    [NonBoxingUnion(typeof(Func<string>), typeof(Func<object>))]
+    private partial struct MyDelegateUnion;
 }

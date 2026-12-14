@@ -520,7 +520,9 @@ internal static class UnionMemberHelpers
                     }
                     else
                     {
-                        if (currentField.TypeInfo.IsSealed || field.TypeInfo.IsSealed)
+                        if (currentField.TypeInfo.AdditonalFlags.HasFlag(AdditionalTypeFlags.Delegate) && field.TypeInfo.AdditonalFlags.HasFlag(AdditionalTypeFlags.Delegate))
+                            cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
+                        else if (currentField.TypeInfo.AdditonalFlags.HasFlag(AdditionalTypeFlags.Sealed) || field.TypeInfo.AdditonalFlags.HasFlag(AdditionalTypeFlags.Sealed))
                         {
                             if (field.AssignableTo.Any(t => t.AreTypesEqual(currentField.TypeInfo)) || currentField.AssignableTo.Any(t => t.AreTypesEqual(field.TypeInfo)) || field.TypeInfo.Type is FieldType.Interface || currentField.TypeInfo.Type is FieldType.Interface)
                                 cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");

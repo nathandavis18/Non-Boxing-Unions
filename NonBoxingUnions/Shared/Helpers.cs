@@ -185,13 +185,19 @@ internal static class Helpers
         if (typeSymbol?.IsStatic is true)
             invalidTypes |= InvalidTypes.Static;
 
+        AdditionalTypeFlags extra = AdditionalTypeFlags.None;
+        if (typeSymbol is not null && (typeSymbol.IsValueType || typeSymbol.IsSealed))
+            extra |= AdditionalTypeFlags.Sealed;
+        if (typeSymbol?.TypeKind is TypeKind.Delegate)
+            extra |= AdditionalTypeFlags.Delegate;
+
         return new TypeInfo(
             typeSymbol?.ToDisplayString(Format) ?? "",
             typeSymbol?.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(Format) ?? "",
             typeSymbol?.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat) ?? "",
             typeSymbol?.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(IdentityFormat) ?? "",
             type,
-            typeSymbol is not null && (typeSymbol.IsValueType || typeSymbol.IsSealed),
+            extra,
             userDefined,
             invalidTypes,
             new EquatableLocation(location));
