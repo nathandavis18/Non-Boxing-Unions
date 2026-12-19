@@ -180,11 +180,6 @@ internal static class ModelVerification
                     ctor.Locations.FirstOrDefault() ?? Location.None,
                     MessageFormatArguments: source.Name));
 
-            if (ctor.Parameters.Length == 1 && !(Helpers.ContainsOpenTypeParameter(ctor.Parameters[0].Type) || ctor.Parameters[0].Type.Equals(compilation.DynamicType, SymbolEqualityComparer.Default)))
-                tmpDiagnostics.Add(new DiagnosticData(
-                    NonBoxingUnionDiagnostics.UserDefinedCtorShouldOnlyContainGenericType,
-                    ctor.Locations.FirstOrDefault() ?? Location.None));
-
             if (ctor.Parameters.Length == 1 && ctor.Parameters[0].RefKind is not RefKind.In and not RefKind.None)
                 tmpDiagnostics.Add(new DiagnosticData(
                     NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn,

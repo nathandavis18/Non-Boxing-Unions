@@ -26,7 +26,6 @@ internal sealed class NonBoxingUnionAttributeAnalyzer : DiagnosticAnalyzer
         NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn,
         NonBoxingUnionDiagnostics.MultipleAttributesNotAllowed,
         NonBoxingUnionDiagnostics.UnionInvalidType,
-        NonBoxingUnionDiagnostics.UserDefinedCtorShouldOnlyContainGenericType,
         NonBoxingUnionDiagnostics.RedundantDefaultRule,
     ];
 

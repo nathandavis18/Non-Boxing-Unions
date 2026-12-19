@@ -84,14 +84,6 @@ internal static class NonBoxingUnionDiagnostics
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
-    internal static readonly DiagnosticDescriptor UserDefinedCtorShouldOnlyContainGenericType = new(
-        id: "NBU050",
-        title: "Non Generic Type in User Defined Constructor",
-        messageFormat: "Prefer declaring non-generic types in the attribute",
-        category: "NonBoxingUnion",
-        defaultSeverity: DiagnosticSeverity.Warning,
-        isEnabledByDefault: true);
-
     internal static readonly DiagnosticDescriptor RedundantDefaultRule = new(
         id: "NBU100",
         title: "Redundant Attribute Parameter Value",

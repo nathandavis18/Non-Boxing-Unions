@@ -101,23 +101,6 @@ public class NonBoxingUnionAnalyzerTests
     }
 
     [Test]
-    public async Task AnalyzerMarksUnionConstructorWithNonGenericType()
-    {
-        string testCode =
-            $$"""
-            namespace NonBoxingUnions.Tests;
-
-            [NonBoxingUnion<int, char>]
-            public partial struct MyUnion
-            {
-                public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorShouldOnlyContainGenericType.Id}}:MyUnion|}(double value);
-            }
-            """;
-
-        await VerifyAnalyzer(testCode);
-    }
-
-    [Test]
     public async Task AnalyzerMarksUnionConstructorWithMultipleTypes()
     {
         string testCode =
