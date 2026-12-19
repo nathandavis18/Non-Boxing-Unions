@@ -72,7 +72,6 @@ Note that if you declare a non boxing union as an enclosed type, the enclosing t
 	* Constructors for the union must be `public partial` and can only accept a single argument. Analyzer errors will be triggered for invalid constructors.
 		* Invalid: `public MyUnion(T value) {}`, `public partial MyUnion(T value, T2 value2);`, `public MyUnion() {}`
 		* Valid: `public partial MyUnion(T value);`
-	* While non-generic types can also be defined using the constructor syntax, you should prefer using the attribute's generic or `params Type[]` syntax for defining known types. As such, an analyzer warning will be generated for constructors that define known types.
 * **Non-Boxing Conversion between `Nullable<T>` and `T`:** Uses (and reuses) a delegate when attempting to extract the current value type. Even value types passed in through an unconstrained generic avoid boxing when they are not being assigned to an interface type.
 * **Optionally enforce strict type matching:** Set the `EnableStrictTypeCheck` option to `true` to require the value extracted from the `TryGetValue` methods to have been the same type whose constructor/implicit conversion operator was called.
 	* This means if you have a union with `int` and `int?`, switching on `int` will only return `true` if the `int` constructor was called. If the `int?` constructor was called, you must extract the value via the `int?` variant. 
