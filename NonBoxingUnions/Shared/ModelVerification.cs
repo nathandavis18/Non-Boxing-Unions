@@ -63,13 +63,6 @@ internal static class ModelVerification
                     field.TypeInfo.Location.ToLocation(compilation),
                     $"Cannot use static type '{field.TypeInfo.MinimallyQualifiedName}' in a union"));
             }
-            if (field.TypeInfo.UserDefined?.IsScoped is true)
-            {
-                tmpDiagnostics.Add(new DiagnosticData(
-                    NonBoxingUnionDiagnostics.UnionInvalidType,
-                    field.TypeInfo.Location.ToLocation(compilation),
-                    $"Cannot use 'scoped' on a union type"));
-            }
         }
 
         foreach (DuplicateType duplicate in source.DuplicateTypes)

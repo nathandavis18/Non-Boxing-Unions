@@ -326,23 +326,6 @@ public class NonBoxingUnionAnalyzerTests
     }
 
     [Test]
-    public async Task AnalyzerMarksUnionWithInvalidTypeScoped()
-    {
-        string testCode =
-            $$"""
-            namespace NonBoxingUnions.Tests;
-
-            [NonBoxingUnion(typeof(int))]
-            public partial struct MyUnion<T>
-            {
-                public partial MyUnion(scoped in {|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:T|} value);
-            }
-            """;
-
-        await VerifyAnalyzer(testCode);
-    }
-
-    [Test]
     public async Task AnalyzerMarksUnionWithInvalidTypeFileLocal()
     {
         string testCode =

@@ -51,7 +51,8 @@ internal static class UnionMemberHelpers
                 continue;
 
             string? prefix = userDefined.RefKind is RefKind.In ? "in " : userDefined.IsParams ? "params " : null;
-            using (cb.WriteBlock($"public partial {model.Name}({prefix}{field.TypeInfo.FullyQualifiedName} {userDefined.ParameterName})"))
+            string? scoped = userDefined.IsScoped ? "scoped " : null;
+            using (cb.WriteBlock($"public partial {model.Name}({scoped}{prefix}{field.TypeInfo.FullyQualifiedName} {userDefined.ParameterName})"))
             {
                 cb.AppendLine($"{TagFieldIdentifier} = {TagEnumIdentifier}.{field.EnumIdentifier};");
                 if (field.TypeInfo.Type is FieldType.Unmanaged)
