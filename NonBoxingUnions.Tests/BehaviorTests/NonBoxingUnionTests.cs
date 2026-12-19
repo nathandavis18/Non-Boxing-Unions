@@ -122,6 +122,59 @@ public partial class NonBoxingUnionTests
         Assert.That(bytesAfter - bytesBefore, Is.Zero);
     }
 
+    [Test]
+    public void ValueTypesAreBoxedCorrectlyWhenRequired()
+    {
+        BoxingConversionsUnion u = 10;
+
+        Assert.That(u.TryGetValue(out ValueType? _), Is.True);
+        Assert.That(u.TryGetValue(out Enum? _), Is.False);
+        Assert.That(u.TryGetValue(out object? _), Is.True);
+        Assert.That(u.TryGetValue(out int _), Is.True);
+
+        BoxingConversionsUnion u2 = (ValueType)10;
+
+        Assert.That(u2.TryGetValue(out ValueType? _), Is.True);
+        Assert.That(u2.TryGetValue(out Enum? _), Is.False);
+        Assert.That(u2.TryGetValue(out object? _), Is.True);
+        Assert.That(u2.TryGetValue(out int _), Is.True);
+
+        BoxingConversionsUnion u3 = (object)10;
+
+        Assert.That(u3.TryGetValue(out ValueType? _), Is.True);
+        Assert.That(u3.TryGetValue(out Enum? _), Is.False);
+        Assert.That(u3.TryGetValue(out object? _), Is.True);
+        Assert.That(u3.TryGetValue(out int _), Is.True);
+
+        BoxingConversionsUnion u4 = TestEnum.Test;
+
+        Assert.That(u4.TryGetValue(out ValueType? _), Is.True);
+        Assert.That(u4.TryGetValue(out Enum? _), Is.True);
+        Assert.That(u4.TryGetValue(out object? _), Is.True);
+        Assert.That(u4.TryGetValue(out TestEnum _), Is.True);
+
+        BoxingConversionsUnion u5 = (Enum)TestEnum.Test;
+
+        Assert.That(u5.TryGetValue(out ValueType? _), Is.True);
+        Assert.That(u5.TryGetValue(out Enum? _), Is.True);
+        Assert.That(u5.TryGetValue(out object? _), Is.True);
+        Assert.That(u5.TryGetValue(out TestEnum _), Is.True);
+
+        BoxingConversionsUnion u6 = (object)TestEnum.Test;
+
+        Assert.That(u6.TryGetValue(out ValueType? _), Is.True);
+        Assert.That(u6.TryGetValue(out Enum? _), Is.True);
+        Assert.That(u6.TryGetValue(out object? _), Is.True);
+        Assert.That(u6.TryGetValue(out TestEnum _), Is.True);
+
+        BoxingConversionsUnion u7 = (ValueType)TestEnum.Test;
+
+        Assert.That(u7.TryGetValue(out ValueType? _), Is.True);
+        Assert.That(u7.TryGetValue(out Enum? _), Is.True);
+        Assert.That(u7.TryGetValue(out object? _), Is.True);
+        Assert.That(u7.TryGetValue(out TestEnum _), Is.True);
+    }
+
     [NonBoxingUnion<int, double, float>]
     private partial struct MyUnion;
 
@@ -130,4 +183,9 @@ public partial class NonBoxingUnionTests
 
     [NonBoxingUnion(typeof(Func<string>), typeof(Func<object>))]
     private partial struct MyDelegateUnion;
+
+    [NonBoxingUnion<int, ValueType, object, Enum, TestEnum>]
+    private partial struct BoxingConversionsUnion;
+
+    private enum TestEnum { Test }
 }

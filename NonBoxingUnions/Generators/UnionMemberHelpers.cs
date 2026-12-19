@@ -554,7 +554,7 @@ internal static class UnionMemberHelpers
                     {
                         if (currentField.TypeInfo.Type is FieldType.GenericReference or FieldType.Interface || field.AssignableTo.Any(t => t.AreTypesEqual(currentField.TypeInfo)) || currentField.AssignableTo.Any(t => t.AreTypesEqual(field.TypeInfo)))
                             cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
-                        else if (currentField.TypeInfo.Type is FieldType.Generic)
+                        else if ((field.TypeInfo.Type is FieldType.GenericStruct && !currentField.TypeInfo.AdditonalFlags.HasFlag(AdditionalTypeFlags.Sealed)) || currentField.TypeInfo.Type is FieldType.Generic)
                             cb.AppendLine($"{ConverterHelper}.{StructToGenericConvertMethod}({GetFieldName(field)}, out value),");
                         else
                             cb.AppendLine($"{ConverterHelper}.{ConverterNoConversion}(out value),");
@@ -563,7 +563,7 @@ internal static class UnionMemberHelpers
                     {
                         if (field.TypeInfo.Type is FieldType.GenericReference or FieldType.Interface || field.AssignableTo.Any(t => t.AreTypesEqual(currentField.TypeInfo)) || currentField.AssignableTo.Any(t => t.AreTypesEqual(field.TypeInfo)))
                             cb.AppendLine($"{ConverterHelper}.{ConverterBoxed}({GetFieldName(field)}, out value),");
-                        else if (field.TypeInfo.Type is FieldType.Generic)
+                        else if ((currentField.TypeInfo.Type is FieldType.GenericStruct && !field.TypeInfo.AdditonalFlags.HasFlag(AdditionalTypeFlags.Sealed)) || field.TypeInfo.Type is FieldType.Generic)
                             cb.AppendLine($"{ConverterHelper}.{GenericToStructConvertMethod}({GetFieldName(field)}, out value),");
                         else
                             cb.AppendLine($"{ConverterHelper}.{ConverterNoConversion}(out value),");
