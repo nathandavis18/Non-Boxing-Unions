@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
+using Microsoft.CodeAnalysis.Operations;
 
 namespace NonBoxingUnions.Shared;
 
@@ -154,7 +155,9 @@ internal static class ModelVerification
     internal static bool HasConstructorDiagnositcData(TypeModel source, INamedTypeSymbol symbol, Compilation compilation, ref IReadOnlyList<DiagnosticData> diagnostics)
     {
         List<DiagnosticData> tmpDiagnostics = [.. diagnostics];
-        HashSet<IMethodSymbol> caseTypes = [with(SymbolEqualityComparer.Default), .. symbol.InstanceConstructors.Where(c => IsGeneratedByThisGenerator(c, Helpers.GetFileHintName(source)))];
+        string hintName = Helpers.GetFileHintName(source);
+
+        HashSet<IMethodSymbol> caseTypes = [with(SymbolEqualityComparer.Default), .. symbol.InstanceConstructors.Where(c => IsGeneratedByThisGenerator(c, hintName))];
 
         foreach (IMethodSymbol ctor in symbol.InstanceConstructors)
         {
@@ -173,7 +176,14 @@ internal static class ModelVerification
             }
             else
             {
-                UserDefinedConstructor userDefined = GetUserDefinedCtor(ctor, compilation, caseTypes);
+                HashSet<ISymbol> protectedSymbols = [.. symbol.GetMembers().OfType<IFieldSymbol>().Where(f => IsGeneratedByThisGenerator(f, hintName))];
+                UserDefinedConstructor userDefined = GetUserDefinedCtor(symbol, protectedSymbols, ctor, compilation, caseTypes, location =>
+                {
+                    tmpDiagnostics.Add(new DiagnosticData(
+                        NonBoxingUnionDiagnostics.InvalidUserDefinedCtor,
+                        location,
+                        "User defined constructors must not modify union case type data"));
+                });
                 if (userDefined.IsPrimary)
                 {
                     tmpDiagnostics.Add(new DiagnosticData(
@@ -203,13 +213,14 @@ internal static class ModelVerification
         return diagnostics.Count > 0;
     }
 
-    private static UserDefinedConstructor GetUserDefinedCtor(IMethodSymbol ctor, Compilation compilation, HashSet<IMethodSymbol> caseTypes)
+    private static UserDefinedConstructor GetUserDefinedCtor(ITypeSymbol unionInstance, HashSet<ISymbol> protectedSymbols, IMethodSymbol ctor, Compilation compilation, HashSet<IMethodSymbol> caseTypes, Action<Location> report)
     {
         bool isPartial = ctor.IsPartialDefinition && ctor.PartialImplementationPart is null;
         bool isPrimary = IsPrimaryConstructor(ctor);
 
-        ConstructorInitializerSyntax? initializer = null;
         IMethodSymbol? target = ctor;
+        HashSet<IMethodSymbol> seen = [with(SymbolEqualityComparer.Default), target];
+        ConstructorInitializerSyntax? initializer = null;
         do
         {
             IMethodSymbol implementation = NormalizeConstructor(target);
@@ -220,13 +231,20 @@ internal static class ModelVerification
                 .FirstOrDefault(d => d.Body is not null || d.ExpressionBody is not null);
             initializer = declaration?.Initializer;
 
+            if (declaration is not null)
+            {
+                IOperation? body = compilation.GetSemanticModel(declaration.SyntaxTree).GetOperation(declaration);
+                FieldWalker walker = new(unionInstance, protectedSymbols, report);
+                walker.Visit(body);
+            }
+
             if (initializer?.IsKind(SyntaxKind.ThisConstructorInitializer) is not true)
                 break;
 
             SemanticModel semanticModel = compilation.GetSemanticModel(initializer.SyntaxTree);
             SymbolInfo info = semanticModel.GetSymbolInfo(initializer);
             target = info.Symbol as IMethodSymbol;
-        } while (target is not null && !caseTypes.Contains(target));
+        } while (target is not null && !caseTypes.Contains(target) && seen.Add(target));
 
         if (target is not null && caseTypes.Contains(target))
             return new UserDefinedConstructor(false, false, true, null);
@@ -243,13 +261,82 @@ internal static class ModelVerification
         ctor.MethodKind == MethodKind.Constructor && !ctor.IsImplicitlyDeclared && ctor.DeclaringSyntaxReferences.Any(r =>
             r.GetSyntax() is TypeDeclarationSyntax { ParameterList: not null });
 
-    private static bool IsGeneratedByThisGenerator(IMethodSymbol ctor, string hintName)
+    private static bool IsGeneratedByThisGenerator(ISymbol symbol, string hintName)
     {
-        ctor = NormalizeConstructor(ctor);
-        return ctor.DeclaringSyntaxReferences.Any(r =>
+        if (symbol is IMethodSymbol method)
+            symbol = NormalizeConstructor(method);
+
+        return symbol.DeclaringSyntaxReferences.Any(r =>
         {
             string path = r.SyntaxTree.FilePath;
             return path == hintName || path.EndsWith($"\\{hintName}", StringComparison.Ordinal) || path.EndsWith($"/{hintName}", StringComparison.Ordinal);
         });
+    }
+
+    private sealed class FieldWalker(ITypeSymbol unionInstance, HashSet<ISymbol> protectedFields, Action<Location> report) : OperationWalker
+    {
+        public override void VisitSimpleAssignment(ISimpleAssignmentOperation operation)
+        {
+            if (IsProtectedTarget(operation.Target) || (operation.IsRef && IsProtectedTarget(operation.Value)))
+                report.Invoke(operation.Syntax.GetLocation());
+
+            base.VisitSimpleAssignment(operation);
+        }
+
+        public override void VisitCompoundAssignment(ICompoundAssignmentOperation operation)
+        {
+            if (IsProtectedTarget(operation.Target))
+                report.Invoke(operation.Syntax.GetLocation());
+
+            base.VisitCompoundAssignment(operation);
+        }
+
+        public override void VisitIncrementOrDecrement(IIncrementOrDecrementOperation operation)
+        {
+            if (IsProtectedTarget(operation.Target))
+                report.Invoke(operation.Syntax.GetLocation());
+
+            base.VisitIncrementOrDecrement(operation);
+        }
+
+        public override void VisitDeconstructionAssignment(IDeconstructionAssignmentOperation operation)
+        {
+            if (IsProtectedTarget(operation.Target))
+                report.Invoke(operation.Syntax.GetLocation());
+
+            base.VisitDeconstructionAssignment(operation);
+        }
+
+        public override void VisitArgument(IArgumentOperation operation)
+        {
+            if (operation.Parameter?.RefKind is RefKind.Ref or RefKind.Out && IsProtectedTarget(operation.Value))
+                report.Invoke(operation.Syntax.GetLocation());
+
+            base.VisitArgument(operation);
+        }
+
+        public override void VisitVariableDeclarator(IVariableDeclaratorOperation operation)
+        {
+            if (operation.Symbol.RefKind == RefKind.Ref && operation.Initializer is { } initializer && IsProtectedTarget(initializer.Value))
+                report.Invoke(operation.Syntax.GetLocation());
+
+            base.VisitVariableDeclarator(operation);
+        }
+
+        private bool IsProtectedTarget(IOperation target)
+        {
+            if (target is ITupleOperation tuple)
+                return tuple.Elements.Any(IsProtectedTarget);
+
+            if (target is IFieldReferenceOperation field)
+                if (protectedFields.Contains(field.Field))
+                    return true;
+
+            if (target is IInstanceReferenceOperation { ReferenceKind: InstanceReferenceKind.ContainingTypeInstance } instance && 
+                SymbolEqualityComparer.Default.Equals(instance.Type?.OriginalDefinition, unionInstance.OriginalDefinition))
+                return true;
+
+            return false;
+        }
     }
 }
