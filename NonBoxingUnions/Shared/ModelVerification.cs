@@ -176,17 +176,17 @@ internal static class ModelVerification
             }
             else
             {
-                if (ctor.Parameters.Length == 1)
+                if (ctor.Parameters.Length == 1 && ctor.DeclaredAccessibility is Accessibility.Public)
                 {
                     // This just means there was an otherwise invalid parameter, such as a ref struct. Don't give false information about this being an invalid constructor declaration,
                     // just set off the analyzer error for an invalid case type.
-                    if (ctor.DeclaredAccessibility is Accessibility.Public && ctor.OriginalDefinition.IsPartialDefinition && ctor.OriginalDefinition.PartialImplementationPart is null)
+                    if (ctor.OriginalDefinition.IsPartialDefinition && ctor.OriginalDefinition.PartialImplementationPart is null)
                         continue;
 
                     tmpDiagnostics.Add(new DiagnosticData(
                         NonBoxingUnionDiagnostics.InvalidUserDefinedCtor,
                         ctor.Locations.FirstOrDefault() ?? Location.None,
-                        "Union constructors with a single parameter are treated as case types, and must be declared as `public partial` without an implementation"));
+                        "Public union constructors with a single parameter are treated as case types, and must be declared as `partial` without an implementation"));
 
                     continue;
                 }

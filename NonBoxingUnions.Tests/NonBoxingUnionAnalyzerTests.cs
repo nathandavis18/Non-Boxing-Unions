@@ -403,6 +403,9 @@ public class NonBoxingUnionAnalyzerTests
             {
                 public MyUnion(int a, int b) : this(a + b)
                 {}
+
+                private MyUnion(double a) : this((int)a)
+                {}
             }
             """;
 
