@@ -18,7 +18,7 @@ NBU008  | NonBoxingUnion |  Error   | Unions Must Not Be Records
 
 Rule ID |    Category    | Severity |        Notes
 --------|----------------|----------|------------------------
-NBU005  | NonBoxingUnion |  Error   | Constructors Must Be Public
+NBU005  | NonBoxingUnion |  Error   | Invalid User Defined Constructor
 NBU006  | NonBoxingUnion |  Error   | Constructors Must Only Accept 1 Argument
 NBU007  | NonBoxingUnion |  Error   | Constructors Must Be Partial
 NBU008  | NonBoxingUnion |  Error   | Unions Must Not Be Records

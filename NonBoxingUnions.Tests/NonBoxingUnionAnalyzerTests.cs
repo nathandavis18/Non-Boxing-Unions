@@ -110,7 +110,7 @@ public class NonBoxingUnionAnalyzerTests
             [NonBoxingUnion<int, char>]
             public partial struct MyUnion<T> where T : struct
             {
-                public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustOnlyAcceptSingleArgument.Id}}:MyUnion|}(T value, T? otherValue);
+                public partial {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}(T value, T? otherValue);
             }
             """;
 
@@ -127,9 +127,9 @@ public class NonBoxingUnionAnalyzerTests
             [NonBoxingUnion<int, char>]
             public partial struct MyUnion<T, T2> where T : struct
             {
-                private partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic.Id}}:MyUnion|}(T value);
-                private protected partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic.Id}}:MyUnion|}(T? value);
-                partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic.Id}}:MyUnion|}(in T2 value);
+                private partial {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}(T value);
+                private protected partial {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}(T? value);
+                partial {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}(in T2 value);
             }
             """;
 
@@ -146,7 +146,7 @@ public class NonBoxingUnionAnalyzerTests
             [NonBoxingUnion<int, char>]
             public partial struct MyUnion<T> where T : struct
             {
-                public {|{{NonBoxingUnionDiagnostics.UserDefinedCtorMustBePartial.Id}}:MyUnion|}(T value);
+                public {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}(T value);
             }
             """;
 
@@ -225,9 +225,9 @@ public class NonBoxingUnionAnalyzerTests
             [NonBoxingUnion<int, char>]
             public partial struct MyUnion<T1, T2, T3>
             {
-                public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn.Id}}:MyUnion|}(ref T1 value);
-                public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn.Id}}:MyUnion|}(ref readonly T2 value);
-                public partial {|{{NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn.Id}}:MyUnion|}(out T3 value);
+                public partial {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}(ref T1 value);
+                public partial {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}(ref readonly T2 value);
+                public partial {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}(out T3 value);
             }
             """;
 
@@ -290,7 +290,7 @@ public class NonBoxingUnionAnalyzerTests
             [NonBoxingUnion<int>]
             public partial struct MyUnion<T> where T : allows ref struct
             {
-                public partial MyUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:T|} value);
+                public partial {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:T|} value);
             };
             """;
 
@@ -384,7 +384,7 @@ public class NonBoxingUnionAnalyzerTests
             [NonBoxingUnion<object>]
             public partial struct MyUnion
             {
-                public partial MyUnion({|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:dynamic|} value);
+                public partial {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}({|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:dynamic|} value);
             }
 
             static class Something;

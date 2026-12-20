@@ -44,38 +44,6 @@ internal static class NonBoxingUnionDiagnostics
         defaultSeverity: DiagnosticSeverity.Error,
         isEnabledByDefault: true);
 
-    internal static readonly DiagnosticDescriptor UserDefinedCtorMustBePublic = new(
-        id: "NBU005",
-        title: "Union Constructor Must Be Public",
-        messageFormat: "Constructor of NonBoxingUnion '{0}' must be declared as public",
-        category: "NonBoxingUnion",
-        defaultSeverity: DiagnosticSeverity.Error,
-        isEnabledByDefault: true);
-
-    internal static readonly DiagnosticDescriptor UserDefinedCtorMustOnlyAcceptSingleArgument = new(
-        id: "NBU006",
-        title: "Union Constructor Must Only Accept A Single Argument",
-        messageFormat: "Constructor of NonBoxingUnion '{0}' must accept exactly 1 argument",
-        category: "NonBoxingUnion",
-        defaultSeverity: DiagnosticSeverity.Error,
-        isEnabledByDefault: true);
-
-    internal static readonly DiagnosticDescriptor UserDefinedCtorMustBePartial = new(
-        id: "NBU007",
-        title: "Union Constructor Must Be Declared As Partial",
-        messageFormat: "Constructor of NonBoxingUnion '{0}' must be partial",
-        category: "NonBoxingUnion",
-        defaultSeverity: DiagnosticSeverity.Error,
-        isEnabledByDefault: true);
-
-    internal static readonly DiagnosticDescriptor UserDefinedCtorRefTypeCanOnlyBeIn = new(
-        id: "NBU009",
-        title: "Invalid Union Constructor Parameter Ref Type",
-        messageFormat: "Case type constructor parameters can only be declared as `in` or by value",
-        category: "NonBoxingUnion",
-        defaultSeverity: DiagnosticSeverity.Error,
-        isEnabledByDefault: true);
-
     internal static readonly DiagnosticDescriptor MultipleAttributesNotAllowed = new(
         id: "NBU010",
         title: "Multiple 'NonBoxingUnion' Attributes Not Allowed",
