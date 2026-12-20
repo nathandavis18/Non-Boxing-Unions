@@ -55,6 +55,18 @@ partial struct MyUnion<T>
 
 Note that if you declare a non boxing union as an enclosed type, the enclosing type must also be partial. If the enclosing type is also an enclosed type, its enclosing type must be partial, etc. etc.
 
+# Analyzer Codes
+
+Rule ID |  Severity |        Description
+--------|-----------|------------------------
+NBU001  |   Error   | Union cannot declare duplicate types
+NBU002  |   Error   | Union must declare at least 1 type
+NBU003  |   Error   | Invalid union type declaration - must be a `partial struct`, not a `record struct`, `ref struct`, and cannot be file-local
+NBU004  |   Error   | Invalid enclosing type declaration - all enclosing types must be `partial` and cannot be file-local
+NBU005  |   Error   | Invalid user defined constructor
+NBU010  |   Error   | Cannot use multiple NonBoxingUnion attributes on a single struct
+NBU011  |   Error   | Invalid union case type - certain types, like `ref struct` types, are not allowed in unions
+NBU100  |   Hidden  | Redundant attribute parameter value - setting values like `EnableStrictTypeCheck` to `false` is redundant.
 
 # Full Feature Set
 
@@ -74,8 +86,33 @@ Note that if you declare a non boxing union as an enclosed type, the enclosing t
 		* Valid: `public partial MyUnion(T value);`
 * **Non-Boxing Conversion between `Nullable<T>` and `T`:** Uses (and reuses) a delegate when attempting to extract the current value type. Even value types passed in through an unconstrained generic avoid boxing when they are not being assigned to an interface type.
 * **Optionally enforce strict type matching:** Set the `EnableStrictTypeCheck` option to `true` to require the value extracted from the `TryGetValue` methods to have been the same type whose constructor/implicit conversion operator was called.
-	* This means if you have a union with `int` and `int?`, switching on `int` will only return `true` if the `int` constructor was called. If the `int?` constructor was called, you must extract the value via the `int?` variant. 
+	* This means if you have a union with `int` and `int?`, switching on `int` will only return `true` if the `int` constructor was called. If the `int?` constructor was called, you must extract the value via the `int?` variant.
+* **Convenience Constructor Support:** Allows defining multiple parameter constructors to conveniently and consistenly make certain calculations:
+	* Convenience constructors must not declare exactly 1 parameter or they must be declared as non-public.
+		* The `[Union]` attribute treats all public constructors with 1 parameter as a case type. To ensure the union is properly initialized, an analyzer error `NBU005` will be triggered for invalid constructors.
+		* Convenience Constructors must also call `: this(X)`, and the constructor chain must end with a case type constructor. Any constructor chain not ending with a case type constructor will also trigger the `NBU005` analyzer error.
+	* Example:
+	```cs
+	[NonBoxingUnion<int>]
+	public partial struct MyUnion
+	{
+	    // Calls the generator-defined `public MyUnion(int)` ctor, and is therefore valid
+	    public MyUnion(int a, int b) : this(a + b)
+	    {}
 
+	    // Valid, as it is a non-public constructor
+	    private MyUnion(double a) : this((int)a)
+	    {}
+	
+	    // NBU005 Error: public constructors with a single parameter must be `public partial`
+	    // public MyUnion(double a)
+	    // {}
+	
+	    // NBU005 Error: Must call down to one of the case-type constructors
+	    // private MyUnion(double a)
+	    // {}
+	}
+	```
 
 # Benchmark Data
 
