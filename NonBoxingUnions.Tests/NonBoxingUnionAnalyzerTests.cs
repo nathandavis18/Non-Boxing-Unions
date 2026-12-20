@@ -386,8 +386,96 @@ public class NonBoxingUnionAnalyzerTests
             {
                 public partial MyUnion({|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:dynamic|} value);
             }
+            """;
 
-            static class Something;
+        await VerifyAnalyzer(testCode);
+    }
+
+    [Test]
+    public async Task AnalyzerAllowsConvenienceConstructors()
+    {
+        string testCode =
+            """
+            namespace NonBoxingUnions.Tests;
+
+            [NonBoxingUnion<int>]
+            public partial struct MyUnion
+            {
+                public MyUnion(int a, int b) : this(a + b)
+                {}
+            }
+            """;
+
+        await VerifyAnalyzer(testCode);
+    }
+
+    [Test]
+    public async Task NonPartialPublicSingleParameterConstructorsAreNotAllowed()
+    {
+        string testCode =
+            $$"""
+            namespace NonBoxingUnions.Tests;
+
+            [NonBoxingUnion<int>]
+            public partial struct MyUnion
+            {
+                public {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}(string s) : this(int.Parse(s))
+                {}
+            }
+            """;
+
+        await VerifyAnalyzer(testCode);
+    }
+
+    [Test]
+    public async Task ConstructorThatModifiesUnionCaseDataGetsAnError()
+    {
+        string testCode =
+            $$"""
+            namespace NonBoxingUnions.Tests;
+
+            [NonBoxingUnion<int>]
+            public partial struct MyUnion
+            {
+                public MyUnion(int a, int b) : this(a + b)
+                {
+                    {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:__nbu__field1 = 3|};
+                }
+            }
+            """;
+
+        await VerifyAnalyzer(testCode);
+    }
+
+    [Test]
+    public async Task ConstructorThatDoesNotCallCaseConstructorGetsAnError()
+    {
+        string testCode =
+            $$"""
+            namespace NonBoxingUnions.Tests;
+
+            [NonBoxingUnion<int>]
+            public partial struct MyUnion
+            {
+                public {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}(double a, double b)
+                { }
+                public {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}(int a, int b) : this((double)a, (double)b)
+                { }
+            }
+            """;
+
+        await VerifyAnalyzer(testCode);
+    }
+
+    [Test]
+    public async Task PrimaryConstructorsNotAllowed()
+    {
+        string testCode =
+            $$"""
+            namespace NonBoxingUnions.Tests;
+
+            [NonBoxingUnion<int>]
+            public partial struct {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}(double a)
             """;
 
         await VerifyAnalyzer(testCode);

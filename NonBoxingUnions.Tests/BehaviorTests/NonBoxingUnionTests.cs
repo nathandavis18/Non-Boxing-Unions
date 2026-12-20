@@ -175,6 +175,20 @@ public partial class NonBoxingUnionTests
         Assert.That(u7.TryGetValue(out TestEnum _), Is.True);
     }
 
+    [Test]
+    public void StrictTypeCheckingRequiresExactCaseTypeMatch()
+    {
+        StrictTypeCheck u = 5;
+
+        Assert.That(u.TryGetValue(out int _), Is.True);
+        Assert.That(u.TryGetValue(out int? _), Is.False);
+
+        StrictTypeCheck u2 = (int?)5;
+
+        Assert.That(u2.TryGetValue(out int _), Is.False);
+        Assert.That(u2.TryGetValue(out int? _), Is.True);
+    }
+
     [NonBoxingUnion<int, double, float>]
     private partial struct MyUnion;
 
@@ -186,6 +200,9 @@ public partial class NonBoxingUnionTests
 
     [NonBoxingUnion<int, ValueType, object, Enum, TestEnum>]
     private partial struct BoxingConversionsUnion;
+
+    [NonBoxingUnion<int, int?>(EnableStrictTypeCheck = true)]
+    private partial struct StrictTypeCheck;
 
     private enum TestEnum { Test }
 }
