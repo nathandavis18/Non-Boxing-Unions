@@ -14,7 +14,7 @@
 
   <PropertyGroup>
     <PackageId>NonBoxingUnions.Generator</PackageId>
-    <Version>4.0.1</Version>
+    <Version>4.1.0</Version>
     <Authors>Nathan Davis</Authors>
     <Description>A source generator for creating non-boxing unions</Description>
     <Copyright>Copyright © 2026 Nathan Davis</Copyright>
@@ -24,12 +24,9 @@
     <RepositoryType>git</RepositoryType>
     <PackageProjectUrl>https://github.com/nathandavis18/Non-Boxing-Unions</PackageProjectUrl>
     <PackageReleaseNotes>
-      - Fixed a bug where generic types constrained to `struct` treated `ValueType` and `object` as incompatible types
-      - Fixed an issue where a namespace prefixed with "@" would break the generator
-      - Ensure types prefixed with "@" don't cause a name collision with otherwise valid type names
-      - Add analyzer checks to ensure `dynamic` and `object` cannot co-exist
-      - Add analyzer checks to ensure the generator doesn't break from a `new Type[X]` constructor call
-      - Removed the known-types warning for user-defined constructors.
+      - Added support for convenience constructors
+      - Now overrides `Equals(object)` so unions of the same type can return equal if the underlying values are equal regardless of case type.
+        - Note that this forces a boxing conversion if you call `.Equals` on a NonBoxingUnion, even if the stored case type is a value type.
     </PackageReleaseNotes>
 
     <PackageLicenseExpression>MIT</PackageLicenseExpression>

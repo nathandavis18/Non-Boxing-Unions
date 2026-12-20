@@ -347,7 +347,7 @@ internal static class ModelVerification
                 if (protectedFields.Contains(field.Field))
                     return true;
 
-            if (target is IInstanceReferenceOperation { ReferenceKind: InstanceReferenceKind.ContainingTypeInstance } instance && 
+            if (target is IInstanceReferenceOperation { ReferenceKind: InstanceReferenceKind.ContainingTypeInstance } instance &&
                 SymbolEqualityComparer.Default.Equals(instance.Type?.OriginalDefinition, unionInstance.OriginalDefinition))
                 return true;
 

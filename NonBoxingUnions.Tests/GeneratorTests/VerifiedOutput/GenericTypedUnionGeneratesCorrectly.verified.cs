@@ -11,7 +11,7 @@ namespace NonBoxingUnions.Tests.GeneratorTests;
 #pragma warning disable CS1591
 #pragma warning disable CS8618
 [global::System.Runtime.CompilerServices.Union]
-[global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "4.0.1")]
+[global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "4.1.0")]
 readonly partial struct MyUnion<T1, T2, T3, T4, T5> : global::System.Runtime.CompilerServices.IUnion
 {
     private readonly object? __nbu__refTypeField;
@@ -375,9 +375,21 @@ readonly partial struct MyUnion<T1, T2, T3, T4, T5> : global::System.Runtime.Com
         __Nbu__tag_id10,
         __Nbu__tag_id11
     }
+
+    public override bool Equals(object? obj)
+    {
+        if (obj is not MyUnion<T1, T2, T3, T4, T5> other)
+            return false;
+
+        if (Value is null)
+            return other.Value is null;
+        return Value.Equals(other.Value);
+    }
+
+    public override int GetHashCode() => Value?.GetHashCode() ?? 0;
 }
 
-[global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "4.0.1")]
+[global::System.CodeDom.Compiler.GeneratedCode("NonBoxingUnions.Generator", "4.1.0")]
 file static class __Nbu__Converter
 {
     [global::System.Runtime.CompilerServices.MethodImpl(global::System.Runtime.CompilerServices.MethodImplOptions.AggressiveInlining)]

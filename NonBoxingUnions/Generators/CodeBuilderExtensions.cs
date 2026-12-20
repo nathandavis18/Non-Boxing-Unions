@@ -3,7 +3,7 @@
 internal static class CodeBuilderExtensions
 {
     private const string GeneratorName = "NonBoxingUnions.Generator";
-    private const string VersionNumber = "4.0.1";
+    private const string VersionNumber = "4.1.0";
 
     extension(CodeBuilder cb)
     {

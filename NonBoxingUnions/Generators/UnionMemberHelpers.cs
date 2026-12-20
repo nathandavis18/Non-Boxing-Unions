@@ -56,7 +56,7 @@ internal static class UnionMemberHelpers
                 _ => null
             };
             string? paramsKind = userDefined.IsParams ? "params " : null;
-            string prefix = $"{paramsKind}{refKind}"; 
+            string prefix = $"{paramsKind}{refKind}";
             string? scoped = userDefined.IsScoped ? "scoped " : null;
             using (cb.WriteBlock($"public partial {model.Name}({scoped}{prefix}{field.TypeInfo.FullyQualifiedName} {userDefined.ParameterName})"))
             {
