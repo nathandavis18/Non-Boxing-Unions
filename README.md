@@ -86,7 +86,7 @@ NBU100  |   Hidden  | Redundant attribute parameter value - setting values like 
 	* Unconstrained generic types and generic types constrained to `struct` or `unmanaged` get their own discriminated field to prevent boxing.
 	* Generic types constrained to `class` or wrapped in a reference type (such as `List<T>`) get assigned to the shared reference type field.
 	* Constructors for the union must be `public partial` and can only accept a single argument. Analyzer errors will be triggered for invalid constructors.
-		* Invalid: `public MyUnion(T value) {}`, `public partial MyUnion(T value, T2 value2);`, `public MyUnion() {}`
+		* Invalid: `public MyUnion(T value) {}`, `public MyUnion() {}`
 		* Valid: `public partial MyUnion(T value);`
 * **Non-Boxing Conversion between `Nullable<T>` and `T`:** Uses (and reuses) a delegate when attempting to extract the current value type. Even value types passed in through an unconstrained generic avoid boxing when they are not being assigned to an interface type.
 * **Optionally enforce strict type matching:** Set the `EnableStrictTypeCheck` option to `true` to require the value extracted from the `TryGetValue` methods to have been the same type whose constructor/implicit conversion operator was called.
