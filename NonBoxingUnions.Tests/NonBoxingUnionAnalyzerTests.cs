@@ -290,7 +290,7 @@ public class NonBoxingUnionAnalyzerTests
             [NonBoxingUnion<int>]
             public partial struct MyUnion<T> where T : allows ref struct
             {
-                public partial {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:T|} value);
+                public partial MyUnion({|{{NonBoxingUnionDiagnostics.UnionInvalidType.Id}}:T|} value);
             };
             """;
 
@@ -384,7 +384,7 @@ public class NonBoxingUnionAnalyzerTests
             [NonBoxingUnion<object>]
             public partial struct MyUnion
             {
-                public partial {|{{NonBoxingUnionDiagnostics.InvalidUserDefinedCtor.Id}}:MyUnion|}({|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:dynamic|} value);
+                public partial MyUnion({|{{NonBoxingUnionDiagnostics.DuplicateUnionTypeRule.Id}}:dynamic|} value);
             }
 
             static class Something;
