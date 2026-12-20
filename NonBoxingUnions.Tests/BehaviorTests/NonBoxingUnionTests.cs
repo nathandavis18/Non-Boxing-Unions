@@ -189,6 +189,15 @@ public partial class NonBoxingUnionTests
         Assert.That(u2.TryGetValue(out int? _), Is.True);
     }
 
+    [Test]
+    public void UnionsWithDifferentCaseTypesReturnEqualIfUnderlyingValueIsEqual()
+    {
+        BoxingConversionsUnion u = 15;
+        BoxingConversionsUnion u2 = (ValueType)15;
+
+        Assert.That(u.Equals(u2), Is.True);
+    }
+
     [NonBoxingUnion<int, double, float>]
     private partial struct MyUnion;
 

@@ -162,6 +162,27 @@ internal static class UnionMemberHelpers
         }
     }
 
+    internal static void AppendEqualsAndGetHashCode(CodeBuilder cb, TypeModel model)
+    {
+        using (cb.WriteBlock("public override bool Equals(object? obj)"))
+        {
+            cb.AppendLine($"if (obj is not {model.FullName} other)");
+            cb.Indent();
+            cb.AppendLine("return false;");
+            cb.UnIndent();
+
+            cb.AppendLine();
+            cb.AppendLine($"if (Value is null)");
+            cb.Indent();
+            cb.AppendLine("return other.Value is null;");
+            cb.UnIndent();
+
+            cb.AppendLine("return Value.Equals(other.Value);");
+        }
+        cb.AppendLine();
+        cb.AppendLine($"public override int GetHashCode() => Value?.GetHashCode() ?? 0;");
+    }
+
     internal static void AppendEnclosedStruct(CodeBuilder cb, TypeModel model)
     {
         cb.AppendLine("[global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]");

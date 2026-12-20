@@ -91,6 +91,8 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
                 UnionMemberHelpers.AppendTryGetValues(cb, source);
                 cb.AppendLine();
                 UnionMemberHelpers.AppendEnumDeclaration(cb, source.Parameters.AsImmutableArray());
+                cb.AppendLine();
+                UnionMemberHelpers.AppendEqualsAndGetHashCode(cb, source);
 
                 if (source.Parameters.Any(t => t.TypeInfo.Type is FieldType.Unmanaged))
                 {
