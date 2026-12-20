@@ -22,6 +22,10 @@ if (union.TryGetValue(out int i))
 	return i;
 ```
 
+# Getting Started
+
+To get started, run `dotnet package add NonBoxingUnions.Generator`, optionally specify the version with `dotnet package add NonBoxingUnions.Generator -v 4.1.0`.
+
 # A Quick Example
 
 This package will generate 17 attributes:
