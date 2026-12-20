@@ -2,6 +2,7 @@
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using System.Collections.Immutable;
+using System.Text;
 
 namespace NonBoxingUnions.Shared;
 
@@ -75,46 +76,12 @@ internal static class Helpers
             current = current.ContainingType;
         }
 
-        List<(ITypeSymbol type, UserDefinedConstructor ctor, Location location)> userFieldsInfo = [];
-        foreach (IMethodSymbol constructor in typeSymbol.InstanceConstructors)
-        {
-            if (constructor.DeclaringSyntaxReferences.Any(r => r.SyntaxTree.FilePath.EndsWith(".g.cs")) || constructor.Parameters.Length != 1)
-                continue;
-
-            IParameterSymbol parameter = constructor.Parameters[0];
-            Location? location = null;
-            if (parameter.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() is ParameterSyntax paramSyntax)
-                location = paramSyntax.Type?.GetLocation();
-            location ??= parameter.Locations.FirstOrDefault();
-
-            if (seen.Add(parameter.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(IdentityFormat)))
-            {
-                if (parameter.Type.Equals(compilation.ObjectType, SymbolEqualityComparer.Default))
-                    seen.Add(compilation.DynamicType.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(IdentityFormat));
-                else if (parameter.Type.Equals(compilation.DynamicType, SymbolEqualityComparer.Default))
-                    seen.Add(compilation.ObjectType.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(IdentityFormat));
-            }
-            else
-            {
-                duplicateTypes.Add(new DuplicateType(
-                    parameter.Type.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
-                    new EquatableLocation(location ?? Location.None)));
-            }
-
-            userFieldsInfo.Add((parameter.Type, new UserDefinedConstructor(
-                parameter.ToDisplayString(EscapedNameOnlyFormat),
-                parameter.RefKind,
-                parameter.IsParams,
-                parameter.ScopedKind != ScopedKind.None && parameter.RefKind != RefKind.Out), location ?? Location.None));
-        }
-
         enableStructPacking &= !ContainsOpenTypeParameter(typeSymbol);
         HashSet<string> existingNames = [.. typeSymbol.GetMembers().Select(m => m.Name)];
         int fieldCount = 1;
         int enumCount = 1;
 
-        IEnumerable<FieldInfo> userFields = userFieldsInfo.Select(f =>
-            GetFieldInfo(f.type, compilation, f.ctor, f.location, enableStructPacking, existingNames, ref fieldCount, ref enumCount));
+        IEnumerable<FieldInfo> userFields = GetUserDefinedCtors(typeSymbol, seen, duplicateTypes, enableStructPacking, existingNames, compilation, ref fieldCount, ref enumCount);
 
         IEnumerable<FieldInfo> otherFields = types.Select(f =>
             GetFieldInfo(f.Item1, compilation, null, f.Item2, enableStructPacking, existingNames, ref fieldCount, ref enumCount));
@@ -142,7 +109,22 @@ internal static class Helpers
             new EquatableLocation(typeSymbol.Locations.FirstOrDefault() ?? Location.None));
     }
 
-    internal static bool ContainsOpenTypeParameter(ITypeSymbol type)
+    internal static string GetFileHintName(TypeModel source)
+    {
+        StringBuilder sb = new();
+
+        if (!string.IsNullOrEmpty(source.Namespace))
+            sb.Append($"{source.Namespace!.Replace("@", "{at}")}.");
+
+        foreach (ContainingType type in source.ContainingTypes)
+            sb.Append($"{type.FullName.Replace('<', '{').Replace('>', '}').Replace("@", "{at}")}.");
+
+        sb.Append(source.FullName.Replace('<', '{').Replace('>', '}').Replace("@", "{at}"));
+
+        return $"{sb}.g.cs";
+    }
+
+    private static bool ContainsOpenTypeParameter(ITypeSymbol type)
     {
         if (type.TypeKind == TypeKind.TypeParameter)
             return true;
@@ -166,6 +148,52 @@ internal static class Helpers
         }
 
         return false;
+    }
+
+    private static List<FieldInfo> GetUserDefinedCtors(INamedTypeSymbol symbol, HashSet<string> seen, List<DuplicateType> duplicateTypes, bool enableStructPacking, HashSet<string> existingNames, Compilation compilation, ref int fieldCount, ref int enumCount)
+    {
+        List<FieldInfo> userFields = [];
+        HashSet<IMethodSymbol> caseCtors = [with(SymbolEqualityComparer.Default)];
+
+        foreach (IMethodSymbol constructor in symbol.InstanceConstructors)
+        {
+            if (constructor.DeclaringSyntaxReferences.Any(r => r.SyntaxTree.FilePath.EndsWith(".g.cs")))
+                continue;
+
+            bool isPartial = constructor.IsPartialDefinition;
+            bool hasSingleParameter = constructor.Parameters.Length == 1;
+            bool isPublic = constructor.DeclaredAccessibility is Accessibility.Public;
+
+            if (isPartial && hasSingleParameter && isPublic)
+            {
+                IParameterSymbol parameter = constructor.Parameters[0];
+                Location? location = null;
+                if (parameter.DeclaringSyntaxReferences.FirstOrDefault()?.GetSyntax() is ParameterSyntax paramSyntax)
+                    location = paramSyntax.Type?.GetLocation();
+                location ??= parameter.Locations.FirstOrDefault() ?? Location.None;
+
+                if (seen.Add(parameter.Type.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(IdentityFormat)))
+                {
+                    if (parameter.Type.Equals(compilation.ObjectType, SymbolEqualityComparer.Default))
+                        seen.Add(compilation.DynamicType.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(IdentityFormat));
+                    else if (parameter.Type.Equals(compilation.DynamicType, SymbolEqualityComparer.Default))
+                        seen.Add(compilation.ObjectType.WithNullableAnnotation(NullableAnnotation.NotAnnotated).ToDisplayString(IdentityFormat));
+                }
+                else
+                {
+                    duplicateTypes.Add(new DuplicateType(
+                        parameter.Type.ToDisplayString(SymbolDisplayFormat.MinimallyQualifiedFormat),
+                        new EquatableLocation(location ?? Location.None)));
+                }
+
+                UserDefinedCaseType caseType = new(parameter.ToDisplayString(EscapedNameOnlyFormat), parameter.RefKind, parameter.IsParams, parameter.ScopedKind != ScopedKind.None && parameter.RefKind != RefKind.Out);
+                UserDefinedConstructor ctor = new(true, false, false, caseType);
+                userFields.Add(GetFieldInfo(parameter.Type, compilation, ctor, location!, enableStructPacking, existingNames, ref fieldCount, ref enumCount));
+                caseCtors.Add(constructor);
+            }
+        }
+
+        return userFields;
     }
 
     private static TypeInfo GetTypeInfo(ITypeSymbol? typeSymbol, UserDefinedConstructor? userDefined, bool enableStructPacking, Location location)

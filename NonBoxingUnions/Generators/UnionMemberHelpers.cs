@@ -44,13 +44,19 @@ internal static class UnionMemberHelpers
 
     internal static void AppendConstructors(CodeBuilder cb, TypeModel model)
     {
-        foreach (FieldInfo field in model.Parameters.Where(p => p.TypeInfo.UserDefined is not null))
+        foreach (FieldInfo field in model.Parameters.Where(p => p.TypeInfo.UserDefined?.CaseType is not null))
         {
-            UserDefinedConstructor userDefined = field.TypeInfo.UserDefined!.Value;
-            if (userDefined.RefKind is not RefKind.In and not RefKind.None)
-                continue;
-
-            string? prefix = userDefined.RefKind is RefKind.In ? "in " : userDefined.IsParams ? "params " : null;
+            UserDefinedCaseType userDefined = field.TypeInfo.UserDefined!.Value.CaseType!.Value;
+            string? refKind = userDefined.RefKind switch
+            {
+                RefKind.In => "in ",
+                RefKind.Out => "out ",
+                RefKind.Ref => "ref ",
+                RefKind.RefReadOnlyParameter => "ref readonly ",
+                _ => null
+            };
+            string? paramsKind = userDefined.IsParams ? "params " : null;
+            string prefix = $"{paramsKind}{refKind}"; 
             string? scoped = userDefined.IsScoped ? "scoped " : null;
             using (cb.WriteBlock($"public partial {model.Name}({scoped}{prefix}{field.TypeInfo.FullyQualifiedName} {userDefined.ParameterName})"))
             {

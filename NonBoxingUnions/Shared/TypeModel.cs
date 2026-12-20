@@ -14,7 +14,9 @@ internal readonly record struct TypeNullabilityInfo(bool IsNullable, TypeInfo? U
 
 internal readonly record struct FieldInfo(string FieldName, string EnumIdentifier, TypeInfo TypeInfo, TypeNullabilityInfo NullabilityInfo, EquatableArray<TypeInfo> AssignableTo);
 
-internal readonly record struct UserDefinedConstructor(string ParameterName, RefKind RefKind, bool IsParams, bool IsScoped);
+internal readonly record struct UserDefinedConstructor(bool IsPartial, bool IsPrimary, bool CallsCaseTypeCtor, UserDefinedCaseType? CaseType);
+
+internal readonly record struct UserDefinedCaseType(string ParameterName, RefKind RefKind, bool IsParams, bool IsScoped);
 
 internal readonly record struct EquatableLocation(string FilePath, TextSpan Source, LinePositionSpan Position)
 {

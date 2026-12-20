@@ -1,4 +1,6 @@
 ﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace NonBoxingUnions.Shared;
 
@@ -149,38 +151,105 @@ internal static class ModelVerification
         return diagnostics.Count == 0;
     }
 
-    internal static bool HasConstructorDiagnositcData(TypeModel source, IEnumerable<IMethodSymbol> ctors, Compilation compilation, ref IReadOnlyList<DiagnosticData> diagnostics)
+    internal static bool HasConstructorDiagnositcData(TypeModel source, INamedTypeSymbol symbol, Compilation compilation, ref IReadOnlyList<DiagnosticData> diagnostics)
     {
         List<DiagnosticData> tmpDiagnostics = [.. diagnostics];
+        HashSet<IMethodSymbol> caseTypes = [with(SymbolEqualityComparer.Default), .. symbol.InstanceConstructors.Where(c => IsGeneratedByThisGenerator(c, Helpers.GetFileHintName(source)))];
 
-        foreach (IMethodSymbol ctor in ctors)
+        foreach (IMethodSymbol ctor in symbol.InstanceConstructors)
         {
-            if (ctor.DeclaredAccessibility is not Accessibility.Public)
-                tmpDiagnostics.Add(new DiagnosticData(
-                    NonBoxingUnionDiagnostics.UserDefinedCtorMustBePublic,
-                    ctor.Locations.FirstOrDefault() ?? Location.None,
-                    MessageFormatArguments: source.Name));
+            if (ctor.IsImplicitlyDeclared)
+                continue;
 
-            if (ctor.Parameters.Length != 1)
-                tmpDiagnostics.Add(new DiagnosticData(
-                    NonBoxingUnionDiagnostics.UserDefinedCtorMustOnlyAcceptSingleArgument,
-                    ctor.Locations.FirstOrDefault() ?? Location.None,
-                    MessageFormatArguments: source.Name));
-
-            if (!ctor.IsPartialDefinition)
-                tmpDiagnostics.Add(new DiagnosticData(
-                    NonBoxingUnionDiagnostics.UserDefinedCtorMustBePartial,
-                    ctor.Locations.FirstOrDefault() ?? Location.None,
-                    MessageFormatArguments: source.Name));
-
-            if (ctor.Parameters.Length == 1 && ctor.Parameters[0].RefKind is not RefKind.In and not RefKind.None)
-                tmpDiagnostics.Add(new DiagnosticData(
-                    NonBoxingUnionDiagnostics.UserDefinedCtorRefTypeCanOnlyBeIn,
-                    ctor.Locations.FirstOrDefault() ?? Location.None,
-                    MessageFormatArguments: source.Name));
+            if (caseTypes.Contains(ctor))
+            {
+                if (ctor.Parameters.Length == 1 && ctor.Parameters[0].RefKind is not RefKind.None and not RefKind.In)
+                {
+                    tmpDiagnostics.Add(new DiagnosticData(
+                        NonBoxingUnionDiagnostics.InvalidUserDefinedCtor,
+                        ctor.Locations.FirstOrDefault() ?? Location.None,
+                        "Case type constructor parameters can only be declared as `in` or by value"));
+                }
+            }
+            else
+            {
+                UserDefinedConstructor userDefined = GetUserDefinedCtor(ctor, compilation, caseTypes);
+                if (userDefined.IsPrimary)
+                {
+                    tmpDiagnostics.Add(new DiagnosticData(
+                        NonBoxingUnionDiagnostics.InvalidUserDefinedCtor,
+                        ctor.Locations.FirstOrDefault() ?? Location.None,
+                        "Primary Constructors are not allowed with NonBoxingUnions"));
+                }
+                if (userDefined.IsPartial)
+                {
+                    string? publicPrefix = ctor.DeclaredAccessibility is not Accessibility.Public ? "be public and " : null;
+                    tmpDiagnostics.Add(new DiagnosticData(
+                        NonBoxingUnionDiagnostics.InvalidUserDefinedCtor,
+                        ctor.Locations.FirstOrDefault() ?? Location.None,
+                        $"Partial constructors must either have an implementation that calls a case type constructor or must {publicPrefix}only have a single parameter"));
+                }
+                if (!userDefined.IsPartial && !userDefined.CallsCaseTypeCtor)
+                {
+                    tmpDiagnostics.Add(new DiagnosticData(
+                        NonBoxingUnionDiagnostics.InvalidUserDefinedCtor,
+                        ctor.Locations.FirstOrDefault() ?? Location.None,
+                        "User defined constructors must call one of the case type constructors"));
+                }
+            }
         }
 
         diagnostics = tmpDiagnostics;
         return diagnostics.Count > 0;
+    }
+
+    private static UserDefinedConstructor GetUserDefinedCtor(IMethodSymbol ctor, Compilation compilation, HashSet<IMethodSymbol> caseTypes)
+    {
+        bool isPartial = ctor.IsPartialDefinition && ctor.PartialImplementationPart is null;
+        bool isPrimary = IsPrimaryConstructor(ctor);
+
+        ConstructorInitializerSyntax? initializer = null;
+        IMethodSymbol? target = ctor;
+        do
+        {
+            IMethodSymbol implementation = NormalizeConstructor(target);
+
+            ConstructorDeclarationSyntax? declaration = implementation.DeclaringSyntaxReferences
+                .Select(r => r.GetSyntax())
+                .OfType<ConstructorDeclarationSyntax>()
+                .FirstOrDefault(d => d.Body is not null || d.ExpressionBody is not null);
+            initializer = declaration?.Initializer;
+
+            if (initializer?.IsKind(SyntaxKind.ThisConstructorInitializer) is not true)
+                break;
+
+            SemanticModel semanticModel = compilation.GetSemanticModel(initializer.SyntaxTree);
+            SymbolInfo info = semanticModel.GetSymbolInfo(initializer);
+            target = info.Symbol as IMethodSymbol;
+        } while (target is not null && !caseTypes.Contains(target));
+
+        if (target is not null && caseTypes.Contains(target))
+            return new UserDefinedConstructor(false, false, true, null);
+        return new UserDefinedConstructor(isPartial, isPrimary, false, null);
+    }
+
+    private static IMethodSymbol NormalizeConstructor(IMethodSymbol constructor)
+    {
+        constructor = constructor.OriginalDefinition;
+        return constructor.PartialImplementationPart ?? constructor;
+    }
+
+    private static bool IsPrimaryConstructor(IMethodSymbol ctor) =>
+        ctor.MethodKind == MethodKind.Constructor && !ctor.IsImplicitlyDeclared && ctor.DeclaringSyntaxReferences.Any(r =>
+            r.GetSyntax() is TypeDeclarationSyntax { ParameterList: not null });
+
+    private static bool IsGeneratedByThisGenerator(IMethodSymbol ctor, string hintName)
+    {
+        ctor = NormalizeConstructor(ctor);
+        return ctor.DeclaringSyntaxReferences.Any(r =>
+        {
+            string path = r.SyntaxTree.FilePath;
+            return path == hintName || path.EndsWith($"\\{hintName}", StringComparison.Ordinal) || path.EndsWith($"/{hintName}", StringComparison.Ordinal);
+        });
     }
 }

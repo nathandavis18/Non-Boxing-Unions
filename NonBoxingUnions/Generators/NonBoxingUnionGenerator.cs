@@ -119,22 +119,7 @@ internal sealed class NonBoxingUnionGenerator : IIncrementalGenerator
             cb.AppendLine("#pragma warning restore CS0162");
             cb.AppendLine("#pragma warning restore CS0693");
 
-            spc.AddSource($"{GetFileHintName(source)}", SourceText.From(cb.ToString(), Encoding.UTF8));
+            spc.AddSource($"{Helpers.GetFileHintName(source)}", SourceText.From(cb.ToString(), Encoding.UTF8));
         });
-    }
-
-    private static string GetFileHintName(TypeModel source)
-    {
-        StringBuilder sb = new();
-
-        if (!string.IsNullOrEmpty(source.Namespace))
-            sb.Append($"{source.Namespace!.Replace("@", "{at}")}.");
-
-        foreach (ContainingType type in source.ContainingTypes)
-            sb.Append($"{type.FullName.Replace('<', '{').Replace('>', '}').Replace("@", "{at}")}.");
-
-        sb.Append(source.FullName.Replace('<', '{').Replace('>', '}').Replace("@", "{at}"));
-
-        return $"{sb}.g.cs";
     }
 }
